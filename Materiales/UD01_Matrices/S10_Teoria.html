@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S10 · Taller competencial PAU y síntesis de unidad · Teoría CCSS II</title>
+  <style>
+    :root {
+      --ink: #111b24;
+      --muted: #4e6070;
+      --line: #c8d7e3;
+      --primary: #15456f;
+      --primary-dark: #0d2f4d;
+      --primary-light: #eaf3fa;
+      --accent: #9a6513;
+      --accent-soft: #fcf6eb;
+      --pau-red: #a52828;
+      --pau-red-soft: #fdf2f2;
+      --success: #17683e;
+      --success-soft: #eef8f2;
+      --paper: #ffffff;
+      --bg: #f3f6f9;
+      --card-shadow: 0 4px 18px rgba(13, 47, 77, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    .header-hero {
+      background: linear-gradient(140deg, var(--primary-dark), #1d5985);
+      color: #fff;
+      padding: 38px 24px 30px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .header-content {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .badge-course {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+    .header-hero h1 {
+      margin: 0 0 8px;
+      font-size: 2.2rem;
+      line-height: 1.15;
+    }
+    .header-hero p {
+      margin: 0 0 18px;
+      font-size: 1.05rem;
+      color: #e3edf5;
+      max-width: 75ch;
+    }
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .goal-card {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      padding: 12px 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent);
+      font-size: 0.88rem;
+    }
+    .goal-card strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* BARRA DE NAVEGACIÓN FIJA / STICKY */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .nav-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 6px 16px;
+      overflow-x: auto;
+    }
+    .nav-btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover, .nav-btn:focus-visible {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+    .nav-btn.pau-nav {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(154, 101, 19, 0.2);
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    main {
+      max-width: 1040px;
+      margin: 30px auto 60px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* SECCIONES Y TARJETAS */
+    .section-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 26px 30px;
+      box-shadow: var(--card-shadow);
+      scroll-margin-top: 60px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    /* ENFOQUE PAU CARD */
+    .pau-banner {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      border-radius: 10px;
+      padding: 24px 28px;
+    }
+    .pau-title {
+      color: var(--accent);
+      font-size: 1.25rem;
+      font-weight: 850;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pau-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .pau-alert-box {
+      background: #fff;
+      border: 1px solid #e3c79a;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+    .pau-danger-box {
+      background: var(--pau-red-soft);
+      border: 1px solid #f1c3c3;
+      border-left: 4px solid var(--pau-red);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: #6a1414;
+    }
+
+    /* EJEMPLOS RESUELTOS */
+    .example-box {
+      background: var(--primary-light);
+      border: 1px solid #b8d4ed;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+    .example-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    /* PRÁCTICA INTERACTIVA */
+    .practice-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      background: #fafcff;
+    }
+    .practice-header {
+      font-weight: 750;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .btn-check {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-weight: 750;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.15s ease;
+    }
+    .btn-check:hover { background: var(--primary-dark); }
+    .practice-feedback {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      display: none;
+      font-size: 0.92rem;
+    }
+    .feedback-ok { background: var(--success-soft); border: 1px solid #b2e4c8; color: var(--success); }
+    .feedback-error { background: var(--pau-red-soft); border: 1px solid #f3c2c2; color: var(--pau-red); }
+
+    /* FOOTER */
+    .app-footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      background: #fff;
+    }
+    .footer-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    .footer-highlight {
+      font-weight: 800;
+      color: var(--ink);
+      background: var(--primary-light);
+      padding: 2px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+  </style>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script>
+    function checkPractice(id, correctVal, okMsg, errMsg) {
+      const input = document.getElementById('input-' + id);
+      const fb = document.getElementById('fb-' + id);
+      if (!input || !fb) return;
+      
+      let val = input.value.trim().toLowerCase().replace(/\s+/g, '');
+      let target = String(correctVal).trim().toLowerCase().replace(/\s+/g, '');
+      
+      fb.style.display = 'block';
+      if (val === target) {
+        fb.className = 'practice-feedback feedback-ok';
+        fb.innerHTML = '<strong>✓ ¡Correcto!</strong> ' + okMsg;
+      } else {
+        fb.className = 'practice-feedback feedback-error';
+        fb.innerHTML = '<strong>✗ Revisa tu respuesta:</strong> ' + errMsg;
+      }
+    }
+  </script>
+
+<link rel="stylesheet" href="../../assets/volver-curso.css">
+
+  <link rel="stylesheet" href="../../estilos/theme.css">
+  <link rel="stylesheet" href="../../estilos/materiales.css">
+</head>
+<body>
+<a class="course-return" href="../../index.html">← Calendario general del curso</a>
+
+<header class="header-hero">
+  <div class="header-content">
+    <span class="badge-course">MATEMÁTICAS CCSS II · 2.º BACHARELATO · UD 01</span>
+    <h1>S10. Taller competencial PAU y síntesis de unidad</h1>
+    <p>Integrar todos los saberes resolviendo problemas reales de la CIUG con cronómetro y rúbrica oficial.</p>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <strong>Hoy aprenderé</strong>
+        El decálogo de oro para conseguir los 2.5 puntos íntegros en el ejercicio de Álgebra de la selectividad gallega y los errores que jamás debes cometer.
+      </div>
+      <div class="goal-card">
+        <strong>Me ayudará recordar</strong>
+        Todo el repertorio algebraico de la Unidad 01: operaciones, propiedades, inversas y ecuaciones matriciales.
+      </div>
+      <div class="goal-card">
+        <strong>Relevancia en la PAU</strong>
+        Es la preparación directa y definitiva del ejercicio de Álgebra Matricial de la PAU Galicia, garantizando el dominio del baremo de corrección.
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar" aria-label="Navegación de la lección">
+  <div class="nav-container">
+    <a href="#antes" class="nav-btn">1. Activación</a>
+    <a href="#teoria" class="nav-btn">2. Teoría Formal</a>
+    <a href="#ejemplos" class="nav-btn">3. Modelos Resueltos</a>
+    <a href="#pau" class="nav-btn pau-nav">★ Enfoque PAU</a>
+    <a href="#practica" class="nav-btn">4. Práctica Guiada</a>
+    <a href="#resumen" class="nav-btn">5. Síntesis y Claves</a>
+  </div>
+</nav>
+
+<main>
+  <!-- 1. ACTIVACIÓN -->
+  <section id="antes" class="section-card">
+    <h2 class="section-title"><span class="section-num">1</span> Activación y conexiones previas</h2>
+    
+      <p>En el examen de la PAU de Galicia, el ejercicio de Álgebra suele ser la primera pregunta del examen y vale <strong>2.5 puntos sobre 10</strong>. Muchos estudiantes cometen pequeños errores formales que les restan entre 0.5 y 1.0 punto sin darse cuenta. ¿Cuáles son esos fallos y cómo podemos asegurarnos la máxima calificación?</p>
+      <details style="margin-top: 12px; padding: 12px; background: var(--primary-light); border-radius: 6px; border: 1px solid #c0d8ed;">
+        <summary style="font-weight: 700; color: var(--primary); cursor: pointer;">💡 Pista de activación</summary>
+        <p style="margin: 8px 0 0;">Los tres fallos más penalizados son: escribir \(A - 1\) en lugar de \(A - I\) (-1.0 pt), alterar el orden del producto en un despeje (-0.75 pt) y no justificar por qué existe la inversa antes de calcularla (-0.5 pt). Conociendo la rúbrica oficial, ¡los evitarás con facilidad!</p>
+      </details>
+    
+  </section>
+
+  <!-- 2. TEORÍA FORMAL -->
+  <section id="teoria" class="section-card">
+    <h2 class="section-title"><span class="section-num">2</span> Fundamento teórico riguroso</h2>
+    
+      <h3 style="color: var(--primary);">1. Mapa conceptual global de la Unidad 01</h3>
+      <p>La unidad de Matrices se estructura en 4 grandes pilares interconectados:</p>
+      <ul>
+        <li><strong>Pilar 1 (Lenguaje y dimensiones):</strong> Matriz \(m \times n\), elementos \(a_{ij}\), tipologías (cuadrada, nula, diagonal, identidad \(I\)).</li>
+        <li><strong>Pilar 2 (Álgebra operacional):</strong> Suma (misma dimensión), producto escalar \(k \cdot A\), producto matricial (columnas de la primera = filas de la segunda, ¡NO conmutativo!).</li>
+        <li><strong>Pilar 3 (Estructuras avanzadas):</strong> Trasposición (\((AB)^t = B^t A^t\)), simétricas y antisimétricas, potencias periódicas \(A^n\) mediante división euclídea.</li>
+        <li><strong>Pilar 4 (Matriz inversa y ecuaciones):</strong> Regularidad (\(ad - bc \neq 0\)), cálculo de \(A^{-1}\), despejes formales con premultiplicación/posmultiplicación y factor común con \(I\).</li>
+      </ul>
+      
+      <h3 style="color: var(--primary); margin-top: 20px;">2. El Decálogo de Oro de la CIUG para Álgebra Matricial</h3>
+      <ol>
+        <li><strong>Escribe siempre las dimensiones:</strong> Declara el orden de cada matriz antes de operar.</li>
+        <li><strong>Despeja primero con letras:</strong> Nunca sustituyas números en una ecuación matricial sin aislar la incógnita formalmente.</li>
+        <li><strong>Respeta el lado del producto:</strong> Recuerda que \(A^{-1} B \neq B A^{-1}\).</li>
+        <li><strong>Nunca dividas entre matrices:</strong> La división no existe en álgebra matricial.</li>
+        <li><strong>Usa siempre la identidad \(I\) al sacar factor común:</strong> \(A X - X = (A - I)X\).</li>
+        <li><strong>Justifica la existencia de la inversa:</strong> Escribe siempre que \(ad - bc \neq 0\).</li>
+        <li><strong>Comprueba \(A \cdot A^{-1} = I\):</strong> Te llevará 30 segundos y te garantizará que no hay errores de signo.</li>
+        <li><strong>En potencias \(A^n\), muestra la división euclídea:</strong> Escribe \(n = k \cdot q + r\) con cociente y resto.</li>
+        <li><strong>En problemas verbales, redacta la conclusión:</strong> Indica siempre las unidades (€, kg, horas).</li>
+        <li><strong>Revisa los signos en la resta:</strong> El signo menos afecta a todos y cada uno de los elementos de la matriz.</li>
+      </ol>
+    
+  </section>
+
+  <!-- 3. MODELOS RESUELTOS -->
+  <section id="ejemplos" class="section-card">
+    <h2 class="section-title"><span class="section-num">3</span> Modelos resueltos paso a paso</h2>
+    
+      <div class="example-box">
+        <div class="example-title">Modelo 1: Simulacro de examen oficial PAU Galicia (2.5 puntos)</div>
+        <p><strong>Enunciado:</strong> Dadas las matrices \(A = \begin{pmatrix} 2 & 1 \\ 3 & 2 \end{pmatrix}\) y \(B = \begin{pmatrix} 1 & -1 \\ 0 & 2 \end{pmatrix}\):</p>
+        <p>a) (1.25 puntos) Despejar formalmente la matriz \(X\) en la ecuación \(A X - B = X\), justificando cada paso.<br>
+        b) (1.25 puntos) Calcular numéricamente la matriz \(X\).</p>
+        <p><strong>Resolución:</strong></p>
+        <p><strong>Apartado a):</strong></p>
+        <p>1) Agrupamos los términos con la incógnita \(X\) en el primer miembro:</p>
+        \[A X - X = B\]
+        <p>2) Expresamos \(X\) mediante el producto neutro con la identidad \(X = I_2 \cdot X\) y extraemos factor común por la derecha:</p>
+        \[(A - I_2) \cdot X = B\]
+        <p>3) Suponiendo que la matriz \((A - I_2)\) es regular, premultiplicamos ambos miembros por su inversa \((A - I_2)^{-1}\):</p>
+        \[(A - I_2)^{-1} \cdot (A - I_2) \cdot X = (A - I_2)^{-1} \cdot B \implies I_2 \cdot X = (A - I_2)^{-1} \cdot B \implies X = (A - I_2)^{-1} \cdot B\]
+        <p><strong>Apartado b):</strong></p>
+        <p>1) Calculamos la matriz \((A - I_2)\):</p>
+        \[A - I_2 = \begin{pmatrix} 2 & 1 \\ 3 & 2 \end{pmatrix} - \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 3 & 1 \end{pmatrix}\]
+        <p>2) Calculamos su determinante para justificar la regularidad:</p>
+        \[\det(A - I_2) = 1(1) - 1(3) = 1 - 3 = -2 \neq 0\]
+        <p>Como el determinante es no nulo, la matriz es regular y existe su inversa.</p>
+        <p>3) Calculamos la matriz inversa:</p>
+        \[(A - I_2)^{-1} = \frac{1}{-2} \begin{pmatrix} 1 & -1 \\ -3 & 1 \end{pmatrix} = \begin{pmatrix} -1/2 & 1/2 \\ 3/2 & -1/2 \end{pmatrix}\]
+        <p>4) Multiplicamos por \(B\):</p>
+        \[X = \begin{pmatrix} -1/2 & 1/2 \\ 3/2 & -1/2 \end{pmatrix} \begin{pmatrix} 1 & -1 \\ 0 & 2 \end{pmatrix} = \begin{pmatrix} (-1/2)(1)+(1/2)(0) & (-1/2)(-1)+(1/2)(2) \\ (3/2)(1)+(-1/2)(0) & (3/2)(-1)+(-1/2)(2) \end{pmatrix} = \begin{pmatrix} -1/2 & 1/2 + 1 \\ 3/2 & -3/2 - 1 \end{pmatrix} = \begin{pmatrix} -1/2 & 3/2 \\ 3/2 & -5/2 \end{pmatrix}\]
+        <p><strong>Comprobación:</strong> \(A X - X = \begin{pmatrix} -1/2 & 3/2 \\ 3/2 & -5/2 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 3 & 1 \end{pmatrix} \dots = B\). ¡Correcto!</p>
+      </div>
+      
+      <div class="example-box">
+        <div class="example-title">Modelo 2: Rúbrica oficial de corrección CIUG</div>
+        <p>Desglose del baremo de puntuación aplicado por el tribunal corrector en el ejercicio anterior:</p>
+        <ul>
+          <li><strong>+0.50 pts:</strong> Agrupación correcta con la matriz identidad y factor común \((A - I)\).</li>
+          <li><strong>+0.50 pts:</strong> Despeje formal correcto premultiplicando por la izquierda: \(X = (A - I)^{-1} B\).</li>
+          <li><strong>+0.25 pts:</strong> Justificación de la existencia de la inversa con \(\det \neq 0\).</li>
+          <li><strong>+0.50 pts:</strong> Cálculo correcto de la matriz inversa \((A - I)^{-1}\).</li>
+          <li><strong>+0.50 pts:</strong> Producto matricial final exacto.</li>
+        </ul>
+      </div>
+    
+  </section>
+
+  <!-- ENFOQUE PAU (CRÍTICO) -->
+  <section id="pau" class="pau-banner">
+    <h2 class="pau-title">★ Enfoque PAU Galicia (CIUG)</h2>
+    <p>Orientaciones oficiales y criterios de corrección de los tribunales universitarios:</p>
+    <div class="pau-grid">
+      <div class="pau-alert-box">
+        <strong>¿Cómo lo pregunta la CIUG?</strong>
+        <p>La selectividad de Galicia valora prioritariamente el rigor formal y la claridad expositiva. Un desarrollo ordenado donde se justifique cada propiedad (asociativa, distributiva, premultiplicación) transmite seguridad y garantiza la máxima puntuación en el tribunal.</p>
+      </div>
+      <div class="pau-danger-box">
+        <strong>⚠️ Errores graves y penalizaciones</strong>
+        <p>Cometer errores de cálculo en fracciones elementales; olvidar comprobar el resultado multiplicando por la matriz original; no indicar el desarrollo paso a paso en los productos fila por columna.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PRÁCTICA GUIADA -->
+  <section id="practica" class="section-card">
+    <h2 class="section-title"><span class="section-num">4</span> Práctica guiada con feedback inmediato</h2>
+    
+      <div class="practice-item">
+        <div class="practice-header">Actividad 1. Valor del ejercicio de Álgebra en la PAU</div>
+        <p>¿Cuántos puntos sobre 10 otorga habitualmente el ejercicio de Álgebra Matricial en el examen oficial de la CIUG Galicia?</p>
+        <input type="text" id="input-s10-p1" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 150px;" placeholder="Puntuación (ej: 1.5)...">
+        <button class="btn-check" onclick="checkPractice('s10-p1', '2.5', '¡Exacto! Otorga 2.5 puntos, representando una cuarta parte de la nota total del examen.', 'Es una de las 4 preguntas del examen.')">Comprobar</button>
+        <div id="fb-s10-p1" class="practice-feedback"></div>
+      </div>
+      
+      <div class="practice-item">
+        <div class="practice-header">Actividad 2. Identificación de error en despeje</div>
+        <p>Si al resolver \(A \cdot X = B\) un estudiante escribe \(X = B \cdot A^{-1}\), ¿qué propiedad fundamental de las matrices ha violado?</p>
+        <input type="text" id="input-s10-p2" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 170px;" placeholder="Tu respuesta conceptual...">
+        <button class="btn-check" onclick="checkPractice('s10-p2', 'conmutativa', '¡Correcto! Ha violado la no conmutatividad: como A está a la izquierda de X, su inversa debe multiplicar por la izquierda.', 'Propiedad que indica que el orden de los factores sí altera el resultado.')">Comprobar</button>
+        <div id="fb-s10-p2" class="practice-feedback"></div>
+      </div>
+      
+      <div class="practice-item">
+        <div class="practice-header">Actividad 3. Determinante de matriz singular</div>
+        <p>¿Cuánto vale el determinante de cualquier matriz singular (que carece de inversa)?</p>
+        <input type="text" id="input-s10-p3" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 150px;" placeholder="Tu respuesta numérica...">
+        <button class="btn-check" onclick="checkPractice('s10-p3', '0', '¡Perfecto! Una matriz cuadrada carece de inversa si y solo si su determinante es exactamente 0.', 'Recuerda la condición ad - bc = 0.')">Comprobar</button>
+        <div id="fb-s10-p3" class="practice-feedback"></div>
+      </div>
+      
+      <div class="practice-item">
+        <div class="practice-header">Actividad 4. Enlace a la Unidad 02</div>
+        <p>¿Qué herramienta matemática que estudiaremos en la Unidad 02 generaliza el concepto de 'ad - bc' para matrices de orden 3 o superior?</p>
+        <input type="text" id="input-s10-p4" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 170px;" placeholder="Tu respuesta conceptual...">
+        <button class="btn-check" onclick="checkPractice('s10-p4', 'determinante', '¡Excelente! Los determinantes (Unidad 02) permiten calcular rangos e inversas de cualquier orden n.', 'Nombre del concepto clave de la Unidad 02.')">Comprobar</button>
+        <div id="fb-s10-p4" class="practice-feedback"></div>
+      </div>
+    
+  </section>
+
+  <!-- 5. SÍNTESIS Y CLAVES -->
+  <section id="resumen" class="section-card">
+    <h2 class="section-title"><span class="section-num">5</span> Síntesis y formulario</h2>
+    
+      <div style="background: var(--soft); padding: 18px 22px; border-radius: 8px; border-left: 4px solid var(--primary);">
+        <h3 style="margin-top: 0; color: var(--primary);">Formulario de bolsillo · Síntesis UD 01</h3>
+        <ul>
+          <li><strong>Ecuaciones clave:</strong> \(AX = B \implies X = A^{-1} B\); \(XA = B \implies X = B A^{-1}\).</li>
+          <li><strong>Factor común estrella:</strong> \(AX - X = B \implies (A - I)X = B \implies X = (A - I)^{-1} B\).</li>
+          <li><strong>Condición regularidad:</strong> \(ad - bc \neq 0 \iff \text{existe } A^{-1}\).</li>
+          <li><strong>Traspuestas e inversas:</strong> \((AB)^t = B^t A^t\), \((AB)^{-1} = B^{-1} A^{-1}\).</li>
+          <li><strong>Siguiente unidad:</strong> Unidad 02: Determinantes de orden 2 y 3, Regla de Sarrus y Rango.</li>
+        </ul>
+      </div>
+      <div style="margin-top: 18px;">
+        <h4>Checklist de examen PAU:</h4>
+        <ol>
+          <li>¿He declarado dimensiones y comprobado compatibilidad?</li>
+          <li>¿He despejado formalmente con letras antes de operar con números?</li>
+          <li>¿He justificado la existencia de la inversa?</li>
+          <li>¿He redactado la respuesta con unidades en problemas contextualizados?</li>
+        </ol>
+      </div>
+    
+  </section>
+</main>
+
+<footer class="app-footer">
+  <div class="footer-meta">
+    <span>Creado por:</span>
+    <span class="footer-highlight">IES de Teis - Departamento de Matemáticas</span>
+    <span class="footer-separator">|</span>
+    <span>Licencia:</span>
+    <a class="footer-highlight" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>
+  </div>
+</footer>
+
+</body>
+</html>

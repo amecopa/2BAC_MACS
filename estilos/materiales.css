@@ -1,0 +1,101 @@
+/* Swiss educational style, adapted for IES de Teis MACS II materials. */
+:root {
+  --muted: var(--ink-muted, #536879);
+  --primary: var(--ies-blue, #15456f);
+  --primary-dark: var(--ies-blue-dark, #0d2f4d);
+  --accent: var(--ies-gold, #9a6513);
+  --alert: var(--ciug-red, #a52828);
+  --success: var(--success-green, #17683e);
+  --surface: var(--page-white, #fff);
+  --surface-soft: var(--surface-light, #f5f5f5);
+  --type-sans: var(--font-sans, Roboto, "Helvetica Neue", Arial, sans-serif);
+  --type-mono: var(--font-mono, "SFMono-Regular", Consolas, monospace);
+  --measure: 72ch;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  color: var(--ink);
+  font-family: var(--type-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { color: var(--primary-dark); line-height: 1.2; }
+p, li { max-width: var(--measure); }
+a { color: var(--primary); text-underline-offset: .18em; }
+a:hover { color: var(--primary-dark); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, summary:focus-visible {
+  outline: var(--focus-ring, 3px solid var(--accent));
+  outline-offset: 3px;
+}
+button, input, select, textarea { font: inherit; }
+button { transition: background-color var(--motion-short, 200ms ease-out), color var(--motion-short, 200ms ease-out); }
+
+/* Session pages */
+.header-hero {
+  background: var(--primary-dark) !important;
+  border-bottom: 5px solid var(--accent);
+  box-shadow: none !important;
+}
+.nav-bar {
+  background: var(--surface) !important;
+  border-bottom: 1px solid var(--line);
+  box-shadow: none !important;
+}
+.nav-bar a { font-weight: 650; }
+.section-card, .goal-card, .example-box, .practice-card, .practice-item,
+.pau-alert-box, .solution-box, .ciug-rubric, .pau-trap-box,
+.exercise, .block, .cover, .calendar-session, .session-card {
+  border-radius: var(--radius-card, 8px) !important;
+  box-shadow: none !important;
+}
+.section-card {
+  border: 1px solid var(--line) !important;
+  background: var(--surface) !important;
+}
+.example-box, .practice-card, .practice-item {
+  border: 1px solid var(--line) !important;
+  border-left: 4px solid var(--primary) !important;
+  background: var(--surface-soft) !important;
+}
+.pau-banner, .pau-alert-box, .pau-trap-box {
+  border-color: #d99a9a !important;
+}
+.btn-check, .button, .print-button {
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+code, pre, .math-code { font-family: var(--type-mono); }
+
+/* Unit indexes and calendars */
+.unit-card, .unit-link, .calendar-session, .session-card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.unit-card:hover, .unit-link:hover, .calendar-session:hover, .session-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 4px 14px rgb(13 47 77 / 8%);
+}
+
+/* Print: preserve the designed A4 dimensions and remove screen chrome. */
+@media print {
+  html { scroll-behavior: auto; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; }
+  .nav-bar, .toolbar, .print-button, .ce-tag, .ce-primary, .ce-secondary { display: none !important; }
+  .header-hero, .section-card, .example-box, .practice-card, .practice-item,
+  .pau-banner, .pau-alert-box, .solution-box, .ciug-rubric, .pau-trap-box,
+  .exercise, .block, .cover { box-shadow: none !important; }
+}
+
+@media (max-width: 720px) {
+  body { line-height: 1.55; }
+  .nav-bar { overflow-x: auto; }
+  .section-card, .exercise, .solution-box { max-width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

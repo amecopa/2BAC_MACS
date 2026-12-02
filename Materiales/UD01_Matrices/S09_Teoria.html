@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S09 · Modelización socioeconómica real con matrices · Teoría CCSS II</title>
+  <style>
+    :root {
+      --ink: #111b24;
+      --muted: #4e6070;
+      --line: #c8d7e3;
+      --primary: #15456f;
+      --primary-dark: #0d2f4d;
+      --primary-light: #eaf3fa;
+      --accent: #9a6513;
+      --accent-soft: #fcf6eb;
+      --pau-red: #a52828;
+      --pau-red-soft: #fdf2f2;
+      --success: #17683e;
+      --success-soft: #eef8f2;
+      --paper: #ffffff;
+      --bg: #f3f6f9;
+      --card-shadow: 0 4px 18px rgba(13, 47, 77, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    .header-hero {
+      background: linear-gradient(140deg, var(--primary-dark), #1d5985);
+      color: #fff;
+      padding: 38px 24px 30px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .header-content {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .badge-course {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+    .header-hero h1 {
+      margin: 0 0 8px;
+      font-size: 2.2rem;
+      line-height: 1.15;
+    }
+    .header-hero p {
+      margin: 0 0 18px;
+      font-size: 1.05rem;
+      color: #e3edf5;
+      max-width: 75ch;
+    }
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .goal-card {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      padding: 12px 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent);
+      font-size: 0.88rem;
+    }
+    .goal-card strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* BARRA DE NAVEGACIÓN FIJA / STICKY */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .nav-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 6px 16px;
+      overflow-x: auto;
+    }
+    .nav-btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover, .nav-btn:focus-visible {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+    .nav-btn.pau-nav {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(154, 101, 19, 0.2);
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    main {
+      max-width: 1040px;
+      margin: 30px auto 60px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* SECCIONES Y TARJETAS */
+    .section-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 26px 30px;
+      box-shadow: var(--card-shadow);
+      scroll-margin-top: 60px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    /* ENFOQUE PAU CARD */
+    .pau-banner {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      border-radius: 10px;
+      padding: 24px 28px;
+    }
+    .pau-title {
+      color: var(--accent);
+      font-size: 1.25rem;
+      font-weight: 850;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pau-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .pau-alert-box {
+      background: #fff;
+      border: 1px solid #e3c79a;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+    .pau-danger-box {
+      background: var(--pau-red-soft);
+      border: 1px solid #f1c3c3;
+      border-left: 4px solid var(--pau-red);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: #6a1414;
+    }
+
+    /* EJEMPLOS RESUELTOS */
+    .example-box {
+      background: var(--primary-light);
+      border: 1px solid #b8d4ed;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+    .example-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    /* PRÁCTICA INTERACTIVA */
+    .practice-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      background: #fafcff;
+    }
+    .practice-header {
+      font-weight: 750;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .btn-check {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-weight: 750;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.15s ease;
+    }
+    .btn-check:hover { background: var(--primary-dark); }
+    .practice-feedback {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      display: none;
+      font-size: 0.92rem;
+    }
+    .feedback-ok { background: var(--success-soft); border: 1px solid #b2e4c8; color: var(--success); }
+    .feedback-error { background: var(--pau-red-soft); border: 1px solid #f3c2c2; color: var(--pau-red); }
+
+    /* FOOTER */
+    .app-footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      background: #fff;
+    }
+    .footer-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    .footer-highlight {
+      font-weight: 800;
+      color: var(--ink);
+      background: var(--primary-light);
+      padding: 2px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+  </style>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script>
+    function checkPractice(id, correctVal, okMsg, errMsg) {
+      const input = document.getElementById('input-' + id);
+      const fb = document.getElementById('fb-' + id);
+      if (!input || !fb) return;
+      
+      let val = input.value.trim().toLowerCase().replace(/\s+/g, '');
+      let target = String(correctVal).trim().toLowerCase().replace(/\s+/g, '');
+      
+      fb.style.display = 'block';
+      if (val === target) {
+        fb.className = 'practice-feedback feedback-ok';
+        fb.innerHTML = '<strong>✓ ¡Correcto!</strong> ' + okMsg;
+      } else {
+        fb.className = 'practice-feedback feedback-error';
+        fb.innerHTML = '<strong>✗ Revisa tu respuesta:</strong> ' + errMsg;
+      }
+    }
+  </script>
+
+<link rel="stylesheet" href="../../assets/volver-curso.css">
+
+  <link rel="stylesheet" href="../../estilos/theme.css">
+  <link rel="stylesheet" href="../../estilos/materiales.css">
+</head>
+<body>
+<a class="course-return" href="../../index.html">← Calendario general del curso</a>
+
+<header class="header-hero">
+  <div class="header-content">
+    <span class="badge-course">MATEMÁTICAS CCSS II · 2.º BACHARELATO · UD 01</span>
+    <h1>S09. Modelización socioeconómica real con matrices</h1>
+    <p>Traducir enunciados verbales de empresas y economía de Galicia a lenguaje matricial, resolviendo e interpretando.</p>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <strong>Hoy aprenderé</strong>
+        El protocolo metodológico en 5 pasos para convertir problemas verbales de costes, ingresos y producción en operaciones matriciales, redactando las conclusiones con unidades reales.
+      </div>
+      <div class="goal-card">
+        <strong>Me ayudará recordar</strong>
+        El producto matricial de dimensión encadenada y la resolución de ecuaciones lineales.
+      </div>
+      <div class="goal-card">
+        <strong>Relevancia en la PAU</strong>
+        Uno de los dos modelos clásicos de examen PAU de la CIUG: problemas de contexto socioeconómico real en Galicia (automoción, conservas, textil) que exigen rigor formal e interpretación.
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar" aria-label="Navegación de la lección">
+  <div class="nav-container">
+    <a href="#antes" class="nav-btn">1. Activación</a>
+    <a href="#teoria" class="nav-btn">2. Teoría Formal</a>
+    <a href="#ejemplos" class="nav-btn">3. Modelos Resueltos</a>
+    <a href="#pau" class="nav-btn pau-nav">★ Enfoque PAU</a>
+    <a href="#practica" class="nav-btn">4. Práctica Guiada</a>
+    <a href="#resumen" class="nav-btn">5. Síntesis y Claves</a>
+  </div>
+</nav>
+
+<main>
+  <!-- 1. ACTIVACIÓN -->
+  <section id="antes" class="section-card">
+    <h2 class="section-title"><span class="section-num">1</span> Activación y conexiones previas</h2>
+    
+      <p>Una planta industrial de automoción en Vigo fabrica dos modelos de furgoneta. Cada modelo requiere diferentes horas de chapa, pintura y montaje, con diferentes costes por hora en cada taller. ¿Cómo podemos calcular el coste total de producción de cada modelo utilizando matrices y garantizando que las unidades (€/furgoneta) sean coherentes?</p>
+      <details style="margin-top: 12px; padding: 12px; background: var(--primary-light); border-radius: 6px; border: 1px solid #c0d8ed;">
+        <summary style="font-weight: 700; color: var(--primary); cursor: pointer;">💡 Pista de activación</summary>
+        <p style="margin: 8px 0 0;">Definimos una matriz de requerimientos de horas \(H\) (furgonetas \(\times\) talleres) y una matriz columna de costes por hora \(C\) (talleres \(\times\) coste/hora). El producto encadenado \(H \cdot C\) produce directamente el coste total de cada furgoneta.</p>
+      </details>
+    
+  </section>
+
+  <!-- 2. TEORÍA FORMAL -->
+  <section id="teoria" class="section-card">
+    <h2 class="section-title"><span class="section-num">2</span> Fundamento teórico riguroso</h2>
+    
+      <h3 style="color: var(--primary);">1. El protocolo de modelización matricial en 5 fases</h3>
+      <p>Para abordar con éxito problemas verbales de economía y empresa en la PAU, se debe seguir estrictamente este protocolo:</p>
+      <ol>
+        <li><strong>Fase 1 (Declaración de variables y estructura):</strong> Definir con claridad qué magnitud representa cada fila y cada columna de las tablas iniciales.</li>
+        <li><strong>Fase 2 (Definición formal de matrices):</strong> Escribir las matrices indicando explícitamente su dimensión matemática: \(A_{m \times k}\), \(B_{k \times n}\).</li>
+        <li><strong>Fase 3 (Verificación de compatibilidad dimensional):</strong> Justificar que el producto o la suma están definidos. En productos: \((m \times k) \cdot (k \times n) \implies (m \times n)\).</li>
+        <li><strong>Fase 4 (Operatividad algebraica):</strong> Realizar el cálculo matricial detallando las operaciones elementales.</li>
+        <li><strong>Fase 5 (Interpretación contextual con unidades):</strong> Redactar frases de conclusión respondiendo con exactitud a lo preguntado e incluyendo siempre las <strong>unidades de medida</strong> (€, kg, unidades, horas).</li>
+      </ol>
+      
+      <h3 style="color: var(--primary); margin-top: 20px;">2. Tipologías habituales en las Ciencias Sociales</h3>
+      <ul>
+        <li><strong>Matriz de producción y consumo de materias primas:</strong> Productos en filas, materias primas en columnas.</li>
+        <li><strong>Matriz de costes unitarios y precios de venta:</strong> Vectores columna que al premultiplicarse por la producción generan los costes o ingresos totales.</li>
+        <li><strong>Distribución geográfica y logística:</strong> Matrices de intercambio entre diferentes centros logísticos o sucursales (p. ej., Vigo, A Coruña, Ourense, Lugo).</li>
+      </ul>
+    
+  </section>
+
+  <!-- 3. MODELOS RESUELTOS -->
+  <section id="ejemplos" class="section-card">
+    <h2 class="section-title"><span class="section-num">3</span> Modelos resueltos paso a paso</h2>
+    
+      <div class="example-box">
+        <div class="example-title">Modelo 1: Facturación de conservas en las Rías Baixas</div>
+        <p><strong>Enunciado:</strong> Una empresa conservera de O Grove comercializa tres productos: mejillón (\(P_1\)), atún (\(P_2\)) y berberechos (\(P_3\)) en dos mercados: Galicia (\(M_1\)) y Resto de España (\(M_2\)). Las ventas mensuales en miles de latas vienen dadas por la matriz \(V = \begin{pmatrix} 50 & 30 \\ 80 & 40 \\ 20 & 15 \end{pmatrix}\) (filas: \(P_1, P_2, P_3\); columnas: \(M_1, M_2\)). Los precios de venta unitarios son de 2 € para el mejillón, 3 € para el atún y 5 € para el berberecho. Expresar los precios en una matriz y calcular los ingresos obtenidos en cada mercado.</p>
+        <p><strong>Resolución:</strong></p>
+        <p>1) Definición de matrices:</p>
+        <p>&bull; Matriz de precios \(P\): Debe tener dimensión \(1 \times 3\) (fila) para poder multiplicarse por la izquierda por \(V\) (\(3 \times 2\)):</p>
+        \[P = \begin{pmatrix} 2 & 3 & 5 \end{pmatrix}_{1 \times 3} \text{ (€/lata)}\]
+        <p>2) Compatibilidad dimensional: \((1 \times 3) \cdot (3 \times 2) = (1 \times 2)\).</p>
+        <p>3) Cálculo matricial de los ingresos \(I = P \cdot V\):</p>
+        \[I = \begin{pmatrix} 2 & 3 & 5 \end{pmatrix} \begin{pmatrix} 50 & 30 \\ 80 & 40 \\ 20 & 15 \end{pmatrix} = \begin{pmatrix} 2(50)+3(80)+5(20) & 2(30)+3(40)+5(15) \end{pmatrix} = \begin{pmatrix} 100+240+100 & 60+120+75 \end{pmatrix} = \begin{pmatrix} 440 & 255 \end{pmatrix}\]
+        <p>4) Conclusión con unidades: Como las cantidades estaban en miles de latas:</p>
+        <p>&bull; En el mercado de Galicia los ingresos ascienden a <strong>440 000 €</strong>.<br>
+        &bull; En el mercado del Resto de España los ingresos ascienden a <strong>255 000 €</strong>.</p>
+      </div>
+      
+      <div class="example-box">
+        <div class="example-title">Modelo 2: Costes de transporte y combustible entre delegaciones gallegas</div>
+        <p><strong>Enunciado:</strong> Una distribuidora textil transporta prendas desde su central de Arteixo a tiendas de Vigo y Ourense. La matriz \(T = \begin{pmatrix} 12 & 8 \\ 15 & 10 \end{pmatrix}\) representa los viajes mensuales (fila 1: furgonetas ligeras, fila 2: camiones; col 1: Vigo, col 2: Ourense). Si el coste por viaje es de 90 € en furgoneta y 210 € en camión, calcular el coste logístico total por ciudad mediante cálculo matricial.</p>
+        <p><strong>Resolución:</strong></p>
+        <p>Organizamos el vector fila de costes: \(C = \begin{pmatrix} 90 & 210 \end{pmatrix}_{1 \times 2}\) (€/viaje).</p>
+        \[\text{Coste} = C \cdot T = \begin{pmatrix} 90 & 210 \end{pmatrix} \begin{pmatrix} 12 & 8 \\ 15 & 10 \end{pmatrix} = \begin{pmatrix} 90(12)+210(15) & 90(8)+210(10) \end{pmatrix} = \begin{pmatrix} 1080+3150 & 720+2100 \end{pmatrix} = \begin{pmatrix} 4230 & 2820 \end{pmatrix}\]
+        <p><strong>Conclusión:</strong> El coste logístico mensual para Vigo es de <strong>4 230 €</strong> y para Ourense es de <strong>2 820 €</strong>.</p>
+      </div>
+      
+      <div class="example-box">
+        <div class="example-title">Modelo 3: Asignación óptima de recursos con ecuación matricial (PAU CIUG)</div>
+        <p><strong>Enunciado:</strong> Una cooperativa agroganadera elabora dos tipos de pienso \(A\) y \(B\) a base de maíz y cebada. Para elaborar una tonelada de \(A\) se necesitan 600 kg de maíz y 400 kg de cebada; para una tonelada de \(B\), 300 kg de maíz y 700 kg de cebada. Si la cooperativa dispone de 21 toneladas de maíz y 19 toneladas de cebada, calcular cuántas toneladas de cada pienso puede elaborar planteando una ecuación matricial.</p>
+        <p><strong>Resolución:</strong></p>
+        <p>1) Planteamiento en toneladas: \(M = \begin{pmatrix} 0.6 & 0.3 \\ 0.4 & 0.7 \end{pmatrix}\), \(X = \begin{pmatrix} x \\ y \end{pmatrix}\), \(D = \begin{pmatrix} 21 \\ 19 \end{pmatrix}\).</p>
+        <p>2) Ecuación matricial: \(M \cdot X = D \implies X = M^{-1} \cdot D\).</p>
+        <p>3) Inversa de \(M\): Determinante \(ad - bc = (0.6)(0.7) - (0.3)(0.4) = 0.42 - 0.12 = 0.3 \neq 0\):</p>
+        \[M^{-1} = \frac{1}{0.3} \begin{pmatrix} 0.7 & -0.3 \\ -0.4 & 0.6 \end{pmatrix}\]
+        <p>4) Cálculo de \(X\):</p>
+        \[X = \frac{1}{0.3} \begin{pmatrix} 0.7 & -0.3 \\ -0.4 & 0.6 \end{pmatrix} \begin{pmatrix} 21 \\ 19 \end{pmatrix} = \frac{1}{0.3} \begin{pmatrix} 14.7 - 5.7 \\ -8.4 + 11.4 \end{pmatrix} = \frac{1}{0.3} \begin{pmatrix} 9 \\ 3 \end{pmatrix} = \begin{pmatrix} 30 \\ 10 \end{pmatrix}\]
+        <p><strong>Conclusión:</strong> La cooperativa puede elaborar <strong>30 toneladas de pienso A</strong> y <strong>10 toneladas de pienso B</strong>.</p>
+      </div>
+    
+  </section>
+
+  <!-- ENFOQUE PAU (CRÍTICO) -->
+  <section id="pau" class="pau-banner">
+    <h2 class="pau-title">★ Enfoque PAU Galicia (CIUG)</h2>
+    <p>Orientaciones oficiales y criterios de corrección de los tribunales universitarios:</p>
+    <div class="pau-grid">
+      <div class="pau-alert-box">
+        <strong>¿Cómo lo pregunta la CIUG?</strong>
+        <p>La CIUG exige en los problemas contextualizados que la respuesta final incluya una frase completa con las unidades (€, toneladas, latas, etc.). Entregar como solución final únicamente una matriz de números sin redactar qué significa cada casilla resta 0.50 puntos.</p>
+      </div>
+      <div class="pau-danger-box">
+        <strong>⚠️ Errores graves y penalizaciones</strong>
+        <p>No comprobar la compatibilidad de dimensiones antes de multiplicar; multiplicar fila por fila en lugar de fila por columna; olvidar indicar las unidades en la conclusión final; cometer errores aritméticos al pasar de unidades básicas a miles.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PRÁCTICA GUIADA -->
+  <section id="practica" class="section-card">
+    <h2 class="section-title"><span class="section-num">4</span> Práctica guiada con feedback inmediato</h2>
+    
+      <div class="practice-item">
+        <div class="practice-header">Actividad 1. Dimensión de la matriz de costes</div>
+        <p>Si una matriz de producción \(P\) es de orden \(4 \times 3\) (4 factorías, 3 productos) y multiplicamos por un vector de costes unitarios de orden \(3 \times 1\), ¿qué dimensión tendrá la matriz resultante?</p>
+        <input type="text" id="input-s9-p1" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 170px;" placeholder="filas x columnas (ej: 2x5)">
+        <button class="btn-check" onclick="checkPractice('s9-p1', '4x1', '¡Correcto! (4x3) por (3x1) da una matriz columna de orden 4x1 (el coste de cada factoría).', 'Multiplica los órdenes: los extremos dan la dimensión resultante.')">Comprobar</button>
+        <div id="fb-s9-p1" class="practice-feedback"></div>
+      </div>
+      
+      <div class="practice-item">
+        <div class="practice-header">Actividad 2. Significado del producto matricial</div>
+        <p>En el problema anterior, ¿qué representa cada una de las 4 filas del vector resultado \(4 \times 1\)?</p>
+        <input type="text" id="input-s9-p2" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 170px;" placeholder="Tu respuesta conceptual...">
+        <button class="btn-check" onclick="checkPractice('s9-p2', 'costefactoria', '¡Exacto! Representa el coste total de producción de cada una de las 4 factorías.', 'Indica qué magnitud económica total corresponde a cada fila.')">Comprobar</button>
+        <div id="fb-s9-p2" class="practice-feedback"></div>
+      </div>
+      
+      <div class="practice-item">
+        <div class="practice-header">Actividad 3. Cálculo de facturación directa</div>
+        <p>Si una librería vende 20 libros a 18 € y 50 libretas a 4 €, ¿cuál es el ingreso total obtenido en euros?</p>
+        <input type="text" id="input-s9-p3" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 150px;" placeholder="Tu respuesta numérica...">
+        <button class="btn-check" onclick="checkPractice('s9-p3', '560', '¡Muy bien! 20(18) + 50(4) = 360 + 200 = 560 €.', 'Multiplica cantidad por precio unitario y suma los importes.')">Comprobar</button>
+        <div id="fb-s9-p3" class="practice-feedback"></div>
+      </div>
+      
+      <div class="practice-item">
+        <div class="practice-header">Actividad 4. Obligatoriedad de unidades en la PAU</div>
+        <p>¿Exige la comisión correctora de la CIUG indicar explícitamente las unidades de medida en la solución final de un problema socioeconómico?</p>
+        <input type="text" id="input-s9-p4" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 150px;" placeholder="Escribe sí o no...">
+        <button class="btn-check" onclick="checkPractice('s9-p4', 'si', '¡Totalmente! Es un requisito explícito de las directrices CIUG de Galicia.', 'Revisa las directrices oficiales CIUG indicadas en la sección PAU.')">Comprobar</button>
+        <div id="fb-s9-p4" class="practice-feedback"></div>
+      </div>
+    
+  </section>
+
+  <!-- 5. SÍNTESIS Y CLAVES -->
+  <section id="resumen" class="section-card">
+    <h2 class="section-title"><span class="section-num">5</span> Síntesis y formulario</h2>
+    
+      <div style="background: var(--soft); padding: 18px 22px; border-radius: 8px; border-left: 4px solid var(--primary);">
+        <h3 style="margin-top: 0; color: var(--primary);">Formulario de bolsillo · Sesión 09</h3>
+        <ul>
+          <li><strong>Protocolo:</strong> Variables \(\to\) Matrices y dimensiones \(\to\) Producto \(\to\) Conclusión con unidades.</li>
+          <li><strong>Compatibilidad:</strong> \(A_{m \times k} \cdot B_{k \times n} = C_{m \times n}\).</li>
+          <li><strong>Ingreso total:</strong> \(\text{Precios}_{1 \times k} \cdot \text{Cantidades}_{k \times n}\).</li>
+          <li><strong>Sistemas:</strong> \(M \cdot X = D \implies X = M^{-1} \cdot D\).</li>
+        </ul>
+      </div>
+      <div style="margin-top: 18px;">
+        <h4>Lista de autoverificación:</h4>
+        <ol>
+          <li>¿He especificado qué representa cada fila y columna antes de calcular?</li>
+          <li>¿He verificado la compatibilidad dimensional del producto?</li>
+          <li>¿He redactado la respuesta final con sus unidades (€, kg, unidades)?</li>
+        </ol>
+      </div>
+    
+  </section>
+</main>
+
+<footer class="app-footer">
+  <div class="footer-meta">
+    <span>Creado por:</span>
+    <span class="footer-highlight">IES de Teis - Departamento de Matemáticas</span>
+    <span class="footer-separator">|</span>
+    <span>Licencia:</span>
+    <a class="footer-highlight" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>
+  </div>
+</footer>
+
+</body>
+</html>

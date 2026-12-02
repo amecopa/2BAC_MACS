@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S11 · Concepto de determinante y cálculo de orden 2 y 3 (Regla de Sarrus) · Teoría CCSS II</title>
+  <style>
+    :root {
+      --ink: #111b24;
+      --muted: #4e6070;
+      --line: #c8d7e3;
+      --primary: #15456f;
+      --primary-dark: #0d2f4d;
+      --primary-light: #eaf3fa;
+      --accent: #9a6513;
+      --accent-soft: #fcf6eb;
+      --pau-red: #a52828;
+      --pau-red-soft: #fdf2f2;
+      --success: #17683e;
+      --success-soft: #eef8f2;
+      --paper: #ffffff;
+      --bg: #f3f6f9;
+      --card-shadow: 0 4px 18px rgba(13, 47, 77, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    .header-hero {
+      background: linear-gradient(140deg, var(--primary-dark), #1d5985);
+      color: #fff;
+      padding: 38px 24px 30px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .header-content {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .badge-course {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+    .header-hero h1 {
+      margin: 0 0 8px;
+      font-size: 2.2rem;
+      line-height: 1.15;
+    }
+    .header-hero p {
+      margin: 0 0 18px;
+      font-size: 1.05rem;
+      color: #e3edf5;
+      max-width: 75ch;
+    }
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .goal-card {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      padding: 12px 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent);
+      font-size: 0.88rem;
+    }
+    .goal-card strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* BARRA DE NAVEGACIÓN FIJA / STICKY */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .nav-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 6px 16px;
+      overflow-x: auto;
+    }
+    .nav-btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover, .nav-btn:focus-visible {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+    .nav-btn.pau-nav {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(154, 101, 19, 0.2);
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    main {
+      max-width: 1040px;
+      margin: 30px auto 60px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* SECCIONES Y TARJETAS */
+    .section-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 26px 30px;
+      box-shadow: var(--card-shadow);
+      scroll-margin-top: 60px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    /* ENFOQUE PAU CARD */
+    .pau-banner {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      border-radius: 10px;
+      padding: 24px 28px;
+    }
+    .pau-title {
+      color: var(--accent);
+      font-size: 1.25rem;
+      font-weight: 850;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pau-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .pau-alert-box {
+      background: #fff;
+      border: 1px solid #e3c79a;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+    .pau-danger-box {
+      background: var(--pau-red-soft);
+      border: 1px solid #f1c3c3;
+      border-left: 4px solid var(--pau-red);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: #6a1414;
+    }
+
+    /* EJEMPLOS RESUELTOS */
+    .example-box {
+      background: var(--primary-light);
+      border: 1px solid #b8d4ed;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+    .example-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    /* PRÁCTICA INTERACTIVA */
+    .practice-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      background: #fafcff;
+    }
+    .practice-header {
+      font-weight: 750;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .btn-check {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-weight: 750;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.15s ease;
+    }
+    .btn-check:hover { background: var(--primary-dark); }
+    .practice-feedback {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      display: none;
+      font-size: 0.92rem;
+    }
+    .feedback-ok { background: var(--success-soft); border: 1px solid #b2e4c8; color: var(--success); }
+    .feedback-error { background: var(--pau-red-soft); border: 1px solid #f3c2c2; color: var(--pau-red); }
+
+    /* FOOTER */
+    .app-footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      background: #fff;
+    }
+    .footer-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    .footer-highlight {
+      font-weight: 800;
+      color: var(--ink);
+      background: var(--primary-light);
+      padding: 2px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+  </style>
+<style>
+:root{--primary:#17683e;--primary-dark:#10482c;--primary-light:#edf7f0;--soft:#f2f8f4;--ink:#172820;--muted:#465c50;--line:#b9cfc1;--screen:#edf4ef;--bg:#f2f7f3;--brand-ink:#fff;--ce-blue:#17683e;--ce-teal:#245d50}
+a{color:#10482c}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #9a6513;outline-offset:3px}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #b9cfc1;padding:8px;text-align:left;vertical-align:top}th{background:#edf7f0;color:#10482c}caption{text-align:left;font-weight:700;color:#10482c;padding-bottom:5px}.table-scroll{overflow-x:auto}.math-line{overflow-x:auto}.math-line mjx-container{margin:.5em 0!important}mjx-container{max-width:100%}.source-note{font-size:.9em;color:#465c50}.formula-box{padding:14px;border-left:4px solid #17683e;background:#edf7f0;color:#172820}.model{padding:16px;border:1px solid #b9cfc1;border-radius:8px;margin:16px 0;background:#fff}.model h3{color:#10482c}.solution-text,.sol-math{color:#0d3b75}.steps li{margin:8px 0}.minor-table{font-size:.95em}.minor-table td{padding:5px}.minor-table mjx-container{font-size:100%!important}
+@media(max-width:650px){body{overflow-wrap:break-word}.table-scroll{max-width:100%}.math-line{max-width:100%}.model{padding:10px}table{font-size:.92em}}
+:root{--brand-ink:#ffffff;--dark-ink:#ffffff;--soft-ink:#172820}
+body{font-size:16px}.header-hero{background:linear-gradient(140deg,#10482c,#17683e);color:var(--brand-ink)}.header-hero p{color:#fff}.header-hero .goal-card{background:#fff;color:#172820}.goal-card strong{color:#10482c}.badge-course{color:#fff}.section-num,.nav-btn.active{background:#17683e;color:white}.practice-card{padding:15px;margin:14px 0;border:1px solid #b9cfc1;border-radius:8px}.practice-card label{display:block;margin-bottom:8px}.practice-card input{font:inherit;padding:8px;width:min(100%,220px);border:1px solid #61796a;border-radius:5px}.practice-card button{font:inherit;font-weight:700;background:#17683e;color:white;border:0;border-radius:5px;padding:9px 14px;cursor:pointer}.feedback{display:none;margin-top:10px;padding:10px;border-radius:5px}.feedback.ok{display:block;background:#eef8f2;color:#17683e}.feedback.no{display:block;background:#fdf2f2;color:#a52828}.unit-links{max-width:1040px;margin:12px auto;padding:0 20px;display:flex;flex-wrap:wrap;gap:14px}.pau-grid{grid-template-columns:1fr}.pau-banner p,.pau-banner li{color:#523600}.pau-danger-box p{color:#701111}.pau-alert-box a{color:#10482c}.nav-container{flex-wrap:wrap}.section-card,.pau-banner{scroll-margin-top:100px}main{min-width:0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:3px 0}.feedback{line-height:1.5}@media(max-width:650px){.header-hero{padding:24px 16px}.header-hero h1{font-size:1.8rem}.badge-course{font-size:.65rem}.goals-grid{grid-template-columns:1fr}.nav-bar{position:static}.nav-container{gap:3px}.nav-btn{font-size:.8rem;padding:7px}.section-card,.pau-banner{padding:16px;margin:14px 0}main{padding:0 10px}.minor-table{min-width:560px}.practice-card button{margin-top:5px}}
+@media print{.nav-bar,.unit-links,.practice-card button{display:none}body{font-size:11pt;background:white}.header-hero{background:white;color:#10482c}.header-hero p,.badge-course{color:#10482c}main{max-width:none}.section-card{box-shadow:none;border:0;break-inside:auto}.model,.practice-card{break-inside:avoid}}
+</style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{enableMenu:false},chtml:{scale:1}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script><link rel="stylesheet" href="../../assets/volver-curso.css">
+
+  <link rel="stylesheet" href="../../estilos/theme.css">
+  <link rel="stylesheet" href="../../estilos/materiales.css">
+</head>
+<body>
+<a class="course-return" href="../../index.html">← Calendario general del curso</a>
+
+<header class="header-hero">
+  <div class="header-content">
+    <span class="badge-course">MATEMÁTICAS APLICADAS ÁS CIENCIAS SOCIAIS II · 2.º BACHARELATO · IES DE TEIS · UD 02</span>
+    <h1>S11. Concepto de determinante y cálculo de orden 2 y 3 (Regla de Sarrus)</h1>
+    <p>Calcular determinantes de orden 2 y 3 y justificar la regularidad.</p>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <strong>Hoy aprenderé</strong>
+        Calcular determinantes de orden 2 y 3 y justificar la regularidad.
+      </div>
+      <div class="goal-card">
+        <strong>Me ayudará recordar</strong>
+        Producto matricial y dimensiones de la UD01.
+      </div>
+      <div class="goal-card">
+        <strong>Relevancia en la PAU</strong>
+        El determinante permite estudiar para qué valores de un parámetro existe inversa.
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar" aria-label="Navegación de la lección">
+  <div class="nav-container">
+    <a href="#antes" class="nav-btn">1. Activación</a>
+    <a href="#teoria" class="nav-btn">2. Teoría Formal</a>
+    <a href="#ejemplos" class="nav-btn">3. Modelos Resueltos</a>
+    <a href="#pau" class="nav-btn pau-nav">★ Enfoque PAU</a>
+    <a href="#practica" class="nav-btn">5. Práctica Guiada</a>
+    <a href="#resumen" class="nav-btn">6. Síntesis y Claves</a>
+  </div>
+</nav>
+
+<div class="unit-links"><a href="index.html">← Unidad 2</a><a aria-disabled="true" title="Recurso no incluido en esta publicación">Cuaderno</a><a aria-disabled="true" title="Recurso no incluido en esta publicación">Solucionario</a></div><main>
+  <!-- 1. ACTIVACIÓN -->
+  <section id="antes" class="section-card">
+    <h2 class="section-title"><span class="section-num">1</span> Activación y conexiones previas</h2>
+    <p>Una tabla tiene dos filas y tres columnas. ¿Es una matriz? ¿Tiene determinante? ¿Qué diferencia hay entre una matriz y un número?</p><details><summary>Pista para empezar</summary><p>Recuerda que el orden de una matriz cuadrada coincide en filas y columnas.</p></details>
+  </section>
+
+  <!-- 2. TEORÍA FORMAL -->
+  <section id="teoria" class="section-card">
+    <h2 class="section-title"><span class="section-num">2</span> Fundamento teórico riguroso</h2>
+    <p>El <strong>determinante</strong> es un número que calculamos a partir de una matriz cuadrada. Si la matriz se llama \(A\), escribimos \(\det(A)\) o \(|A|\). Los paréntesis o corchetes muestran la matriz; las barras verticales muestran su determinante. Por ejemplo, una matriz de 2 filas y 3 columnas no tiene determinante: para calcularlo, la matriz debe tener el mismo número de filas y columnas.</p>
+<div class="formula-box">\[A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\quad\Longrightarrow\quad\det(A)=ad-bc.\]</div>
+<p>En la fórmula de orden 2, primero multiplicamos los elementos de la diagonal que va de arriba a la izquierda hacia abajo a la derecha; después restamos el producto de la otra diagonal. Hay que conservar los paréntesis: si \(b\) o \(c\) son negativos, el producto \(bc\) puede ser negativo. Si el resultado no es cero, \(A\) es <strong>regular</strong> y tiene inversa; si es cero, es <strong>singular</strong> y no tiene inversa.</p>
+<h3>Regla de Sarrus: exclusivamente orden 3</h3>
+\[\det\begin{pmatrix}a&b&c\\d&e&f\\g&h&i\end{pmatrix}=aei+bfg+cdh-(ceg+bdi+afh).\]
+<table><caption>Mapa de los seis productos</caption><thead><tr><th>Se suman ↘</th><th>Se restan ↗</th></tr></thead><tbody><tr><td>\(aei\), \(bfg\), \(cdh\)</td><td>\(ceg\), \(bdi\), \(afh\)</td></tr></tbody></table>
+<p>Para usar Sarrus, copiamos las dos primeras columnas a la derecha. Sumamos los tres productos que bajan en diagonal y restamos la suma completa de los tres productos que suben. Los paréntesis son importantes: el signo menos afecta a los tres productos ascendentes. La regla sirve únicamente para matrices \(3\times3\); prolongar diagonales en orden 4 deja términos fuera y da un resultado incorrecto.</p>
+<h3>Estructura y significado</h3><p>Si una matriz es triangular (todos los elementos por encima o por debajo de la diagonal son cero), su determinante se obtiene multiplicando los elementos de la diagonal principal. En orden 2, el valor absoluto del determinante da el área del paralelogramo formado por las dos columnas. Si el área es cero, las dos columnas son colineales (o una es nula): no aportan dos direcciones independientes.</p>
+  </section>
+
+  <!-- 3. MODELOS RESUELTOS -->
+  <section id="ejemplos" class="section-card">
+    <h2 class="section-title"><span class="section-num">3</span> Modelos resueltos paso a paso</h2>
+    <article class="model"><h3>Modelo 1. Orden 2 y signos</h3><p>Calcula el determinante de \(A=\begin{pmatrix}3&-2\\5&1\end{pmatrix}\) y decide si la matriz es regular.</p><div class="solution-text"><p>Aplicamos el producto de la diagonal principal menos el de la secundaria.</p><div class="math-line">\[\det(A)=(3)(1)-(-2)(5)=13.\]</div><p>Como \(\det(A)\ne0\), la matriz es regular; tiene inversa.</p></div></article><article class="model"><h3>Modelo 2. Sarrus completo</h3><p>Calcula el determinante de \(A=\begin{pmatrix}1&2&0\\-1&3&4\\2&0&1\end{pmatrix}\) y decide si la matriz es regular.</p><div class="solution-text"><p>Para cada diagonal que baja, multiplicamos sus tres elementos y sumamos los resultados; después restamos, entre paréntesis, la suma de los productos de las diagonales que suben.</p><div class="math-line">\[\det(A)=[(1\cdot3\cdot1)+(2\cdot4\cdot2)+(0\cdot(-1)\cdot0)]-[(0\cdot3\cdot2)+(1\cdot4\cdot0)+(2\cdot(-1)\cdot1)]=19-(-2)=21.\]</div><p>Como \(\det(A)\ne0\), la matriz es regular; tiene inversa.</p></div></article><article class="model"><h3>Modelo 3. Área de una parcela</h3><p>En un modelo geométrico de una parcela, dos lados son los vectores \((4,1)\) y \((2,3)\) metros. Calcula el área del paralelogramo.</p><div class="solution-text"><div class="math-line">\[\det\begin{pmatrix}4&2\\1&3\end{pmatrix}=4\cdot3-2\cdot1=10.\]</div><p>El área es el valor absoluto del determinante: \(10\) m². El signo codifica orientación, no un área negativa.</p></div></article>
+  </section>
+
+  <!-- ENFOQUE PAU (CRÍTICO) -->
+  <section id="pau" class="pau-banner">
+    <h2 class="pau-title">★ Enfoque PAU Galicia (CIUG)</h2>
+    <p>Conexión con exámenes originales y pautas de preparación:</p>
+    <div class="pau-grid">
+      <div class="pau-alert-box">
+        <strong>¿Cómo lo pregunta la CIUG?</strong>
+        <p>El determinante permite estudiar para qué valores de un parámetro existe inversa. Véase <a href="../../99_Material_de_apoyo/30_PAU_MACS/pdfs/MACS_2023_Galicia_Extraordinaria.pdf">CIUG, extraordinaria 2023, ejercicio 1</a>. El cuaderno propone entrenamiento sobre 2,5 puntos; los originales seleccionados tienen 3,33 puntos.</p>
+      </div>
+      <div class="pau-danger-box">
+        <strong>⚠️ Errores graves y penalizaciones</strong>
+        <p>Aplicar Sarrus a orden 4 o restar sin agrupar los tres productos. En la rúbrica docente, estos pasos tienen puntuación propia; un error pierde la puntuación del paso afectado. No se atribuyen descuentos fijos universales a la CIUG.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PRÁCTICA GUIADA -->
+  <section id="practica" class="section-card">
+    <h2 class="section-title"><span class="section-num">5</span> Práctica guiada con feedback inmediato</h2>
+    <div class="practice-card"><label for="a0"><strong>1.</strong> Calcula \(\det\begin{pmatrix}2&-1\\3&4\end{pmatrix}\).</label><input id="a0" inputmode="text" autocomplete="off" placeholder="Tu respuesta" aria-describedby="f0"><button type="button" onclick="checkAnswer(0)">Comprobar</button><div id="f0" class="feedback" role="status" aria-live="polite"></div></div><div class="practice-card"><label for="a1"><strong>2.</strong> Calcula el determinante de una matriz triangular con diagonal \(2,-3,4\).</label><input id="a1" inputmode="text" autocomplete="off" placeholder="Tu respuesta" aria-describedby="f1"><button type="button" onclick="checkAnswer(1)">Comprobar</button><div id="f1" class="feedback" role="status" aria-live="polite"></div></div><div class="practice-card"><label for="a2"><strong>3.</strong> ¿Qué orden admite la regla de Sarrus? Escribe un número.</label><input id="a2" inputmode="text" autocomplete="off" placeholder="Tu respuesta" aria-describedby="f2"><button type="button" onclick="checkAnswer(2)">Comprobar</button><div id="f2" class="feedback" role="status" aria-live="polite"></div></div><div class="practice-card"><label for="a3"><strong>4.</strong> Calcula \(\det\begin{pmatrix}1&0&2\\0&3&0\\2&0&1\end{pmatrix}\).</label><input id="a3" inputmode="text" autocomplete="off" placeholder="Tu respuesta" aria-describedby="f3"><button type="button" onclick="checkAnswer(3)">Comprobar</button><div id="f3" class="feedback" role="status" aria-live="polite"></div></div>
+  </section>
+
+  <!-- 5. SÍNTESIS Y CLAVES -->
+  <section id="resumen" class="section-card">
+    <h2 class="section-title"><span class="section-num">6</span> Síntesis y formulario</h2>
+    <div class="formula-box">\(\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc\). Sarrus solo en 3×3. Triangular: producto de la diagonal. Regularidad: \(\det(A)\ne0\).</div><ul><li>¿Distingo matriz y determinante?</li><li>¿Resto entre paréntesis la suma ascendente?</li><li>¿Compruebo el orden antes de usar Sarrus?</li></ul><p>Criterios vinculados: CE1.1 · CE1.2 · CE5.2</p>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <div class="footer-meta">
+    <span>Creado por:</span>
+    <span class="footer-highlight">IES de Teis - Departamento de Matemáticas</span>
+    <span class="footer-separator">|</span>
+    <span>Licencia:</span>
+    <a class="footer-highlight" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>
+  </div>
+</footer>
+
+<script>const practiceData=[{"answer": "11", "success": "2·4−(−1)·3=11.", "hint": "Calcula ambos productos por separado y resta el segundo completo."}, {"answer": "-24", "success": "El producto de la diagonal es 2·(−3)·4=−24.", "hint": "Una matriz triangular permite evitar Sarrus."}, {"answer": "3", "success": "La regla de las seis diagonales corresponde al orden 3.", "hint": "Piensa cuántas filas y columnas intervienen en los seis productos."}, {"answer": "-9", "success": "El término descendente no nulo es 3; el ascendente es 12: 3−12=−9.", "hint": "Agrupa los tres productos que se suman y los tres que se restan."}];
+function readNumber(value){const s=value.trim().replace(/−/g,'-').replace(',','.');if(/^[-+]?\d+(?:\.\d+)?$/.test(s))return Number(s);const m=s.match(/^([-+]?\d+)\s*\/\s*([-+]?\d+)$/);return m&&Number(m[2])!==0?Number(m[1])/Number(m[2]):NaN;}
+function checkAnswer(i){const q=practiceData[i],input=document.getElementById('a'+i),f=document.getElementById('f'+i);const v=readNumber(input.value);if(!input.value.trim()){f.className='feedback no';f.textContent='Escribe una respuesta antes de comprobar.';return;}const ok=Number.isFinite(v)&&Math.abs(v-readNumber(q.answer))<1e-9;f.className='feedback '+(ok?'ok':'no');f.textContent=(ok?'✓ Correcto. ':'Revisa tu respuesta. ')+(ok?q.success:q.hint);input.setAttribute('aria-invalid',String(!ok));}
+document.querySelectorAll('.practice-card input').forEach((el,i)=>el.addEventListener('keydown',e=>{if(e.key==='Enter')checkAnswer(i)}));
+</script></body>
+</html>

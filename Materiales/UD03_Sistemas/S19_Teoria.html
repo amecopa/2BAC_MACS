@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S19 · Resolución de sistemas: método de Gauss y regla de Cramer · Teoría CCSS II</title>
+  <style>
+    :root {
+      --ink: #111b24;
+      --muted: #4e6070;
+      --line: #c8d7e3;
+      --primary: #15456f;
+      --primary-dark: #0d2f4d;
+      --primary-light: #eaf3fa;
+      --accent: #9a6513;
+      --accent-soft: #fcf6eb;
+      --pau-red: #a52828;
+      --pau-red-soft: #fdf2f2;
+      --success: #17683e;
+      --success-soft: #eef8f2;
+      --paper: #ffffff;
+      --bg: #f3f6f9;
+      --card-shadow: 0 4px 18px rgba(13, 47, 77, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    .header-hero {
+      background: linear-gradient(140deg, var(--primary-dark), #1d5985);
+      color: #fff;
+      padding: 38px 24px 30px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .header-content {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .badge-course {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+    .header-hero h1 {
+      margin: 0 0 8px;
+      font-size: 2.2rem;
+      line-height: 1.15;
+    }
+    .header-hero p {
+      margin: 0 0 18px;
+      font-size: 1.05rem;
+      color: #e3edf5;
+      max-width: 75ch;
+    }
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .goal-card {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      padding: 12px 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent);
+      font-size: 0.88rem;
+    }
+    .goal-card strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* BARRA DE NAVEGACIÓN FIJA / STICKY */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .nav-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 6px 16px;
+      overflow-x: auto;
+    }
+    .nav-btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover, .nav-btn:focus-visible {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+    .nav-btn.pau-nav {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(154, 101, 19, 0.2);
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    main {
+      max-width: 1040px;
+      margin: 30px auto 60px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* SECCIONES Y TARJETAS */
+    .section-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 26px 30px;
+      box-shadow: var(--card-shadow);
+      scroll-margin-top: 60px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    /* ENFOQUE PAU CARD */
+    .pau-banner {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      border-radius: 10px;
+      padding: 24px 28px;
+    }
+    .pau-title {
+      color: var(--accent);
+      font-size: 1.25rem;
+      font-weight: 850;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pau-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .pau-alert-box {
+      background: #fff;
+      border: 1px solid #e3c79a;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+    .pau-danger-box {
+      background: var(--pau-red-soft);
+      border: 1px solid #f1c3c3;
+      border-left: 4px solid var(--pau-red);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: #6a1414;
+    }
+
+    /* EJEMPLOS RESUELTOS */
+    .example-box {
+      background: var(--primary-light);
+      border: 1px solid #b8d4ed;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+    .example-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    /* PRÁCTICA INTERACTIVA */
+    .practice-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      background: #fafcff;
+    }
+    .practice-header {
+      font-weight: 750;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .btn-check {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-weight: 750;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.15s ease;
+    }
+    .btn-check:hover { background: var(--primary-dark); }
+    .practice-feedback {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      display: none;
+      font-size: 0.92rem;
+    }
+    .feedback-ok { background: var(--success-soft); border: 1px solid #b2e4c8; color: var(--success); }
+    .feedback-error { background: var(--pau-red-soft); border: 1px solid #f3c2c2; color: var(--pau-red); }
+
+    /* FOOTER */
+    .app-footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      background: #fff;
+    }
+    .footer-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    .footer-highlight {
+      font-weight: 800;
+      color: var(--ink);
+      background: var(--primary-light);
+      padding: 2px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+  </style>
+<style>
+*{box-sizing:border-box}body{overflow-wrap:break-word}.math-line,.table-scroll{max-width:100%;overflow-x:auto;overflow-y:hidden}.math-line{padding:2px 0}.math-line mjx-container{margin:.45em 0!important}mjx-container{max-width:100%}mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #c8d7e3;padding:7px;text-align:left;vertical-align:top}th{background:#eaf3fa;color:#0d2f4d}caption{text-align:left;font-weight:700;color:#15456f;margin:0 0 5px}main,.section-card,.model,.practice-card,.solution-text,.prompt{min-width:0}.formula-box{padding:14px 16px;background:#eaf3fa;border-left:4px solid #15456f;margin:15px 0}.model{border:1px solid #c8d7e3;border-left:4px solid #15456f;border-radius:8px;padding:16px 18px;margin:18px 0;background:white}.model h3{margin:0 0 10px;color:#0d2f4d}.solution-text,.sol-math{color:#0d3b75}.solution-text h4{color:#0d3b75}.source-note{font-size:.9em;color:#536879}.unit-links{max-width:1040px;margin:15px auto;padding:0 20px;display:flex;flex-wrap:wrap;gap:16px}p,li{overflow-wrap:break-word}a{overflow-wrap:anywhere}.section-card h3{margin-top:24px}.model h3{margin-top:0}details>summary{cursor:pointer}.feedback.ok{color:#17683e;background:#eef8f2}.feedback.no{color:#a52828;background:#fdf2f2}@media(max-width:650px){table{font-size:.93em}th,td{padding:6px}.model{padding:12px}.formula-box{padding:12px}.unit-links{padding:0 12px}}
+
+body{font-size:16px}.header-hero h1,.header-hero p{color:#fff}.header-hero h1{font-size:clamp(1.7rem,4vw,2.2rem)}.goals-grid{grid-template-columns:1.2fr 1fr 1fr}.goal-card{min-width:0}.badge-course{max-width:100%;white-space:normal}.nav-container{flex-wrap:wrap}.pau-grid{grid-template-columns:1fr}.section-card,.pau-banner{scroll-margin-top:120px}.practice-card{padding:16px;margin:16px 0;border:1px solid #c8d7e3;border-radius:8px}.practice-question{font-weight:600;margin-top:0}.practice-fields{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.practice-field{flex:1 1 180px;min-width:0;max-width:360px}.practice-field label{display:block;margin-bottom:5px}.practice-field input{width:100%;max-width:100%;font:inherit;border:1px solid #71808d;border-radius:5px;padding:9px}.input-format{display:block;color:#536879;font-size:.85em;margin-top:4px}.practice-card button{background:#15456f;color:#fff;font:inherit;font-weight:700;border:0;border-radius:5px;padding:9px 14px;cursor:pointer}.feedback{display:none;margin-top:12px;padding:11px;border-radius:5px}.feedback.ok,.feedback.no{display:block}.feedback p{margin:0 0 6px}.feedback p:last-child{margin-bottom:0}.solution-text li{margin:6px 0}main{gap:26px}.table-scroll table{min-width:0}@media(max-width:650px){.header-hero{padding:26px 16px}.goals-grid{grid-template-columns:1fr}.nav-bar{position:static}.nav-btn{padding:6px 8px}.nav-container{padding:8px}.section-card,.pau-banner{padding:16px}.section-title{font-size:1.2rem;align-items:flex-start}.section-num{flex-shrink:0}main{padding:0 10px;margin-top:16px}.practice-card{padding:12px}.practice-field{flex-basis:100%;max-width:none}.pau-grid{grid-template-columns:minmax(0,1fr)}.header-content{min-width:0}}
+@media print{.unit-links,.nav-bar,.practice-card button{display:none}body{font-size:11pt;background:white}.header-hero{background:white!important;color:#15456f}.header-hero p,.badge-course{color:#15456f}.section-card{border:0!important;padding:12px 0;break-inside:auto}.model,.practice-card{break-inside:avoid}main{max-width:none;padding:0}.math-line{overflow:visible}}
+</style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{enableMenu:false},chtml:{scale:1}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script><link rel="stylesheet" href="../../estilos/theme.css"><link rel="stylesheet" href="../../estilos/materiales.css"><link rel="stylesheet" href="../../assets/volver-curso.css"></head>
+<body><a class="course-return" href="../../index.html">← Calendario general del curso</a>
+
+<header class="header-hero">
+  <div class="header-content">
+    <span class="badge-course">MATEMÁTICAS APLICADAS ÁS CIENCIAS SOCIAIS II · 2.º BACHARELATO · UD 03</span>
+    <h1>S19. Resolución de sistemas: método de Gauss y regla de Cramer</h1>
+    <p>Elegir un método, mostrar las operaciones y obtener todas las soluciones con una comprobación final.</p>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <strong>Hoy aprenderé</strong>
+        Elegir un método, mostrar las operaciones y obtener todas las soluciones con una comprobación final.
+      </div>
+      <div class="goal-card">
+        <strong>Me ayudará recordar</strong>
+        Ecuaciones, producto de matrices, determinantes y rango de las unidades anteriores.
+      </div>
+      <div class="goal-card">
+        <strong>Relevancia en la PAU</strong>
+        Justificar el planteamiento, los casos y el procedimiento al resolver sistemas.
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar" aria-label="Navegación de la lección">
+  <div class="nav-container">
+    <a href="#antes" class="nav-btn">1. Activación</a>
+    <a href="#teoria" class="nav-btn">2. Teoría Formal</a>
+    <a href="#ejemplos" class="nav-btn">3. Modelos Resueltos</a>
+    <a href="#pau" class="nav-btn pau-nav">4. Enfoque PAU</a>
+    <a href="#practica" class="nav-btn">5. Práctica Guiada</a>
+    <a href="#resumen" class="nav-btn">6. Síntesis y Claves</a>
+  </div>
+</nav>
+
+<div class="unit-links"><a href="index.html">Índice de la unidad 3</a><a aria-disabled="true" title="Recurso no incluido en esta publicación">Cuaderno</a><a aria-disabled="true" title="Recurso no incluido en esta publicación">Solucionario</a></div><main>
+  <!-- 1. ACTIVACIÓN -->
+  <section id="antes" class="section-card">
+    <h2 class="section-title"><span class="section-num">1</span> Activación y conexiones previas</h2>
+    <p>Al restar dos ecuaciones de un sistema, ¿por qué hay que operar también con sus términos independientes? Prueba a eliminar \(x\) entre \(x+y=5\) y \(x-y=1\).</p><details><summary>Pista para empezar</summary><p>La igualdad debe seguir siendo verdadera a ambos lados: resta miembro a miembro, no solo los coeficientes.</p></details>
+  </section>
+
+  <!-- 2. TEORÍA FORMAL -->
+  <section id="teoria" class="section-card">
+    <h2 class="section-title"><span class="section-num">2</span> Fundamento teórico riguroso</h2>
+    <h3>1. Gauss: cambiar el sistema sin cambiar sus soluciones</h3>
+<p>Gauss transforma la matriz ampliada en otra equivalente con ceros debajo de los pivotes. Un <strong>pivote</strong> es el primer coeficiente no nulo de una fila escalonada. Cada paso debe indicar su operación y afectar a <strong>toda la fila, incluido el término independiente</strong>.</p><div class="table-scroll"><table><caption>Operaciones elementales por filas</caption><thead><tr><th scope="col">Operación permitida</th><th scope="col">Por qué conserva las soluciones</th></tr></thead><tbody><tr><td>\(F_i\leftrightarrow F_j\)</td><td>Cambia el orden de las ecuaciones.</td></tr><tr><td>\(F_i\leftarrow cF_i,\ c\ne0\)</td><td>Multiplica ambos miembros por un número no nulo; se puede deshacer.</td></tr><tr><td>\(F_i\leftarrow F_i+cF_j\)</td><td>Suma a una ecuación un múltiplo de otra; se puede deshacer restándolo.</td></tr></tbody></table></div><h4>Cómo decidir cada operación</h4>
+<ol><li><strong>Busca un pivote no nulo.</strong> En la primera columna, elige una fila con coeficiente de \(x\) distinto de cero. Un \(1\) o \(-1\) simplifica las cuentas. Si la primera posición es cero pero debajo hay un número no nulo, intercambia esas filas. No puedes dividir por un pivote cero.</li><li><strong>Haz cero lo que está debajo.</strong> Si el pivote es \(p\ne0\) y debajo hay \(a\), la operación \(F_i\leftarrow F_i-(a/p)F_j\) funciona porque \(a-(a/p)p=0\). Por ejemplo, debajo de un pivote \(1\), un \(2\) se elimina restando dos veces la fila del pivote. Calcula todos los elementos de la nueva fila.</li><li><strong>Avanza una fila y una columna.</strong> Trabaja ahora con las filas que quedan debajo, sin estropear los ceros ya obtenidos. Si una columna no tiene ningún candidato no nulo en esas filas, pasa a la siguiente columna: no todas las columnas tienen por qué tener pivote.</li><li><strong>Termina la escalera y léela.</strong> Los pivotes deben avanzar a la derecha y las filas nulas quedar abajo. Solo en esta forma puedes contar filas no nulas como rango. Para \(A\) mira las columnas de coeficientes; para \(A^*\), incluye también el término independiente.</li></ol>
+<p>Si hay solución única, la <strong>sustitución regresiva</strong> calcula las incógnitas de abajo arriba: la última ecuación determina una incógnita; su valor permite resolver la anterior. En un sistema compatible, las columnas sin pivote corresponden a <strong>variables libres</strong>: no quedan determinadas por una ecuación nueva y se eligen como parámetros. Las variables de las columnas con pivote se despejan en función de ellas.</p><div class="table-scroll"><table><caption>Antes de despejar, traduce cada fila a una ecuación.</caption><thead><tr><th scope="col">Fila que aparece al escalonar</th><th scope="col">Cómo se lee</th><th scope="col">Consecuencia</th></tr></thead><tbody><tr><td>\((0\;0\;c\mid d),\quad c\ne0\)</td><td>\(cz=d\)</td><td>Determina z=d/c; no es una contradicción.</td></tr><tr><td>\((0\;0\;0\mid0)\)</td><td>\(0=0\)</td><td>Se cumple siempre; no impone una condición nueva.</td></tr><tr><td>\((0\;0\;0\mid d),\quad d\ne0\)</td><td>\(0=d\)</td><td>Imposible; basta una fila así para que todo el sistema sea SI.</td></tr></tbody></table></div>
+<h3>2. Cramer: sustituir una columna cada vez</h3>
+<p>La regla de Cramer se aplica a un sistema <strong>cuadrado con \(\det A\ne0\)</strong>. Si \(A_i\) es la matriz que se obtiene al sustituir la columna de la incógnita \(x_i\) por la columna \(b\), entonces</p><div class="math-line">\[x_i=\frac{\det A_i}{\det A}.\]</div><p>En tres incógnitas escribimos \(x=\Delta_x/\Delta\), \(y=\Delta_y/\Delta\) y \(z=\Delta_z/\Delta\). Cada columna reúne los coeficientes de <em>una incógnita en todas las ecuaciones</em>: la primera es la de \(x\), la segunda la de \(y\) y la tercera la de \(z\). La columna \(b\) reúne los datos en el mismo orden de las ecuaciones. Sustituir una columna no significa cambiar una fila ni añadir \(b\) como cuarta columna: cada matriz auxiliar sigue siendo \(3\times3\).</p>
+<h4>Por qué esa sustitución recupera la incógnita</h4>
+<p>Llamemos \(C_1,C_2,C_3\) a las columnas de \(A\). La igualdad matricial \(AX=b\) dice que \(b=xC_1+yC_2+zC_3\). Al poner \(b\) en la primera columna y aplicar las propiedades del determinante:</p><div class="math-line">\[\Delta_x=\det(b,C_2,C_3)=x\det(C_1,C_2,C_3)=x\Delta.\]</div><p>Los términos que contienen \(yC_2\) o \(zC_3\) se anulan porque repiten una columna. Por eso, si \(\Delta\ne0\), dividir da \(x=\Delta_x/\Delta\). El mismo razonamiento se aplica a \(y\) y \(z\). La columna sustituida cambia; el denominador es siempre el mismo. Si \(\Delta=0\), esas fracciones no se pueden usar: hay que estudiar los rangos.</p>
+<h3>3. Cómo elegir y cómo terminar</h3>
+<p>Gauss sirve para clasificar y resolver cualquier sistema lineal, sea o no cuadrado. Suele ser eficiente si hay coeficientes sencillos para eliminar. Cramer resulta cómodo si los determinantes son fáciles o si se pide expresamente ese método. En un SCI, identifica las variables sin pivote, asígnales parámetros reales independientes y expresa las demás en función de ellos.</p>
+<p>Comprueba el resultado en <strong>todas las ecuaciones originales</strong>. Para una familia de soluciones, sustituye las expresiones con sus parámetros: comprobar un único miembro de la familia no comprueba los demás.</p>
+  </section>
+
+  <!-- 3. MODELOS RESUELTOS -->
+  <section id="ejemplos" class="section-card">
+    <h2 class="section-title"><span class="section-num">3</span> Modelos resueltos paso a paso</h2>
+    <article class="model"><h3>1. Gauss completo y sustitución regresiva</h3><div class="prompt"><p>Resuelve por Gauss y comprueba la solución en las tres ecuaciones originales.</p><div class="math-line">\[\begin{cases}x+y+z=6\\2x-y+z=3\\x+2y-z=2\end{cases}\]</div></div><div class="solution-text"><p><strong>Paso 1. Eliminamos \(x\).</strong> Elegimos el \(1\) de la primera fila como pivote. En la segunda hay un \(2\): restamos dos veces la primera para obtener \(2-2\cdot1=0\). En la tercera hay un \(1\): basta restar una vez la primera. La fila del pivote se conserva:</p><div class="math-line">\[\left(\begin{array}{rrr|r}1&amp;1&amp;1&amp;6\\2&amp;-1&amp;1&amp;3\\1&amp;2&amp;-1&amp;2\end{array}\right)\xrightarrow[\;F_3\leftarrow F_3-F_1\;]{F_2\leftarrow F_2-2F_1}\left(\begin{array}{rrr|r}1&amp;1&amp;1&amp;6\\0&amp;-3&amp;-1&amp;-9\\0&amp;1&amp;-2&amp;-4\end{array}\right).\]</div><p>Por ejemplo, la nueva segunda fila se calcula elemento a elemento, incluido el término independiente:</p><div class="math-line">\[(2,-1,1\mid3)-2(1,1,1\mid6)=(2-2,-1-2,1-2\mid3-12)=(0,-3,-1\mid-9).\]</div><p>En la tercera fila restamos una sola vez la primera:</p><div class="math-line">\[(1,2,-1\mid2)-(1,1,1\mid6)=(0,1,-2\mid-4).\]</div><p>Las dos operaciones usan la misma primera fila y ninguna utiliza la segunda recién calculada.</p><p><strong>Paso 2.</strong> Intercambiamos las dos últimas filas para usar un pivote 1 y evitar fracciones. Después eliminamos \(y\) de la última fila.</p><div class="math-line">\[\xrightarrow{F_2\leftrightarrow F_3}\left(\begin{array}{rrr|r}1&amp;1&amp;1&amp;6\\0&amp;1&amp;-2&amp;-4\\0&amp;-3&amp;-1&amp;-9\end{array}\right)\xrightarrow{F_3\leftarrow F_3+3F_2}\left(\begin{array}{rrr|r}1&amp;1&amp;1&amp;6\\0&amp;1&amp;-2&amp;-4\\0&amp;0&amp;-7&amp;-21\end{array}\right).\]</div><p>Sumamos \(3F_2\) porque \(-3+3\cdot1=0\). Los otros elementos de la última fila quedan \(0+3\cdot0=0\), \(-1+3(-2)=-7\) y \(-9+3(-4)=-21\). Ya no hay coeficientes debajo de los pivotes que eliminar.</p>
+<p><strong>Paso 3. Leemos antes de despejar.</strong> Los pivotes \(1,1,-7\) están en las columnas de \(x,y,z\). Hay tres filas no nulas tanto en los coeficientes como en la ampliada: ambos rangos son 3 y el sistema es SCD. La última fila significa \(0x+0y-7z=-21\): por eso se empieza por \(z\), después \(y\) y finalmente \(x\).</p><div class="math-line">\[-7z=-21\Rightarrow z=3,\qquad y-2z=-4\Rightarrow y=-4+6=2,\]</div><div class="math-line">\[x+y+z=6\Rightarrow x=6-2-3=1.\]</div><p><strong>Paso 4. Comprobamos:</strong> \(1+2+3=6\), \(2\cdot1-2+3=3\) y \(1+2\cdot2-3=2\). Por tanto, \((x,y,z)=(1,2,3)\).</p></div></article><article class="model"><h3>2. Cramer en un sistema 3 × 3</h3><div class="prompt"><p>Justifica que puedes aplicar Cramer, construye las tres matrices auxiliares y calcula la solución.</p><div class="math-line">\[\begin{cases}2x+y-z=1\\x-y+2z=5\\3x+2y+z=10\end{cases}\]</div></div><div class="solution-text"><p>La matriz de coeficientes es cuadrada. Calculamos su determinante por la primera fila para comprobar la hipótesis de Cramer:</p><div class="math-line">\[\Delta=\begin{vmatrix}2&amp;1&amp;-1\\1&amp;-1&amp;2\\3&amp;2&amp;1\end{vmatrix}=2(-1-4)-(1-6)-(2+3)=-10\ne0.\]</div><p>La columna conocida es \(b=(1,5,10)^T\): recoge 1 de la primera ecuación, 5 de la segunda y 10 de la tercera. Para calcular \(x\), sustituimos la <strong>primera columna</strong> \((2,1,3)^T\), que contiene sus coeficientes, por \(b\); dejamos intactas las de \(y\) y \(z\):</p><div class="math-line">\[A_x=\begin{pmatrix}1&amp;1&amp;-1\\5&amp;-1&amp;2\\10&amp;2&amp;1\end{pmatrix},\quad\Delta_x=1(-1-4)-1(5-20)-(10+10)=-10.\]</div><p>Para \(y\), sustituimos la <strong>segunda columna</strong>; las otras dos conservan sus posiciones:</p><div class="math-line">\[A_y=\begin{pmatrix}2&amp;1&amp;-1\\1&amp;5&amp;2\\3&amp;10&amp;1\end{pmatrix},\quad\Delta_y=2(5-20)-(1-6)-(10-15)=-20.\]</div><p>Para \(z\), sustituimos la <strong>tercera columna</strong>:</p><div class="math-line">\[A_z=\begin{pmatrix}2&amp;1&amp;1\\1&amp;-1&amp;5\\3&amp;2&amp;10\end{pmatrix},\quad\Delta_z=2(-10-10)-(10-15)+(2+3)=-30.\]</div><div class="math-line">\[x=\frac{-10}{-10}=1,\qquad y=\frac{-20}{-10}=2,\qquad z=\frac{-30}{-10}=3.\]</div><p>La comprobación recupera \(2+2-3=1\), \(1-2+6=5\) y \(3+4+3=10\). El sistema tiene la solución única \((1,2,3)\).</p></div></article><article class="model"><h3>3. Gauss con dos variables libres</h3><div class="prompt"><p>Resuelve el sistema y expresa todas las soluciones con parámetros reales independientes.</p><div class="math-line">\[\begin{cases}x+y+z=4\\2x+2y+2z=8\end{cases}\]</div></div><div class="solution-text"><p>La eliminación muestra una condición redundante:</p><div class="math-line">\[\left(\begin{array}{rrr|r}1&amp;1&amp;1&amp;4\\2&amp;2&amp;2&amp;8\end{array}\right)\xrightarrow{F_2\leftarrow F_2-2F_1}\left(\begin{array}{rrr|r}1&amp;1&amp;1&amp;4\\0&amp;0&amp;0&amp;0\end{array}\right).\]</div><p>La segunda fila representa \(0=0\): desaparece como condición, pero no dice que ninguna incógnita valga cero. Solo queda una fila no nula, incluso contando la columna ampliada: ambos rangos son 1. Con tres incógnitas, es SCI con \(3-1=2\) parámetros.</p>
+<p>El único pivote está en la columna de \(x\). No hay pivote bajo \(y\) ni bajo \(z\): podemos fijar sus valores por separado, \(y=s\) y \(z=t\), y la ecuación que queda determina \(x\). Usamos dos letras porque elegir \(y\) no obliga a dar el mismo valor a \(z\):</p><div class="math-line">\[x=4-y-z=4-s-t,\qquad(x,y,z)=(4-s-t,s,t),\quad s,t\in\mathbb R.\]</div><p>Al sustituir, \((4-s-t)+s+t=4\); la segunda ecuación da el doble, 8. Toda solución del sistema tiene esta forma, porque cualquier solución debe cumplir \(x=4-y-z\). Las elecciones \((s,t)=(0,0)\) y \((1,2)\) producen, por ejemplo, \((4,0,0)\) y \((1,1,2)\). Son dos soluciones particulares de una familia infinita.</p></div></article>
+  </section>
+
+  <!-- ENFOQUE PAU (CRÍTICO) -->
+  <section id="pau" class="pau-banner">
+    <h2 class="pau-title">4. Enfoque PAU Galicia (CIUG)</h2>
+    <p>Destrezas de examen y revisión razonada de errores:</p>
+    <div class="pau-grid">
+      <div class="pau-alert-box">
+        <strong>¿Cómo lo pregunta la CIUG?</strong>
+        <p>En la preparación PAU, una resolución debe permitir seguir las transformaciones y revisar la respuesta. Si la consigna fija Gauss o Cramer, muestra ese procedimiento; si permite elegir, justifica las condiciones del método elegido. Los baremos docentes de práctica no sustituyen los criterios oficiales de cada convocatoria. <a href="https://ciug.gal/pau/matematicas-aplicadas-as-ciencias-sociais-ii">Orientaciones, modelos y criterios de la CIUG</a>.</p>
+      </div>
+      <div class="pau-danger-box">
+        <strong>Errores que debes revisar</strong>
+        <p>No alteres solo los coeficientes dejando igual el término independiente. No uses Cramer con determinante cero. En un SCI, una solución particular no es la respuesta general. No fijes arbitrariamente en cero todas las variables libres y des por terminado el problema. Los baremos de este cuaderno son docentes; la corrección oficial depende de cada convocatoria.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PRÁCTICA GUIADA -->
+  <section id="practica" class="section-card">
+    <h2 class="section-title"><span class="section-num">5</span> Práctica guiada con feedback inmediato</h2>
+    <article class="practice-card"><div class="practice-question"><strong>1.</strong> Resuelve por eliminación el sistema \(x+y+z=7\), \(2x-y+z=2\), \(x+2y-z=4\). Introduce las tres coordenadas de la solución.</div><div class="practice-fields"><div class="practice-field"><label for="a0_0">x</label><input type="text" id="a0_0" data-question="0" placeholder="Tu respuesta" autocomplete="off" aria-describedby="format-a0_0 f0"><span class="input-format" id="format-a0_0">Admite fracciones o coma decimal.</span></div><div class="practice-field"><label for="a0_1">y</label><input type="text" id="a0_1" data-question="0" placeholder="Tu respuesta" autocomplete="off" aria-describedby="format-a0_1 f0"><span class="input-format" id="format-a0_1">Admite fracciones o coma decimal.</span></div><div class="practice-field"><label for="a0_2">z</label><input type="text" id="a0_2" data-question="0" placeholder="Tu respuesta" autocomplete="off" aria-describedby="format-a0_2 f0"><span class="input-format" id="format-a0_2">Admite fracciones o coma decimal.</span></div></div><button type="button" onclick="checkAnswer(0)">Comprobar</button><div id="f0" class="feedback" role="status" aria-live="polite"></div></article><article class="practice-card"><div class="practice-question"><strong>2.</strong> Para el sistema \(2x+y=8\), \(x-y=1\), calcula \(\Delta\), \(\Delta_x\) y \(\Delta_y\), y aplica Cramer.</div><div class="practice-fields"><div class="practice-field"><label for="a1_0">Determinante principal Δ</label><input type="text" id="a1_0" data-question="1" placeholder="Tu respuesta" autocomplete="off" aria-describedby="format-a1_0 f1"><span class="input-format" id="format-a1_0">Admite fracciones o coma decimal.</span></div><div class="practice-field"><label for="a1_1">Δx</label><input type="text" id="a1_1" data-question="1" placeholder="Tu respuesta" autocomplete="off" aria-describedby="format-a1_1 f1"><span class="input-format" id="format-a1_1">Admite fracciones o coma decimal.</span></div><div class="practice-field"><label for="a1_2">Δy</label><input type="text" id="a1_2" data-question="1" placeholder="Tu respuesta" autocomplete="off" aria-describedby="format-a1_2 f1"><span class="input-format" id="format-a1_2">Admite fracciones o coma decimal.</span></div><div class="practice-field"><label for="a1_3">x</label><input type="text" id="a1_3" data-question="1" placeholder="Tu respuesta" autocomplete="off" aria-describedby="format-a1_3 f1"><span class="input-format" id="format-a1_3">Admite fracciones o coma decimal.</span></div><div class="practice-field"><label for="a1_4">y</label><input type="text" id="a1_4" data-question="1" placeholder="Tu respuesta" autocomplete="off" aria-describedby="format-a1_4 f1"><span class="input-format" id="format-a1_4">Admite fracciones o coma decimal.</span></div></div><button type="button" onclick="checkAnswer(1)">Comprobar</button><div id="f1" class="feedback" role="status" aria-live="polite"></div></article><article class="practice-card"><div class="practice-question"><strong>3.</strong> Un sistema de 5 incógnitas se ha reducido sin contradicciones y tiene 3 pivotes en los coeficientes. Clasifícalo e indica cuántos parámetros libres necesita.</div><div class="practice-fields"><div class="practice-field"><label for="a2_0">Clasificación</label><input type="text" id="a2_0" data-question="2" placeholder="Tu respuesta" autocomplete="off" aria-describedby="format-a2_0 f2"><span class="input-format" id="format-a2_0">Escribe la clasificación con su nombre o sus siglas.</span></div><div class="practice-field"><label for="a2_1">Número de parámetros</label><input type="text" id="a2_1" data-question="2" placeholder="Tu respuesta" autocomplete="off" aria-describedby="format-a2_1 f2"><span class="input-format" id="format-a2_1">Admite fracciones o coma decimal.</span></div></div><button type="button" onclick="checkAnswer(2)">Comprobar</button><div id="f2" class="feedback" role="status" aria-live="polite"></div></article><article class="practice-card"><div class="practice-question"><strong>4.</strong> Al escalonar la ampliada aparece una fila \((0\;0\;0\mid-4)\). Indica la clasificación del sistema.</div><div class="practice-fields"><div class="practice-field"><label for="a3_0">Clasificación</label><input type="text" id="a3_0" data-question="3" placeholder="Tu respuesta" autocomplete="off" aria-describedby="format-a3_0 f3"><span class="input-format" id="format-a3_0">Escribe la clasificación con su nombre o sus siglas.</span></div></div><button type="button" onclick="checkAnswer(3)">Comprobar</button><div id="f3" class="feedback" role="status" aria-live="polite"></div></article>
+  </section>
+
+  <!-- 5. SÍNTESIS Y CLAVES -->
+  <section id="resumen" class="section-card">
+    <h2 class="section-title"><span class="section-num">6</span> Síntesis y formulario</h2>
+    <p><strong>Gauss:</strong> ampliada → operaciones elementales completas → forma escalonada → clasificación → sustitución regresiva o parámetros → comprobación.</p><p><strong>Cramer:</strong> sistema cuadrado y \(\Delta\ne0\); \(x_i=\Delta_i/\Delta\), sustituyendo la columna de \(x_i\) por \(b\). En un SCI, expresa la familia completa e indica el dominio real de sus parámetros.</p><ul><li>¿He escrito cada operación y la he aplicado a toda la fila?</li><li>¿Compruebo que el determinante no se anula antes de usar Cramer?</li><li>¿He verificado todas las ecuaciones y, si hay parámetros, toda la familia?</li></ul><p>Criterios: CE3.3, CE3.5, CE5.2.</p>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <div class="footer-meta">
+    <span>Creado por:</span>
+    <span class="footer-highlight">IES de Teis - Departamento de Matemáticas</span>
+    <span class="footer-separator">|</span>
+    <span>Licencia:</span>
+    <a class="footer-highlight" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>
+  </div>
+</footer>
+
+<script>const practiceData=[{"prompt": "Resuelve por eliminación el sistema \\(x+y+z=7\\), \\(2x-y+z=2\\), \\(x+2y-z=4\\). Introduce las tres coordenadas de la solución.", "fields": [{"label": "x", "type": "number", "answer": "1"}, {"label": "y", "type": "number", "answer": "3"}, {"label": "z", "type": "number", "answer": "3"}], "yes": "La solución es (1,3,3): los tres miembros izquierdos valen 7, 2 y 4, respectivamente, y coinciden con todos los datos.", "no": "Resta dos veces la primera ecuación a la segunda y la primera a la tercera. Después elimina y y aplica sustitución regresiva."}, {"prompt": "Para el sistema \\(2x+y=8\\), \\(x-y=1\\), calcula \\(\\Delta\\), \\(\\Delta_x\\) y \\(\\Delta_y\\), y aplica Cramer.", "fields": [{"label": "Determinante principal Δ", "type": "number", "answer": "-3"}, {"label": "Δx", "type": "number", "answer": "-9"}, {"label": "Δy", "type": "number", "answer": "-6"}, {"label": "x", "type": "number", "answer": "3"}, {"label": "y", "type": "number", "answer": "2"}], "yes": "Δ=−3 no es cero; al sustituir columnas se obtienen Δx=−9 y Δy=−6. Por tanto x=3, y=2; 2·3+2=8 y 3−2=1.", "no": "La matriz de coeficientes es \\(A=\\begin{pmatrix}2&1\\\\1&-1\\end{pmatrix}\\) y la columna conocida es \\(b=\\begin{pmatrix}8\\\\1\\end{pmatrix}\\). Sustituye una columna cada vez y conserva el orden."}, {"prompt": "Un sistema de 5 incógnitas se ha reducido sin contradicciones y tiene 3 pivotes en los coeficientes. Clasifícalo e indica cuántos parámetros libres necesita.", "fields": [{"label": "Clasificación", "type": "classification", "answer": "SCI"}, {"label": "Número de parámetros", "type": "number", "answer": "2"}], "yes": "Sin contradicciones, ambos rangos son 3. Como hay cinco incógnitas, es SCI con 5−3=2 variables libres.", "no": "Compara el número de pivotes con n=5. Las variables sin pivote se toman como parámetros independientes."}, {"prompt": "Al escalonar la ampliada aparece una fila \\((0\\;0\\;0\\mid-4)\\). Indica la clasificación del sistema.", "fields": [{"label": "Clasificación", "type": "classification", "answer": "SI"}], "yes": "La fila representa 0=−4. Es una contradicción: el sistema es incompatible, aunque otras filas sí tengan pivotes.", "no": "Traduce la fila a una ecuación. Una fila nula solo es redundante cuando también es cero el término independiente."}];
+/* Respuestas estructuradas: números, clasificaciones, raíces y polinomios. */
+function readNumber(value) {
+  const s = String(value).trim().replace(/−/g, '-').replace(',', '.');
+  if (/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)) return Number(s);
+  const m = s.match(/^([-+]?\d+(?:\.\d+)?)\s*\/\s*([-+]?\d+(?:\.\d+)?)$/);
+  return m && Number(m[2]) !== 0 ? Number(m[1]) / Number(m[2]) : NaN;
+}
+function normalizeClass(value) {
+  const s = String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z]/g, '').replace(/^sistema/, '');
+  return ({si:'SI',incompatible:'SI',scd:'SCD',compatibledeterminado:'SCD',
+    sci:'SCI',compatibleindeterminado:'SCI'})[s] || '';
+}
+function readRoots(value) {
+  let s = String(value).trim().replace(/−/g, '-').replace(/k\s*=/gi, '').replace(/[{}()[\]]/g, '');
+  const pair = s.match(/^±\s*(\d+(?:\.\d+)?)$/);
+  if (pair) return [-Number(pair[1]), Number(pair[1])];
+  const values = s.split(/\s*(?:;|,|\by\b)\s*/).map(readNumber);
+  return values.length && values.every(Number.isFinite) ? [...new Set(values)].sort((a,b)=>a-b) : [];
+}
+function polynomialCoefficients(value) {
+  /* El analizador opera sobre coeficientes; nunca ejecuta la respuesta como código. */
+  let source = String(value).trim().toLowerCase().replace(/−/g, '-').replace(/²/g, '^2')
+    .replace(/³/g, '^3').replace(/[·×]/g, '*').replace(/\s/g, '').replace(/,/g, '.');
+  if (!source || source.length > 160 || /[^\d.k+\-*/^()]/.test(source)) throw Error('Expresión no válida');
+  const tokens = source.match(/(?:\d+(?:\.\d*)?|\.\d+)|k|[+\-*/^()]/g) || [];
+  if (tokens.join('') !== source) throw Error('Expresión incompleta');
+  let pos = 0;
+  const trim = a => {while(a.length>1 && Math.abs(a.at(-1))<1e-12)a.pop();return a;};
+  const add = (a,b,sign=1) => trim(Array.from({length:Math.max(a.length,b.length)},(_,i)=>(a[i]||0)+sign*(b[i]||0)));
+  const mul = (a,b) => {
+    if(a.length+b.length>10)throw Error('Grado demasiado alto');
+    const c=Array(a.length+b.length-1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>c[i+j]+=x*y));return trim(c);
+  };
+  function atom() {
+    const t=tokens[pos++];
+    if(t==='k')return [0,1];
+    if(t==='('){const a=sum();if(tokens[pos++]!==')')throw Error('Paréntesis');return a;}
+    if(t && /^(?:\d|\.)/.test(t))return [Number(t)];
+    throw Error('Falta un término');
+  }
+  function power() {
+    let a=atom();
+    if(tokens[pos]==='^'){
+      pos++;const t=tokens[pos++];const n=Number(t);
+      if(!/^\d+$/.test(t||'')||n>8)throw Error('Exponente');
+      let b=[1];for(let i=0;i<n;i++)b=mul(b,a);a=b;
+    }
+    return a;
+  }
+  function unary(){if(tokens[pos]==='+'){pos++;return unary();}if(tokens[pos]==='-'){pos++;return unary().map(x=>-x);}return power();}
+  function product(){
+    let a=unary();
+    while(pos<tokens.length){
+      const t=tokens[pos],implicit=t==='('||t==='k';
+      if(t!=='*'&&t!=='/'&&!implicit)break;
+      if(!implicit)pos++;
+      const b=unary();
+      if(t==='/'){if(b.length!==1||Math.abs(b[0])<1e-12)throw Error('Divisor');a=a.map(x=>x/b[0]);}
+      else a=mul(a,b);
+    }
+    return a;
+  }
+  function sum(){let a=product();while(tokens[pos]==='+'||tokens[pos]==='-'){const op=tokens[pos++];a=add(a,product(),op==='+'?1:-1);}return a;}
+  const result=trim(sum());
+  if(pos!==tokens.length||result.some(x=>!Number.isFinite(x)))throw Error('Expresión incompleta');
+  return result;
+}
+function answerMatches(field, value) {
+  if (!String(value).trim()) return false;
+  if (field.type === 'number') {
+    const a=readNumber(value),b=readNumber(field.answer);
+    return Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<1e-9;
+  }
+  if (field.type === 'classification') return normalizeClass(value) === field.answer;
+  if (field.type === 'dimensions') {
+    const s=String(value).toLowerCase().replace(/×/g,'x').replace(/[()\s]/g,'');
+    return s===String(field.answer).toLowerCase().replace(/\s/g,'');
+  }
+  if (field.type === 'roots') {
+    const a=readRoots(value),b=[...new Set(field.answer.map(Number))].sort((x,y)=>x-y);
+    return a.length===b.length&&a.every((v,i)=>Math.abs(v-b[i])<1e-9);
+  }
+  if (field.type === 'polynomial') {
+    try {
+      const a=polynomialCoefficients(value),b=polynomialCoefficients(field.answer);
+      return a.length===b.length&&a.every((v,i)=>Math.abs(v-b[i])<1e-9);
+    } catch {return false;}
+  }
+  return false;
+}
+function checkAnswer(i) {
+  const q=practiceData[i],feedback=document.getElementById('f'+i);
+  let complete=true;
+  const checks=q.fields.map((field,j)=>{
+    const input=document.getElementById('a'+i+'_'+j);
+    if(!input.value.trim())complete=false;
+    const ok=answerMatches(field,input.value);input.setAttribute('aria-invalid',String(!ok));return ok;
+  });
+  const ok=checks.every(Boolean);
+  feedback.className='feedback '+(ok?'ok':'no');
+  feedback.innerHTML=!complete?'Completa todos los campos antes de comprobar.':(ok?'Correcto. ':'Revisa tu respuesta. ')+(ok?q.yes:q.no);
+  if(window.MathJax?.typesetPromise)MathJax.typesetPromise([feedback]).catch(()=>{});
+}
+document.querySelectorAll('.practice-card input').forEach(input=>input.addEventListener('keydown',event=>{
+  if(event.key==='Enter'){event.preventDefault();checkAnswer(Number(input.dataset.question));}
+}));
+</script></body>
+</html>

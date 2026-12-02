@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S03 · El producto matricial y su dimensión encadenada · Teoría CCSS II</title>
+  <style>
+    :root {
+      --ink: #111b24;
+      --muted: #4e6070;
+      --line: #c8d7e3;
+      --primary: #15456f;
+      --primary-dark: #0d2f4d;
+      --primary-light: #eaf3fa;
+      --accent: #9a6513;
+      --accent-soft: #fcf6eb;
+      --pau-red: #a52828;
+      --pau-red-soft: #fdf2f2;
+      --success: #17683e;
+      --success-soft: #eef8f2;
+      --paper: #ffffff;
+      --bg: #f3f6f9;
+      --card-shadow: 0 4px 18px rgba(13, 47, 77, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    .header-hero {
+      background: linear-gradient(140deg, var(--primary-dark), #1d5985);
+      color: #fff;
+      padding: 38px 24px 30px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .header-content {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .badge-course {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+    .header-hero h1 {
+      margin: 0 0 8px;
+      font-size: 2.2rem;
+      line-height: 1.15;
+    }
+    .header-hero p {
+      margin: 0 0 18px;
+      font-size: 1.05rem;
+      color: #e3edf5;
+      max-width: 75ch;
+    }
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .goal-card {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      padding: 12px 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent);
+      font-size: 0.88rem;
+    }
+    .goal-card strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* BARRA DE NAVEGACIÓN FIJA / STICKY */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .nav-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 6px 16px;
+      overflow-x: auto;
+    }
+    .nav-btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover, .nav-btn:focus-visible {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+    .nav-btn.pau-nav {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(154, 101, 19, 0.2);
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    main {
+      max-width: 1040px;
+      margin: 30px auto 60px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* SECCIONES Y TARJETAS */
+    .section-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 26px 30px;
+      box-shadow: var(--card-shadow);
+      scroll-margin-top: 60px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    /* ENFOQUE PAU CARD */
+    .pau-banner {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      border-radius: 10px;
+      padding: 24px 28px;
+    }
+    .pau-title {
+      color: var(--accent);
+      font-size: 1.25rem;
+      font-weight: 850;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pau-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .pau-alert-box {
+      background: #fff;
+      border: 1px solid #e3c79a;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+    .pau-danger-box {
+      background: var(--pau-red-soft);
+      border: 1px solid #f1c3c3;
+      border-left: 4px solid var(--pau-red);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: #6a1414;
+    }
+
+    /* EJEMPLOS RESUELTOS */
+    .example-box {
+      background: var(--primary-light);
+      border: 1px solid #b8d4ed;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+    .example-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    /* PRÁCTICA INTERACTIVA */
+    .practice-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      background: #fafcff;
+    }
+    .practice-header {
+      font-weight: 750;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .btn-check {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-weight: 750;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.15s ease;
+    }
+    .btn-check:hover { background: var(--primary-dark); }
+    .practice-feedback {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      display: none;
+      font-size: 0.92rem;
+    }
+    .feedback-ok { background: var(--success-soft); border: 1px solid #b2e4c8; color: var(--success); }
+    .feedback-error { background: var(--pau-red-soft); border: 1px solid #f3c2c2; color: var(--pau-red); }
+
+    /* FOOTER */
+    .app-footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      background: #fff;
+    }
+    .footer-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    .footer-highlight {
+      font-weight: 800;
+      color: var(--ink);
+      background: var(--primary-light);
+      padding: 2px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+  </style>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script>
+    function checkPractice(id, correctVal, okMsg, errMsg) {
+      const input = document.getElementById('input-' + id);
+      const fb = document.getElementById('fb-' + id);
+      if (!input || !fb) return;
+      
+      let val = input.value.trim().toLowerCase().replace(/\s+/g, '');
+      let target = String(correctVal).trim().toLowerCase().replace(/\s+/g, '');
+      
+      fb.style.display = 'block';
+      if (val === target) {
+        fb.className = 'practice-feedback feedback-ok';
+        fb.innerHTML = '<strong>✓ ¡Correcto!</strong> ' + okMsg;
+      } else {
+        fb.className = 'practice-feedback feedback-error';
+        fb.innerHTML = '<strong>✗ Revisa tu respuesta:</strong> ' + errMsg;
+      }
+    }
+  </script>
+
+<link rel="stylesheet" href="../../assets/volver-curso.css">
+
+  <link rel="stylesheet" href="../../estilos/theme.css">
+  <link rel="stylesheet" href="../../estilos/materiales.css">
+</head>
+<body>
+<a class="course-return" href="../../index.html">← Calendario general del curso</a>
+
+<header class="header-hero">
+  <div class="header-content">
+    <span class="badge-course">MATEMÁTICAS CCSS II · 2.º BACHARELATO · UD 01</span>
+    <h1>S03. El producto matricial y su dimensión encadenada</h1>
+    <p>Multiplicar matrices comprendiendo la condición de encadenamiento dimensional y su interpretación económica de costes e ingresos.</p>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <strong>Hoy aprenderé</strong>
+        El algoritmo fila por columna, la condición obligatoria de compatibilidad columnas(A) = filas(B) y por qué el producto en matrices NO es conmutativo.
+      </div>
+      <div class="goal-card">
+        <strong>Me ayudará recordar</strong>
+        El producto escalar de dos vectores en el plano (\(\vec{u} \cdot \vec{v} = u_1 v_1 + u_2 v_2\)).
+      </div>
+      <div class="goal-card">
+        <strong>Relevancia en la PAU</strong>
+        Es el núcleo operativo absoluto del bloque de Álgebra en la PAU. Cualquier fallo en la multiplicación de matrices invalida el ejercicio completo de 2.5 puntos.
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar" aria-label="Navegación de la lección">
+  <div class="nav-container">
+    <a href="#antes" class="nav-btn">1. Activación</a>
+    <a href="#teoria" class="nav-btn">2. Teoría Formal</a>
+    <a href="#ejemplos" class="nav-btn">3. Modelos Resueltos</a>
+    <a href="#pau" class="nav-btn pau-nav">★ Enfoque PAU</a>
+    <a href="#practica" class="nav-btn">4. Práctica Guiada</a>
+    <a href="#resumen" class="nav-btn">5. Síntesis y Claves</a>
+  </div>
+</nav>
+
+<main>
+  <!-- 1. ACTIVACIÓN -->
+  <section id="antes" class="section-card">
+    <h2 class="section-title"><span class="section-num">1</span> Activación y conexiones previas</h2>
+    
+      <p>Si compras 3 cuadernos a 2 € cada uno, 4 bolígrafos a 1.5 € y 2 carpetas a 3.5 €, ¿cómo calcularías el gasto total? Si expresas las cantidades en una fila \(\begin{pmatrix} 3 & 4 & 2 \end{pmatrix}\) y los precios en una columna \(\begin{pmatrix} 2 \\ 1.5 \\ 3.5 \end{pmatrix}\), ¿qué operación vectorial estás realizando?</p>
+      <details style="margin-top: 12px; padding: 12px; background: var(--primary-light); border-radius: 6px; border: 1px solid #c0d8ed;">
+        <summary style="font-weight: 700; color: var(--primary); cursor: pointer;">💡 Pista de activación</summary>
+        <p style="margin: 8px 0 0;">Multiplicas cada cantidad por su respectivo precio y sumas los resultados: \(3(2) + 4(1.5) + 2(3.5) = 6 + 6 + 7 = 19\) €. Ese es exactamente el fundamento del producto fila por columna.</p>
+      </details>
+    
+  </section>
+
+  <!-- 2. TEORÍA FORMAL -->
+  <section id="teoria" class="section-card">
+    <h2 class="section-title"><span class="section-num">2</span> Fundamento teórico riguroso</h2>
+    
+      <h3 style="color: var(--primary);">1. Condición de encadenamiento dimensional</h3>
+      <p>Dos matrices \(A\) y \(B\) pueden multiplicarse \(A \cdot B\) si y solo si el <strong>número de columnas de \(A\) coincide con el número de filas de \(B\)</strong>:</p>
+      \[(m \times \mathbf{k}) \cdot (\mathbf{k} \times n) \implies (m \times n)\]
+      <p>El resultado es una matriz cuyas filas coinciden con las de \(A\) y cuyas columnas coinciden con las de \(B\).</p>
+      
+      <h3 style="color: var(--primary); margin-top: 20px;">2. Algoritmo fila por columna</h3>
+      <p>El elemento \(c_{ij}\) de la matriz producto \(C = A \cdot B\) se obtiene multiplicando escalarmente la <strong>fila \(i\) de \(A\)</strong> por la <strong>columna \(j\) de \(B\)</strong>:</p>
+      \[c_{ij} = \sum_{p=1}^k a_{ip} \cdot b_{pj} = a_{i1} b_{1j} + a_{i2} b_{2j} + \cdots + a_{ik} b_{kj}\]
+      
+      <h3 style="color: var(--primary); margin-top: 20px;">3. Propiedades del producto matricial</h3>
+      <ul>
+        <li><strong>Asociativa:</strong> \(A \cdot (B \cdot C) = (A \cdot B) \cdot C\).</li>
+        <li><strong>Distributiva respecto de la suma:</strong>
+          <ul>
+            <li>Por la izquierda: \(A \cdot (B + C) = A \cdot B + A \cdot C\).</li>
+            <li>Por la derecha: \((A + B) \cdot C = A \cdot C + B \cdot C\).</li>
+          </ul>
+        </li>
+        <li><strong>Elemento neutro:</strong> La matriz identidad \(I\) cumple \(A \cdot I_n = I_m \cdot A = A\).</li>
+        <li><strong>⚠️ NO CONMUTATIVO:</strong> En general, \(A \cdot B \neq B \cdot A\). En muchos casos, uno de los dos productos ni siquiera está definido.</li>
+      </ul>
+    
+  </section>
+
+  <!-- 3. MODELOS RESUELTOS -->
+  <section id="ejemplos" class="section-card">
+    <h2 class="section-title"><span class="section-num">3</span> Modelos resueltos paso a paso</h2>
+    
+      <div class="example-box">
+        <div class="example-title">Modelo 1: Multiplicación estándar 2x2 y comprobación de no conmutatividad</div>
+        <p><strong>Enunciado:</strong> Dadas \(A = \begin{pmatrix} 2 & -1 \\ 3 & 4 \end{pmatrix}\) y \(B = \begin{pmatrix} 1 & 5 \\ -2 & 0 \end{pmatrix}\), calcular \(A \cdot B\) y \(B \cdot A\).</p>
+        <p><strong>Resolución:</strong></p>
+        <p>Calculamos \(A \cdot B\):</p>
+        \[A \cdot B = \begin{pmatrix} 2(1) + (-1)(-2) & 2(5) + (-1)(0) \\ 3(1) + 4(-2) & 3(5) + 4(0) \end{pmatrix} = \begin{pmatrix} 2 + 2 & 10 + 0 \\ 3 - 8 & 15 + 0 \end{pmatrix} = \begin{pmatrix} 4 & 10 \\ -5 & 15 \end{pmatrix}\]
+        <p>Calculamos \(B \cdot A\):</p>
+        \[B \cdot A = \begin{pmatrix} 1(2) + 5(3) & 1(-1) + 5(4) \\ -2(2) + 0(3) & -2(-1) + 0(4) \end{pmatrix} = \begin{pmatrix} 2 + 15 & -1 + 20 \\ -4 + 0 & 2 + 0 \end{pmatrix} = \begin{pmatrix} 17 & 19 \\ -4 & 2 \end{pmatrix}\]
+        <p>Se evidencia de forma concluyente que \(A \cdot B \neq B \cdot A\).</p>
+      </div>
+      
+      <div class="example-box">
+        <div class="example-title">Modelo 2: Producto de matrices rectangulares (cambio de dimensión)</div>
+        <p><strong>Enunciado:</strong> Dadas \(M = \begin{pmatrix} 1 & 0 & 2 \\ -1 & 3 & 1 \end{pmatrix} \in M_{2 \times 3}\) y \(N = \begin{pmatrix} 2 & -1 \\ 1 & 0 \\ 3 & 2 \end{pmatrix} \in M_{3 \times 2}\), calcular \(M \cdot N\).</p>
+        <p><strong>Resolución:</strong></p>
+        <p>Dimensión resultante: \((2 \times 3) \cdot (3 \times 2) = (2 \times 2)\).</p>
+        \[M \cdot N = \begin{pmatrix} 1(2)+0(1)+2(3) & 1(-1)+0(0)+2(2) \\ -1(2)+3(1)+1(3) & -1(-1)+3(0)+1(2) \end{pmatrix} = \begin{pmatrix} 2 + 0 + 6 & -1 + 0 + 4 \\ -2 + 3 + 3 & 1 + 0 + 2 \end{pmatrix} = \begin{pmatrix} 8 & 3 \\ 4 & 3 \end{pmatrix}\]
+      </div>
+      
+      <div class="example-box">
+        <div class="example-title">Modelo 3: Interpretación económica de costes e ingresos</div>
+        <p><strong>Enunciado:</strong> Una empresa de Vigo fabrica dos productos \(P_1\) y \(P_2\). La matriz de unidades vendidas en dos tiendas es \(V = \begin{pmatrix} 100 & 150 \\ 80 & 120 \end{pmatrix}\) (filas: tiendas; columnas: \(P_1, P_2\)). Si los precios unitarios son \(P = \begin{pmatrix} 12 \\ 18 \end{pmatrix}\) euros, calcular los ingresos totales por tienda.</p>
+        <p><strong>Resolución:</strong></p>
+        \[I = V \cdot P = \begin{pmatrix} 100(12) + 150(18) \\ 80(12) + 120(18) \end{pmatrix} = \begin{pmatrix} 1200 + 2700 \\ 960 + 2160 \end{pmatrix} = \begin{pmatrix} 3900 \\ 3120 \end{pmatrix}\]
+        <p>La tienda 1 ingresa 3 900 € y la tienda 2 ingresa 3 120 €.</p>
+      </div>
+    
+  </section>
+
+  <!-- ENFOQUE PAU (CRÍTICO) -->
+  <section id="pau" class="pau-banner">
+    <h2 class="pau-title">★ Enfoque PAU Galicia (CIUG)</h2>
+    <p>Orientaciones oficiales y criterios de corrección de los tribunales universitarios:</p>
+    <div class="pau-grid">
+      <div class="pau-alert-box">
+        <strong>¿Cómo lo pregunta la CIUG?</strong>
+        <p>El tribunal de la CIUG penaliza sistemáticamente asumir que el producto conmuta (por ejemplo, escribir \(X = B \cdot A^{-1}\) cuando la ecuación era \(AX = B\), restando 0.75 puntos). En los ejercicios con contexto de empresa, se debe especificar qué representa cada fila y columna antes de operar.</p>
+      </div>
+      <div class="pau-danger-box">
+        <strong>⚠️ Errores graves y penalizaciones</strong>
+        <p>Multiplicar elemento a elemento (\(a_{ij} \cdot b_{ij}\)) en lugar de aplicar el producto fila por columna (error conceptual gravísimo); intentar multiplicar matrices cuyas dimensiones internas no coinciden; alterar el orden del producto en una ecuación matricial.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PRÁCTICA GUIADA -->
+  <section id="practica" class="section-card">
+    <h2 class="section-title"><span class="section-num">4</span> Práctica guiada con feedback inmediato</h2>
+    
+      <div class="practice-item">
+        <div class="practice-header">Actividad 1. Dimensión resultante</div>
+        <p>Si multiplicamos una matriz de orden 3x2 por una matriz de orden 2x4, ¿cuál será la dimensión de la matriz resultante? (ej. 3x4):</p>
+        <input type="text" id="input-s3-p1" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 120px;" placeholder="ej: 3x4">
+        <button class="btn-check" onclick="checkPractice('s3-p1', '3x4', '¡Perfecto! (3x2) por (2x4) da una matriz 3x4.', 'Recuerda: los extremos dan la dimensión resultante: m x n.')">Comprobar</button>
+        <div id="fb-s3-p1" class="practice-feedback"></div>
+      </div>
+      
+      <div class="practice-item">
+        <div class="practice-header">Actividad 2. Cálculo de un elemento del producto</div>
+        <p>Dadas \(A = \begin{pmatrix} 1 & 3 \\ 2 & 0 \end{pmatrix}\) y \(B = \begin{pmatrix} 4 & -1 \\ 2 & 5 \end{pmatrix}\), ¿cuál es el valor del elemento \(c_{11}\) de \(C = A \cdot B\)?</p>
+        <input type="text" id="input-s3-p2" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 120px;" placeholder="valor numérico">
+        <button class="btn-check" onclick="checkPractice('s3-p2', '10', '¡Correcto! 1(4) + 3(2) = 4 + 6 = 10.', 'Multiplica la fila 1 de A por la columna 1 de B: 1*4 + 3*2.')">Comprobar</button>
+        <div id="fb-s3-p2" class="practice-feedback"></div>
+      </div>
+      
+      <div class="practice-item">
+        <div class="practice-header">Actividad 3. Elemento neutro del producto</div>
+        <p>¿Qué matriz actúa como elemento neutro del producto para matrices cuadradas de orden 2? (Escribe: identidad o nula):</p>
+        <input type="text" id="input-s3-p3" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 120px;" placeholder="identidad o nula">
+        <button class="btn-check" onclick="checkPractice('s3-p3', 'identidad', 'Exacto: la matriz identidad I cumple A · I = I · A = A.', 'El elemento neutro multiplicativo es la matriz identidad.')">Comprobar</button>
+        <div id="fb-s3-p3" class="practice-feedback"></div>
+      </div>
+      
+      <div class="practice-item">
+        <div class="practice-header">Actividad 4. Conmutatividad en matrices</div>
+        <p>¿Se cumple siempre \(A \cdot B = B \cdot A\) para matrices cuadradas del mismo orden? (Responde si o no):</p>
+        <input type="text" id="input-s3-p4" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 120px;" placeholder="si o no">
+        <button class="btn-check" onclick="checkPractice('s3-p4', 'no', '¡Fundamental! El producto matricial NO es conmutativo en general.', 'El producto de matrices en general NO cumple la propiedad conmutativa.')">Comprobar</button>
+        <div id="fb-s3-p4" class="practice-feedback"></div>
+      </div>
+    
+  </section>
+
+  <!-- 5. SÍNTESIS Y CLAVES -->
+  <section id="resumen" class="section-card">
+    <h2 class="section-title"><span class="section-num">5</span> Síntesis y formulario</h2>
+    
+      <div style="background: var(--soft); padding: 18px 22px; border-radius: 8px; border-left: 4px solid var(--primary);">
+        <h3 style="margin-top: 0; color: var(--primary);">Formulario de bolsillo · Sesión 03</h3>
+        <ul>
+          <li><strong>Condición de encadenamiento:</strong> \(A_{m \times k} \cdot B_{k \times n} = C_{m \times n}\).</li>
+          <li><strong>Cálculo:</strong> \(c_{ij} = \text{fila } i \text{ de } A \times \text{columna } j \text{ de } B\).</li>
+          <li><strong>¡Atención!:</strong> \(A \cdot B \neq B \cdot A\) (no conmutatividad).</li>
+          <li><strong>Neutro multiplicativo:</strong> \(A \cdot I = I \cdot A = A\).</li>
+        </ul>
+      </div>
+      <div style="margin-top: 18px;">
+        <h4>Lista de autoverificación:</h4>
+        <ol>
+          <li>¿Compruebo que las columnas de la primera coinciden con las filas de la segunda antes de multiplicar?</li>
+          <li>¿Multiplico siempre fila por columna y sumo los productos intermedios?</li>
+          <li>¿Recuerdo que cambiar el orden en un producto de matrices altera completamente el resultado?</li>
+        </ol>
+      </div>
+    
+  </section>
+</main>
+
+<footer class="app-footer">
+  <div class="footer-meta">
+    <span>Creado por:</span>
+    <span class="footer-highlight">IES de Teis - Departamento de Matemáticas</span>
+    <span class="footer-separator">|</span>
+    <span>Licencia:</span>
+    <a class="footer-highlight" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>
+  </div>
+</footer>
+
+</body>
+</html>

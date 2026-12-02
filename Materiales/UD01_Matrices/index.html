@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UD01: Matrices y Álgebra Matricial · Portal de Teoría y Recursos · IES de Teis</title>
+
+  <!-- Tipografía Google Fonts moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- MathJax CDN para fórmulas matemáticas -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --line-light: #e2e8f0;
+      --primary: #15456f;
+      --primary-dark: #0d2f4d;
+      --primary-light: #f0f7fc;
+      --accent: #9a6513;
+      --accent-soft: #fdf8ed;
+      --pau-red: #a52828;
+      --pau-red-soft: #fef2f2;
+      --success: #166534;
+      --success-soft: #f0fdf4;
+      --card-bg: #ffffff;
+      --bg: #f8fafc;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 14px 34px rgba(15, 23, 42, 0.1);
+      --shadow-hover: 0 12px 28px rgba(21, 69, 111, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* HERO HEADER */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, #174b78 50%, #1e5e94 100%);
+      color: #ffffff;
+      padding: 48px 24px 40px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-badge.highlight {
+      background: #fbf0d9;
+      color: #784a00;
+      border-color: #e5b357;
+    }
+
+    .hero h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.6rem;
+      font-weight: 800;
+      margin: 0 0 12px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p.lead {
+      font-size: 1.12rem;
+      color: #e0edfa;
+      max-width: 820px;
+      margin: 0 0 26px;
+      font-weight: 400;
+    }
+
+    /* KPI STATS ROW */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .kpi-num {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .kpi-num span.accent {
+      color: #f7cb73;
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      color: #cfdfef;
+      font-weight: 500;
+    }
+
+    /* ACTION BAR */
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-hero-primary {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-hero-primary:hover {
+      background: #f0f7fc;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-hero-outline {
+      background: transparent;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-hero-outline:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #ffffff;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 36px 20px 60px;
+    }
+
+    /* CONTROLS BAR (SEARCH & FILTER) */
+    .controls-wrapper {
+      background: var(--card-bg);
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1 1 300px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 16px 10px 42px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--ink);
+      background: #fdfdfd;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(21, 69, 111, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.1rem;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* SECTION HEADER */
+    .section-title-wrap {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      border-bottom: 2px solid var(--line-light);
+      padding-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* SESSIONS GRID */
+    .sessions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 22px;
+      margin-bottom: 48px;
+    }
+
+    /* SESSION CARD */
+    .session-card {
+      background: var(--card-bg);
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s;
+      position: relative;
+    }
+
+    .session-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: #b7d1e8;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .session-badge {
+      display: inline-block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #c9e0f2;
+    }
+
+    .card-ce-tags {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .ce-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      cursor: help;
+    }
+
+    .card-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 0 0 10px;
+      line-height: 1.35;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0 0 16px;
+      line-height: 1.5;
+      flex-grow: 1;
+    }
+
+    .card-pau-focus {
+      background: var(--pau-red-soft);
+      border-left: 3px solid var(--pau-red);
+      padding: 8px 12px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.82rem;
+      color: #7f1d1d;
+      margin-bottom: 18px;
+    }
+
+    .card-pau-focus strong {
+      color: var(--pau-red);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .card-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .feature-pill {
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #64748b;
+    }
+
+    .card-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      background: var(--primary);
+      color: #ffffff;
+      transition: background 0.18s, transform 0.15s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .card-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* PEDAGOGICAL ROADMAP BOX */
+    .study-box {
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-md);
+      padding: 26px 28px;
+      margin-bottom: 48px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .study-box h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      margin: 0 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .study-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .study-step {
+      background: #f8fafc;
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .study-step-num {
+      display: inline-block;
+      width: 26px;
+      height: 26px;
+      line-height: 26px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .study-step h4 {
+      margin: 0 0 4px;
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+    }
+
+    .study-step p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0d2338;
+      color: #cbd5e1;
+      padding: 32px 20px;
+      text-align: center;
+      font-size: 0.86rem;
+      border-top: 1px solid #1e3a5f;
+    }
+
+    footer a {
+      color: #93c5fd;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-content {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .footer-tagline {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 34px 18px 30px;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .sessions-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .controls-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="../../assets/volver-curso.css">
+<link rel="stylesheet" href="../../assets/unit-calendar.css"><script defer src="../../assets/curso-data.js"></script><script defer src="../../assets/calendar-engine.js"></script><script defer src="../../assets/unit-calendar.js"></script><link rel="stylesheet" href="../../estilos/theme.css">
+  <link rel="stylesheet" href="../../estilos/materiales.css">
+</head>
+
+<body>
+<a class="course-return" href="../../index.html">← Calendario general del curso</a>
+
+  <!-- HERO INSTITUCIONAL -->
+  <header class="hero">
+    <div class="hero-container">
+      <div class="hero-badge-group">
+        <span class="hero-badge">🏛️ IES de Teis · Vigo</span>
+        <span class="hero-badge">MACS II · 2.º de Bachillerato</span>
+        <span class="hero-badge highlight">🎯 Preparación Oficial PAU Galicia</span>
+      </div>
+
+      <h1>UD01: Matrices y Álgebra Matricial</h1>
+      <p class="lead">
+        Portal interactivo de teoría digital, modelos resueltos paso a paso, práctica autocorregible con
+        retroalimentación inmediata y preparación específica para las pruebas de acceso a la universidad en Galicia
+        (CIUG).
+      </p>
+
+      <!-- KPI ROW -->
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-num">10 <span class="accent">Sesiones</span></div>
+          <div class="kpi-label">Teoría digital interactiva con 6 bloques canónicos</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">50+ <span class="accent">Actividades</span></div>
+          <div class="kpi-label">Práctica interactiva con feedback pedagógico inmediato</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">6 <span class="accent">Bloques</span></div>
+          <div class="kpi-label">Activación, teoría formal, modelos, trampas y resumen</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">100% <span class="accent">CIUG</span></div>
+          <div class="kpi-label">Enfoque PAU Galicia, errores típicos y penalizaciones</div>
+        </div>
+      </div>
+
+      <!-- BOTONES DE ACCESO RÁPIDO -->
+      <div class="hero-actions">
+        <a href="#sesiones" class="btn-hero btn-hero-primary">
+          <span>📚 Explorar las 10 Sesiones de Teoría</span>
+        </a>
+        <a href="#guia" class="btn-hero btn-hero-outline">
+          <span>🧭 Ruta de Aprendizaje Recomendada</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="container" id="sesiones"><section class="unit-calendar" data-unit-calendar="UD01" aria-labelledby="unit-calendar-heading"><div class="unit-calendar-head"><div><p class="eyebrow">CALENDARIO DE LA UNIDAD</p><h2 id="unit-calendar-heading">Sesiones de Matrices</h2></div><div class="unit-calendar-controls"><button type="button" data-prev-month aria-label="Mes anterior">←</button><button type="button" data-first-month>Primera sesión</button><button type="button" data-next-month aria-label="Mes siguiente">→</button></div></div><p class="unit-calendar-note" data-month-title></p><p class="unit-calendar-note" data-calendar-summary aria-live="polite"></p><table aria-label="Calendario mensual de sesiones"><thead><tr><th scope="col">Lun</th><th scope="col">Mar</th><th scope="col">Mié</th><th scope="col">Jue</th><th scope="col">Vie</th><th scope="col">Sáb</th><th scope="col">Dom</th></tr></thead><tbody data-month-grid></tbody></table><div data-mobile-agenda class="unit-mobile-agenda"></div></section>
+
+    <!-- BUSCADOR Y FILTROS -->
+    <section class="controls-wrapper" aria-label="Buscador y filtros de sesiones">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput"
+          placeholder="Filtrar sesión por concepto (ej: inversa, ecuaciones, dimensión, potencia, S08)..."
+          autocomplete="off" aria-label="Buscar sesiones de teoría" />
+      </div>
+
+      <div class="filter-chips">
+        <button class="chip active" data-filter="all">Todas las sesiones (10)</button>
+        <button class="chip" data-filter="funda">Fundamentos (S01-S03)</button>
+        <button class="chip" data-filter="prop">Propiedades e Inversa (S04-S06)</button>
+        <button class="chip" data-filter="pau">Ecuaciones y PAU (S07-S10)</button>
+      </div>
+    </section>
+
+    <!-- TÍTULO DE LA SECCIÓN -->
+    <div class="section-title-wrap">
+      <h2 class="section-title">
+        <span>📖 Sesiones de Teoría Digital Interactiva</span>
+      </h2>
+      <p class="section-sub">Cada sesión contiene activación previa, teoría formal, ejemplos reales, trampas CIUG y test
+        interactivo</p>
+    </div>
+
+    <!-- REJILLA DE TARJETAS DE SESIÓN -->
+    <div class="sessions-grid" id="sessionsGrid">
+
+      <!-- SESIÓN 01 -->
+      <article class="session-card" data-category="funda"
+        data-keywords="s01 matriz lenguaje ccss tabla dimension fila columna elemento nula diagonal identidad orden igualdad vigocoruña">
+        <div class="card-top">
+          <span class="session-badge">SESIÓN 01</span>
+          <div class="card-ce-tags">
+            <span class="ce-tag" title="CE1.1: Razonamiento y conjeturas algebraicas">CE1.1</span>
+            <span class="ce-tag" title="CE1.3: Modelización en Ciencias Sociales">CE1.3</span>
+            <span class="ce-tag" title="CE5.6: Precisión terminológica">CE5.6</span>
+          </div>
+        </div>
+        <h3 class="card-title">La matriz como lenguaje en las Ciencias Sociales</h3>
+        <p class="card-desc">
+          Organización de datos socioeconómicos en tablas y matrices. Dimensión $m \times n$, elemento genérico
+          $a_{ij}$, vector fila y columna, tipos fundamentales (cuadrada, nula, diagonal, identidad $I$) e igualdad
+          estructural.
+        </p>
+        <div class="card-pau-focus">
+          <strong>🎯 Enfoque CIUG Galicia</strong>
+          Identificación estricta de dimensiones y extracción de datos sin confundir fila por columna ($a_{ij}$).
+        </div>
+        <div class="card-features">
+          <span class="feature-pill">6 bloques</span>
+          <span class="feature-pill">Autocomprobación</span>
+          <span class="feature-pill">Contexto: Vigo / A Coruña</span>
+        </div>
+        <a href="S01_Teoria.html" class="card-btn">
+          <span>Entrar a la Sesión S01</span> →
+        </a>
+      </article>
+
+      <!-- SESIÓN 02 -->
+      <article class="session-card" data-category="funda"
+        data-keywords="s02 operaciones lineales suma resta producto escalar combinacion lineal compatibilidad dimension espacio vectorial ecuacion aditiva">
+        <div class="card-top">
+          <span class="session-badge">SESIÓN 02</span>
+          <div class="card-ce-tags">
+            <span class="ce-tag" title="CE1.2: Visión matemática integrada y cálculo">CE1.2</span>
+            <span class="ce-tag" title="CE5.2: Gestión del error y verificación">CE5.2</span>
+            <span class="ce-tag" title="CE5.5: Rigor formal y comunicación">CE5.5</span>
+          </div>
+        </div>
+        <h3 class="card-title">Operaciones lineales: suma y producto por escalar</h3>
+        <p class="card-desc">
+          Condición indispensable de misma dimensión ($m \times n$), matriz opuesta, propiedades del espacio vectorial y
+          producto $k \cdot A$. Despeje en ecuaciones aditivas directas tipo $X + A = B$.
+        </p>
+        <div class="card-pau-focus">
+          <strong>🎯 Enfoque CIUG Galicia</strong>
+          Justificación previa de compatibilidad antes de operar y despeje limpio sin errores de signos.
+        </div>
+        <div class="card-features">
+          <span class="feature-pill">6 bloques</span>
+          <span class="feature-pill">Interactivo</span>
+          <span class="feature-pill">Contexto: Hostelería gallega</span>
+        </div>
+        <a href="S02_Teoria.html" class="card-btn">
+          <span>Entrar a la Sesión S02</span> →
+        </a>
+      </article>
+
+      <!-- SESIÓN 03 -->
+      <article class="session-card" data-category="funda"
+        data-keywords="s03 producto matricial encadenado fila por columna dimension compatible multiplicacion interpretacion economica coste ingreso">
+        <div class="card-top">
+          <span class="session-badge">SESIÓN 03</span>
+          <div class="card-ce-tags">
+            <span class="ce-tag" title="CE1.2: Operatividad matricial">CE1.2</span>
+            <span class="ce-tag" title="CE1.3: Modelización económica">CE1.3</span>
+            <span class="ce-tag" title="CE5.6: Precisión terminológica">CE5.6</span>
+          </div>
+        </div>
+        <h3 class="card-title">El producto matricial y dimensión encadenada</h3>
+        <p class="card-desc">
+          Condición de encadenamiento (columnas de $A$ = filas de $B$). El algoritmo de fila por columna $(m \times k)
+          \cdot (k \times n) = m \times n$ y su significado real de coste e ingreso.
+        </p>
+        <div class="card-pau-focus">
+          <strong>🎯 Enfoque CIUG Galicia</strong>
+          Condición obligatoria de existencia previa al cálculo. Justificación analítica de las dimensiones resultantes.
+        </div>
+        <div class="card-features">
+          <span class="feature-pill">6 bloques</span>
+          <span class="feature-pill">Autocomprobación</span>
+          <span class="feature-pill">Contexto: Centros TIC Galicia</span>
+        </div>
+        <a href="S03_Teoria.html" class="card-btn">
+          <span>Entrar a la Sesión S03</span> →
+        </a>
+      </article>
+
+      <!-- SESIÓN 04 -->
+      <article class="session-card" data-category="prop"
+        data-keywords="s04 propiedades no conmutatividad divisores cero potencias matriz ciclica induccion producto notable falso ab ba">
+        <div class="card-top">
+          <span class="session-badge">SESIÓN 04</span>
+          <div class="card-ce-tags">
+            <span class="ce-tag" title="CE1.1: Conjeturas y potencias">CE1.1</span>
+            <span class="ce-tag" title="CE1.2: Operatividad algebraica">CE1.2</span>
+            <span class="ce-tag" title="CE5.2: Gestión del error">CE5.2</span>
+          </div>
+        </div>
+        <h3 class="card-title">Propiedades del producto y potencias $A^n$</h3>
+        <p class="card-desc">
+          Por qué $AB \neq BA$. Divisores de cero ($AB=0$ sin que ninguna sea nula), la falsedad de $(A+B)^2 =
+          A^2+2AB+B^2$ y el cálculo de $A^n$ mediante inducción y ciclos periódicos.
+        </p>
+        <div class="card-pau-focus">
+          <strong>🎯 Enfoque CIUG Galicia</strong>
+          Pregunta clásica de examen: cálculo de potencias altas ($A^{2026}$) mediante división euclídea y justificación
+          formal.
+        </div>
+        <div class="card-features">
+          <span class="feature-pill">6 bloques</span>
+          <span class="feature-pill">Autocorregible</span>
+          <span class="feature-pill">Potencias cíclicas PAU</span>
+        </div>
+        <a href="S04_Teoria.html" class="card-btn">
+          <span>Entrar a la Sesión S04</span> →
+        </a>
+      </article>
+
+      <!-- SESIÓN 05 -->
+      <article class="session-card" data-category="prop"
+        data-keywords="s05 trasposicion simetria traspuesta simetrica antisimetrica propiedades at bt demostracion flujos transporte">
+        <div class="card-top">
+          <span class="session-badge">SESIÓN 05</span>
+          <div class="card-ce-tags">
+            <span class="ce-tag" title="CE1.1: Demostraciones algebraicas">CE1.1</span>
+            <span class="ce-tag" title="CE5.5: Rigor formal escrito">CE5.5</span>
+            <span class="ce-tag" title="CE5.6: Notación precisa">CE5.6</span>
+          </div>
+        </div>
+        <h3 class="card-title">Trasposición de matrices y simetría</h3>
+        <p class="card-desc">
+          Propiedades de la trasposición, con especial énfasis en la inversión de orden en el producto: $(AB)^t = B^t
+          A^t$. Clasificación y demostraciones de matrices simétricas ($A=A^t$) y antisimétricas ($A=-A^t$).
+        </p>
+        <div class="card-pau-focus">
+          <strong>🎯 Enfoque CIUG Galicia</strong>
+          Demostración formal de la simetría de productos como $A \cdot A^t$ aplicando propiedades axiomáticas.
+        </div>
+        <div class="card-features">
+          <span class="feature-pill">6 bloques</span>
+          <span class="feature-pill">Test interactivo</span>
+          <span class="feature-pill">Contexto: Transporte interurbano</span>
+        </div>
+        <a href="S05_Teoria.html" class="card-btn">
+          <span>Entrar a la Sesión S05</span> →
+        </a>
+      </article>
+
+      <!-- SESIÓN 06 -->
+      <article class="session-card" data-category="prop"
+        data-keywords="s06 concepto calculo matriz inversa regular singular determinante ad-bc gauss-jordan propiedades">
+        <div class="card-top">
+          <span class="session-badge">SESIÓN 06</span>
+          <div class="card-ce-tags">
+            <span class="ce-tag" title="CE1.1: Condiciones de regularidad">CE1.1</span>
+            <span class="ce-tag" title="CE1.2: Cálculo de la inversa">CE1.2</span>
+            <span class="ce-tag" title="CE5.2: Detección de singularidad">CE5.2</span>
+          </div>
+        </div>
+        <h3 class="card-title">Concepto y cálculo de la matriz inversa</h3>
+        <p class="card-desc">
+          Matriz regular vs singular ($A \cdot A^{-1} = I$). Condición de existencia $ad - bc \neq 0$ en orden 2,
+          fórmula directa, introducción al método de Gauss-Jordan y propiedades esenciales de la inversa.
+        </p>
+        <div class="card-pau-focus">
+          <strong>🎯 Enfoque CIUG Galicia</strong>
+          Obligación estricta de comprobar la regularidad antes de intentar calcular la inversa (penalización CIUG de
+          -0.5 si se omite).
+        </div>
+        <div class="card-features">
+          <span class="feature-pill">6 bloques</span>
+          <span class="feature-pill">Autocomprobación</span>
+          <span class="feature-pill">Fórmula $2 \times 2$</span>
+        </div>
+        <a href="S06_Teoria.html" class="card-btn">
+          <span>Entrar a la Sesión S06</span> →
+        </a>
+      </article>
+
+      <!-- SESIÓN 07 -->
+      <article class="session-card" data-category="pau"
+        data-keywords="s07 ecuaciones matriciales despejar formal premultiplicacion posmultiplicacion no division lado correcto">
+        <div class="card-top">
+          <span class="session-badge">SESIÓN 07</span>
+          <div class="card-ce-tags">
+            <span class="ce-tag" title="CE1.2: Ecuaciones matriciales">CE1.2</span>
+            <span class="ce-tag" title="CE5.5: Rigor en el despeje">CE5.5</span>
+            <span class="ce-tag" title="CE5.6: Notación matricial">CE5.6</span>
+          </div>
+        </div>
+        <h3 class="card-title">Ecuaciones matriciales I: Despeje formal</h3>
+        <p class="card-desc">
+          La no existencia de la división en matrices. El protocolo estricto de premultiplicación ($AX=B \Rightarrow
+          X=A^{-1}B$) y posmultiplicación ($XA=B \Rightarrow X=BA^{-1}$). Ecuaciones bilaterales tipo $AXB=C$.
+        </p>
+        <div class="card-pau-focus">
+          <strong>🎯 Enfoque CIUG Galicia</strong>
+          Prohibido dividir por una matriz ($X = B/A \Rightarrow 0$ ptos). Primero despejar con letras, luego sustituir.
+        </div>
+        <div class="card-features">
+          <span class="feature-pill">6 bloques</span>
+          <span class="feature-pill">Feedback pedagógico</span>
+          <span class="feature-pill">Modelos CIUG</span>
+        </div>
+        <a href="S07_Teoria.html" class="card-btn">
+          <span>Entrar a la Sesión S07</span> →
+        </a>
+      </article>
+
+      <!-- SESIÓN 08 -->
+      <article class="session-card" data-category="pau"
+        data-keywords="s08 ecuaciones matriciales factor comun identidad matriz identidad ax-x=b ax-at=x error a-1 agrupacion">
+        <div class="card-top">
+          <span class="session-badge">SESIÓN 08</span>
+          <div class="card-ce-tags">
+            <span class="ce-tag" title="CE1.2: Factor común con identidad">CE1.2</span>
+            <span class="ce-tag" title="CE5.2: Evitar error A-1">CE5.2</span>
+            <span class="ce-tag" title="CE5.5: Procedimiento impecable">CE5.5</span>
+          </div>
+        </div>
+        <h3 class="card-title">Ecuaciones matriciales II: Factor común e identidad</h3>
+        <p class="card-desc">
+          Resolución de ecuaciones con incógnita repetida. Extracción de factor común por la izquierda y por la derecha,
+          el papel salvador de la matriz identidad ($X = I \cdot X$) y la barrera absoluta contra el error $A - 1$.
+        </p>
+        <div class="card-pau-focus">
+          <strong>🎯 Enfoque CIUG Galicia</strong>
+          Ejercicio estrella de la PAU (2.5 puntos). Si escribes $(A - 1)$ en lugar de $(A - I)$, el tribunal anula el
+          procedimiento entero.
+        </div>
+        <div class="card-features">
+          <span class="feature-pill">6 bloques</span>
+          <span class="feature-pill">Ejercicio PAU 2025/26</span>
+          <span class="feature-pill">Autocorregible</span>
+        </div>
+        <a href="S08_Teoria.html" class="card-btn">
+          <span>Entrar a la Sesión S08</span> →
+        </a>
+      </article>
+
+      <!-- SESIÓN 09 -->
+      <article class="session-card" data-category="pau"
+        data-keywords="s09 modelizacion socioeconomica ccss galicia problemas enunciados conserva naval textil cooperativa lactea unidades">
+        <div class="card-top">
+          <span class="session-badge">SESIÓN 09</span>
+          <div class="card-ce-tags">
+            <span class="ce-tag" title="CE1.3: Modelización económica">CE1.3</span>
+            <span class="ce-tag" title="CE5.1: Impacto y toma de decisiones">CE5.1</span>
+            <span class="ce-tag" title="CE5.5: Interpretación de unidades">CE5.5</span>
+          </div>
+        </div>
+        <h3 class="card-title">Modelización socioeconómica con matrices en Galicia</h3>
+        <p class="card-desc">
+          Metodología en 5 pasos para traducir problemas reales de empresas a álgebra de matrices: producción
+          conservera, naval de Vigo, textil y distribución láctea. Interpretación obligatoria de cada elemento con
+          unidades.
+        </p>
+        <div class="card-pau-focus">
+          <strong>🎯 Enfoque CIUG Galicia</strong>
+          La CIUG penaliza hasta -0.5 puntos si la respuesta final son números abstractos sin unidades físicas ni
+          monetarias (€, toneladas, piezas).
+        </div>
+        <div class="card-features">
+          <span class="feature-pill">6 bloques</span>
+          <span class="feature-pill">Problemas reales</span>
+          <span class="feature-pill">Contexto gallego</span>
+        </div>
+        <a href="S09_Teoria.html" class="card-btn">
+          <span>Entrar a la Sesión S09</span> →
+        </a>
+      </article>
+
+      <!-- SESIÓN 10 -->
+      <article class="session-card" data-category="pau"
+        data-keywords="s10 taller competencial pau simulacro rubrica tribunal ciug cronometro sintesis autoevaluacion checklist">
+        <div class="card-top">
+          <span class="session-badge">SESIÓN 10</span>
+          <div class="card-ce-tags">
+            <span class="ce-tag" title="CE1.1: Síntesis estructural">CE1.1</span>
+            <span class="ce-tag" title="CE1.2: Destreza de examen">CE1.2</span>
+            <span class="ce-tag" title="CE5.2: Autocorrección">CE5.2</span>
+            <span class="ce-tag" title="CE5.5: Rúbrica oficial">CE5.5</span>
+          </div>
+        </div>
+        <h3 class="card-title">Taller competencial PAU y síntesis de la unidad</h3>
+        <p class="card-desc">
+          Integración completa de toda el álgebra matricial con problemas oficiales de examen de la CIUG (2021 a 2026).
+          Simulación de corrección con rúbricas de tribunal, checklist anti-errores y puente hacia Determinantes (UD02).
+        </p>
+        <div class="card-pau-focus">
+          <strong>🎯 Enfoque CIUG Galicia</strong>
+          Simulacro de examen de 2.5 puntos: baremo oficial paso a paso, justificaciones obligatorias y tiempos de
+          ejecución.
+        </div>
+        <div class="card-features">
+          <span class="feature-pill">6 bloques</span>
+          <span class="feature-pill">Simulacro PAU</span>
+          <span class="feature-pill">Checklist de examen</span>
+        </div>
+        <a href="S10_Teoria.html" class="card-btn">
+          <span>Entrar a la Sesión S10</span> →
+        </a>
+      </article>
+
+    </div>
+
+    <!-- GUÍA DE ESTUDIO RECOMENDADA -->
+    <section class="study-box" id="guia">
+      <h3><span>🧭 Ruta de Aprendizaje Recomendada para el Alumnado</span></h3>
+      <div class="study-steps">
+        <div class="study-step">
+          <div class="study-step-num">1</div>
+          <h4>Activación Previa (#antes)</h4>
+          <p>Antes de cada clase, abre el reto inicial de la sesión para activar ideas previas y descubrir la pista
+            reflexiva.</p>
+        </div>
+        <div class="study-step">
+          <div class="study-step-num">2</div>
+          <h4>Teoría y Modelos (#teoria)</h4>
+          <p>Comprende la fundamentación formal y analiza detalladamente los modelos socioeconómicos gallegos resueltos
+            paso a paso.</p>
+        </div>
+        <div class="study-step">
+          <div class="study-step-num">3</div>
+          <h4>Trampas CIUG (#pau)</h4>
+          <p>Identifica las penalizaciones típicas del tribunal corrector y aprende a evitar los errores críticos de
+            notación y signo.</p>
+        </div>
+        <div class="study-step">
+          <div class="study-step-num">4</div>
+          <h4>Práctica y Resumen (#practica y #resumen)</h4>
+          <p>Resuelve los ejercicios con comprobación automática instantánea y repasa la síntesis en tu formulario de
+            bolsillo.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA INSTITUCIONAL -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-tagline">🏛️ IES de Teis (Vigo) · Departamento de Matemáticas</div>
+      <p style="margin: 4px 0 14px; opacity: 0.85;">
+        Matemáticas Aplicadas a las Ciencias Sociales II (2.º de Bachillerato) · Preparación Oficial PAU Galicia (CIUG /
+        Decreto 157/2022)
+      </p>
+      <p style="margin: 0; font-size: 0.78rem; opacity: 0.65;">
+        Recursos educativos de acceso libre creados para el alumnado del centro. Diseñado con soporte para fórmulas
+        MathJax, diseño responsivo y verificación interactiva.
+      </p>
+    </div>
+  </footer>
+
+  <!-- SCRIPT DE FILTRADO Y BÚSQUEDA EN TIEMPO REAL -->
+  <script>
+    (function () {
+      const searchInput = document.getElementById('searchInput');
+      const cards = Array.from(document.querySelectorAll('.session-card'));
+      const chips = Array.from(document.querySelectorAll('.filter-chips .chip'));
+
+      let activeCategory = 'all';
+
+      function applyFilter() {
+        const query = (searchInput.value || '').toLowerCase().trim();
+
+        cards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          const keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
+          const cardText = card.innerText.toLowerCase();
+
+          const matchesCategory = (activeCategory === 'all') || (category === activeCategory);
+          const matchesQuery = (!query) || keywords.includes(query) || cardText.includes(query);
+
+          if (matchesCategory && matchesQuery) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      }
+
+      // Evento de búsqueda
+      searchInput.addEventListener('input', applyFilter);
+
+      // Evento de chips
+      chips.forEach(chip => {
+        chip.addEventListener('click', function () {
+          chips.forEach(c => c.classList.remove('active'));
+          this.classList.add('active');
+          activeCategory = this.getAttribute('data-filter');
+          applyFilter();
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S17 · Taller PAU de determinantes y evaluación sumativa · Teoría CCSS II</title>
+  <style>
+    :root {
+      --ink: #111b24;
+      --muted: #4e6070;
+      --line: #c8d7e3;
+      --primary: #15456f;
+      --primary-dark: #0d2f4d;
+      --primary-light: #eaf3fa;
+      --accent: #9a6513;
+      --accent-soft: #fcf6eb;
+      --pau-red: #a52828;
+      --pau-red-soft: #fdf2f2;
+      --success: #17683e;
+      --success-soft: #eef8f2;
+      --paper: #ffffff;
+      --bg: #f3f6f9;
+      --card-shadow: 0 4px 18px rgba(13, 47, 77, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    .header-hero {
+      background: linear-gradient(140deg, var(--primary-dark), #1d5985);
+      color: #fff;
+      padding: 38px 24px 30px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .header-content {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .badge-course {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+    .header-hero h1 {
+      margin: 0 0 8px;
+      font-size: 2.2rem;
+      line-height: 1.15;
+    }
+    .header-hero p {
+      margin: 0 0 18px;
+      font-size: 1.05rem;
+      color: #e3edf5;
+      max-width: 75ch;
+    }
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .goal-card {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      padding: 12px 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent);
+      font-size: 0.88rem;
+    }
+    .goal-card strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* BARRA DE NAVEGACIÓN FIJA / STICKY */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .nav-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 6px 16px;
+      overflow-x: auto;
+    }
+    .nav-btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover, .nav-btn:focus-visible {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+    .nav-btn.pau-nav {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(154, 101, 19, 0.2);
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    main {
+      max-width: 1040px;
+      margin: 30px auto 60px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* SECCIONES Y TARJETAS */
+    .section-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 26px 30px;
+      box-shadow: var(--card-shadow);
+      scroll-margin-top: 60px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    /* ENFOQUE PAU CARD */
+    .pau-banner {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      border-radius: 10px;
+      padding: 24px 28px;
+    }
+    .pau-title {
+      color: var(--accent);
+      font-size: 1.25rem;
+      font-weight: 850;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pau-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .pau-alert-box {
+      background: #fff;
+      border: 1px solid #e3c79a;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+    .pau-danger-box {
+      background: var(--pau-red-soft);
+      border: 1px solid #f1c3c3;
+      border-left: 4px solid var(--pau-red);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: #6a1414;
+    }
+
+    /* EJEMPLOS RESUELTOS */
+    .example-box {
+      background: var(--primary-light);
+      border: 1px solid #b8d4ed;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+    .example-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    /* PRÁCTICA INTERACTIVA */
+    .practice-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      background: #fafcff;
+    }
+    .practice-header {
+      font-weight: 750;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .btn-check {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-weight: 750;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.15s ease;
+    }
+    .btn-check:hover { background: var(--primary-dark); }
+    .practice-feedback {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      display: none;
+      font-size: 0.92rem;
+    }
+    .feedback-ok { background: var(--success-soft); border: 1px solid #b2e4c8; color: var(--success); }
+    .feedback-error { background: var(--pau-red-soft); border: 1px solid #f3c2c2; color: var(--pau-red); }
+
+    /* FOOTER */
+    .app-footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      background: #fff;
+    }
+    .footer-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    .footer-highlight {
+      font-weight: 800;
+      color: var(--ink);
+      background: var(--primary-light);
+      padding: 2px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+  </style>
+<style>
+:root{--primary:#17683e;--primary-dark:#10482c;--primary-light:#edf7f0;--soft:#f2f8f4;--ink:#172820;--muted:#465c50;--line:#b9cfc1;--screen:#edf4ef;--bg:#f2f7f3;--brand-ink:#fff;--ce-blue:#17683e;--ce-teal:#245d50}
+a{color:#10482c}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #9a6513;outline-offset:3px}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #b9cfc1;padding:8px;text-align:left;vertical-align:top}th{background:#edf7f0;color:#10482c}caption{text-align:left;font-weight:700;color:#10482c;padding-bottom:5px}.table-scroll{overflow-x:auto}.math-line{overflow-x:auto}.math-line mjx-container{margin:.5em 0!important}mjx-container{max-width:100%}.source-note{font-size:.9em;color:#465c50}.formula-box{padding:14px;border-left:4px solid #17683e;background:#edf7f0;color:#172820}.model{padding:16px;border:1px solid #b9cfc1;border-radius:8px;margin:16px 0;background:#fff}.model h3{color:#10482c}.solution-text,.sol-math{color:#0d3b75}.steps li{margin:8px 0}.minor-table{font-size:.95em}.minor-table td{padding:5px}.minor-table mjx-container{font-size:100%!important}
+@media(max-width:650px){body{overflow-wrap:break-word}.table-scroll{max-width:100%}.math-line{max-width:100%}.model{padding:10px}table{font-size:.92em}}
+:root{--brand-ink:#ffffff;--dark-ink:#ffffff;--soft-ink:#172820}
+body{font-size:16px}.header-hero{background:linear-gradient(140deg,#10482c,#17683e);color:var(--brand-ink)}.header-hero p{color:#fff}.header-hero .goal-card{background:#fff;color:#172820}.goal-card strong{color:#10482c}.badge-course{color:#fff}.section-num,.nav-btn.active{background:#17683e;color:white}.practice-card{padding:15px;margin:14px 0;border:1px solid #b9cfc1;border-radius:8px}.practice-card label{display:block;margin-bottom:8px}.practice-card input{font:inherit;padding:8px;width:min(100%,220px);border:1px solid #61796a;border-radius:5px}.practice-card button{font:inherit;font-weight:700;background:#17683e;color:white;border:0;border-radius:5px;padding:9px 14px;cursor:pointer}.feedback{display:none;margin-top:10px;padding:10px;border-radius:5px}.feedback.ok{display:block;background:#eef8f2;color:#17683e}.feedback.no{display:block;background:#fdf2f2;color:#a52828}.unit-links{max-width:1040px;margin:12px auto;padding:0 20px;display:flex;flex-wrap:wrap;gap:14px}.pau-grid{grid-template-columns:1fr}.pau-banner p,.pau-banner li{color:#523600}.pau-danger-box p{color:#701111}.pau-alert-box a{color:#10482c}.nav-container{flex-wrap:wrap}.section-card,.pau-banner{scroll-margin-top:100px}main{min-width:0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:3px 0}.feedback{line-height:1.5}@media(max-width:650px){.header-hero{padding:24px 16px}.header-hero h1{font-size:1.8rem}.badge-course{font-size:.65rem}.goals-grid{grid-template-columns:1fr}.nav-bar{position:static}.nav-container{gap:3px}.nav-btn{font-size:.8rem;padding:7px}.section-card,.pau-banner{padding:16px;margin:14px 0}main{padding:0 10px}.minor-table{min-width:560px}.practice-card button{margin-top:5px}}
+@media print{.nav-bar,.unit-links,.practice-card button{display:none}body{font-size:11pt;background:white}.header-hero{background:white;color:#10482c}.header-hero p,.badge-course{color:#10482c}main{max-width:none}.section-card{box-shadow:none;border:0;break-inside:auto}.model,.practice-card{break-inside:avoid}}
+</style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{enableMenu:false},chtml:{scale:1}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script><link rel="stylesheet" href="../../assets/volver-curso.css">
+
+  <link rel="stylesheet" href="../../estilos/theme.css">
+  <link rel="stylesheet" href="../../estilos/materiales.css">
+</head>
+<body>
+<a class="course-return" href="../../index.html">← Calendario general del curso</a>
+
+<header class="header-hero">
+  <div class="header-content">
+    <span class="badge-course">MATEMÁTICAS APLICADAS ÁS CIENCIAS SOCIAIS II · 2.º BACHARELATO · IES DE TEIS · UD 02</span>
+    <h1>S17. Taller PAU de determinantes y evaluación sumativa</h1>
+    <p>Integrar determinantes, rango e inversas y revisar los errores de una resolución.</p>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <strong>Hoy aprenderé</strong>
+        Integrar determinantes, rango e inversas y revisar los errores de una resolución.
+      </div>
+      <div class="goal-card">
+        <strong>Me ayudará recordar</strong>
+        Los procedimientos de las sesiones S11–S16.
+      </div>
+      <div class="goal-card">
+        <strong>Relevancia en la PAU</strong>
+        Se integran inversa, rango y ecuación en un mismo problema.
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar" aria-label="Navegación de la lección">
+  <div class="nav-container">
+    <a href="#antes" class="nav-btn">1. Activación</a>
+    <a href="#teoria" class="nav-btn">2. Teoría Formal</a>
+    <a href="#ejemplos" class="nav-btn">3. Modelos Resueltos</a>
+    <a href="#pau" class="nav-btn pau-nav">★ Enfoque PAU</a>
+    <a href="#practica" class="nav-btn">5. Práctica Guiada</a>
+    <a href="#resumen" class="nav-btn">6. Síntesis y Claves</a>
+  </div>
+</nav>
+
+<div class="unit-links"><a href="index.html">← Unidad 2</a><a aria-disabled="true" title="Recurso no incluido en esta publicación">Cuaderno</a><a aria-disabled="true" title="Recurso no incluido en esta publicación">Solucionario</a></div><main>
+  <!-- 1. ACTIVACIÓN -->
+  <section id="antes" class="section-card">
+    <h2 class="section-title"><span class="section-num">1</span> Activación y conexiones previas</h2>
+    <p>¿Qué pasos son comunes a un problema de regularidad, una inversa y una ecuación matricial? ¿Qué errores puedes detectar antes de operar?</p><details><summary>Pista para empezar</summary><p>Piensa en estructura, condiciones, procedimiento y comprobación.</p></details>
+  </section>
+
+  <!-- 2. TEORÍA FORMAL -->
+  <section id="teoria" class="section-card">
+    <h2 class="section-title"><span class="section-num">2</span> Fundamento teórico riguroso</h2>
+    <p>En esta sesión juntamos las herramientas del tema. En cada problema, sigue y escribe esta cadena: <strong>comprueba la condición → elige un método → muestra las operaciones → responde a lo que preguntan</strong>. Un resultado numérico sin explicación no deja ver por qué es correcto.</p>
+<table><caption>Ruta de resolución y control</caption><tr><th>Petición</th><th>Primera decisión</th><th>Comprobación</th></tr><tr><td>Regularidad con parámetro</td><td>Factorizar el determinante</td><td>Excluir todas sus raíces</td></tr><tr><td>Inversa</td><td>Verificar determinante no nulo</td><td>Producto identidad</td></tr><tr><td>Rango</td><td>Buscar menor no nulo</td><td>Excluir órdenes mayores</td></tr><tr><td>Ecuación matricial</td><td>Despejar y determinar el coeficiente</td><td>Sustituir en la ecuación inicial</td></tr><tr><td>Contexto económico</td><td>Definir variables y unidades</td><td>Interpretar y validar los totales</td></tr></table>
+<h3>Taller de 50 minutos</h3><ol><li>20 minutos: resuelve individualmente un problema del nivel 5.</li><li>15 minutos: intercambia la solución y aplica la rúbrica docente.</li><li>10 minutos: reconstruye el primer paso incorrecto y explica su efecto.</li><li>5 minutos: redacta una comprobación independiente.</li></ol>
+<p>Las rúbricas del cuaderno son instrumentos de aula sobre 2,5 puntos. Los ejercicios originales de 2022, 2023 y 2024 que se han seleccionado valían 3,33 puntos. El material indica cuándo se ha adaptado la puntuación para practicar con el formato del cuaderno.</p>
+<h3>Puente hacia sistemas</h3><p>Si \(Ax=b\) y \(A\) es cuadrada con determinante no nulo, existe una única solución: \(x=A^{-1}b\). Si el determinante es cero, solo sabemos que no podemos usar la inversa; aún hay que estudiar el sistema. Por ejemplo, \(0x=0\) tiene infinitas soluciones, pero \(0x=1\) no tiene ninguna. La unidad siguiente analizará estos casos.</p>
+  </section>
+
+  <!-- 3. MODELOS RESUELTOS -->
+  <section id="ejemplos" class="section-card">
+    <h2 class="section-title"><span class="section-num">3</span> Modelos resueltos paso a paso</h2>
+    <article class="model"><h3>Modelo 1. Diagnóstico integrado</h3><p>Estudia la regularidad y el rango según \(k\) de \(A=\begin{pmatrix}1&1&0\\0&k&1\\0&0&k + 1\end{pmatrix}\).</p><div class="solution-text"><p>Calculamos y factorizamos el determinante:</p><div class="math-line">\[\det(A)=k \left(k + 1\right).\]</div><p>La matriz es invertible si \(k\notin\{-1,0\}\). Para esos valores su rango es 3.</p><p>Caso \(k=-1\): sustituimos antes de estudiar los menores.</p><p>Para k=−1, la matriz es triangular y su diagonal principal es 1, −1, 0; el producto vale 0.</p><div class="math-line">\[\det(A)=1\cdot(-1)\cdot0=0.\]</div><p>Elegimos las filas 1, 2 y columnas 1, 2:</p><div class="math-line">\[\det\begin{pmatrix}1&1\\0&-1\end{pmatrix}=-1\ne0\quad\Longrightarrow\quad\operatorname{rg}(A)\ge 2.\]</div><p>El determinante completo es cero, así que el rango es menor que 3. Junto al menor anterior, \(\operatorname{rg}(A)=2\).</p><p>Caso \(k=0\): sustituimos antes de estudiar los menores.</p><p>La matriz del caso k=0 también es triangular. Su diagonal es 1, 0, 1; como su producto contiene un cero, el determinante vale 0.</p><div class="math-line">\[\det(A)=1\cdot0\cdot1=0.\]</div><p>Elegimos las filas 1, 2 y columnas 1, 3:</p><div class="math-line">\[\det\begin{pmatrix}1&0\\0&1\end{pmatrix}=1\ne0\quad\Longrightarrow\quad\operatorname{rg}(A)\ge 2.\]</div><p>El determinante completo es cero, así que el rango es menor que 3. Junto al menor anterior, \(\operatorname{rg}(A)=2\).</p></div></article><article class="model"><h3>Modelo 2. Ensayo de examen: inversa y ecuación</h3><p>Resuelve \(AX=B\), siendo \(A=\begin{pmatrix}1&0&1\\1&1&0\\0&0&1\end{pmatrix}\), \(B=\begin{pmatrix}4\\3\\2\end{pmatrix}\). Justifica que la solución es única.</p><div class="solution-text"><p>Agrupamos la incógnita conservando el orden de los factores.</p><div class="math-line">\[AX=B\Rightarrow X=A^{-1}B.\]</div><p>Al aplicar Sarrus, el único producto descendente no nulo es 1·1·1=1; los tres productos ascendentes valen 0.</p><div class="math-line">\[\det(A)=[(1·1·1)+(0·0·0)+(1·0·0)]-[(1·1·0)+(1·0·0)+(0·1·1)]=1.\]</div><p>El determinante no es cero; podemos calcular la inversa. Usamos \(C_{ij}=(-1)^{i+j}M_{ij}\).</p><p>Aplicamos los signos alternos y trasponemos la matriz de cofactores:</p><div class="math-line">\[C=\begin{pmatrix}1&-1&0\\0&1&0\\-1&1&1\end{pmatrix},\qquad C^t=\begin{pmatrix}1&0&-1\\-1&1&1\\0&0&1\end{pmatrix}.\]</div><div class="math-line">\[A^{-1}=\frac{C^t}{\det(A)}=\begin{pmatrix}1&0&-1\\-1&1&1\\0&0&1\end{pmatrix}.\]</div><p>Comprobación por multiplicación:</p><div class="math-line">\[AA^{-1}=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}=I_3.\]</div><p>Multiplicamos por la inversa por la izquierda. Cada entrada es un producto fila por columna.</p><div class="math-line">\[X=\begin{pmatrix}1&0&-1\\-1&1&1\\0&0&1\end{pmatrix}\begin{pmatrix}4\\3\\2\end{pmatrix}=\begin{pmatrix}2\\1\\2\end{pmatrix}.\]</div><p>Por ejemplo, la entrada superior izquierda se obtiene como \(x_{11}=(1)(4)+(0)(3)+(-1)(2)=2\).</p><p>Sustitución en la ecuación original:</p><div class="math-line">\[AX=\begin{pmatrix}4\\3\\2\end{pmatrix}=B.\]</div></div></article><article class="model"><h3>Modelo 3. Producción conservera en las Rías Baixas</h3><p>Tres lotes de conserva consumen horas de preparación, envasado y control. Las columnas representan los lotes A, B y C, y las filas las tres tareas. La matriz de coeficientes es \(A=\begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix}\) y el vector de totales \(b=\begin{pmatrix}50\\40\\30\end{pmatrix}\). a) Define las incógnitas y plantea la ecuación. b) Resuelve mediante la inversa, comprueba e interpreta. Datos didácticos simulados.</p><div class="solution-text"><p>El vector \(x=(x_1,x_2,x_3)^t\) recoge las tres cantidades en el orden indicado. La ecuación es \(Ax=b\).</p><p>Aplicamos Sarrus y mostramos los seis productos; los cinco que contienen un cero se anulan.</p><div class="math-line">\[\det(A)=[(1·1·1)+(1·1·1)+(0·0·0)]-[(0·1·1)+(1·1·0)+(1·0·1)]=2.\]</div><p>El determinante no es cero; podemos calcular la inversa. Usamos \(C_{ij}=(-1)^{i+j}M_{ij}\).</p><p>Aplicamos los signos alternos y trasponemos la matriz de cofactores:</p><div class="math-line">\[C=\begin{pmatrix}1&1&-1\\-1&1&1\\1&-1&1\end{pmatrix},\qquad C^t=\begin{pmatrix}1&-1&1\\1&1&-1\\-1&1&1\end{pmatrix}.\]</div><div class="math-line">\[A^{-1}=\frac{C^t}{\det(A)}=\begin{pmatrix}\frac{1}{2}&- \frac{1}{2}&\frac{1}{2}\\\frac{1}{2}&\frac{1}{2}&- \frac{1}{2}\\- \frac{1}{2}&\frac{1}{2}&\frac{1}{2}\end{pmatrix}.\]</div><p>Comprobación por multiplicación:</p><div class="math-line">\[AA^{-1}=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}=I_3.\]</div><div class="math-line">\[x=A^{-1}b=\begin{pmatrix}\frac{1}{2}&- \frac{1}{2}&\frac{1}{2}\\\frac{1}{2}&\frac{1}{2}&- \frac{1}{2}\\- \frac{1}{2}&\frac{1}{2}&\frac{1}{2}\end{pmatrix}\begin{pmatrix}50\\40\\30\end{pmatrix}=\begin{pmatrix}20\\30\\10\end{pmatrix}.\]</div><div class="math-line">\[Ax=\begin{pmatrix}50\\40\\30\end{pmatrix}=b.\]</div><p>Las cantidades son 20, 30, 10 lotes, respectivamente. Son no negativas y reproducen los totales del modelo.</p></div></article>
+  </section>
+
+  <!-- ENFOQUE PAU (CRÍTICO) -->
+  <section id="pau" class="pau-banner">
+    <h2 class="pau-title">★ Enfoque PAU Galicia (CIUG)</h2>
+    <p>Conexión con exámenes originales y pautas de preparación:</p>
+    <div class="pau-grid">
+      <div class="pau-alert-box">
+        <strong>¿Cómo lo pregunta la CIUG?</strong>
+        <p>Se integran inversa, rango y ecuación en un mismo problema. Véase <a href="../../99_Material_de_apoyo/30_PAU_MACS/pdfs/MACS_2024_Galicia_Ordinaria.pdf">CIUG, ordinaria 2024, ejercicio 1</a>. El cuaderno propone entrenamiento sobre 2,5 puntos; los originales seleccionados tienen 3,33 puntos.</p>
+      </div>
+      <div class="pau-danger-box">
+        <strong>⚠️ Errores graves y penalizaciones</strong>
+        <p>Dar una respuesta sin condiciones, justificación ni comprobación. En la rúbrica docente, estos pasos tienen puntuación propia; un error pierde la puntuación del paso afectado. No se atribuyen descuentos fijos universales a la CIUG.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PRÁCTICA GUIADA -->
+  <section id="practica" class="section-card">
+    <h2 class="section-title"><span class="section-num">5</span> Práctica guiada con feedback inmediato</h2>
+    <div class="practice-card"><label for="a0"><strong>1.</strong> Para A=diag(k,1,1), ¿qué valor de k impide la inversa?</label><input id="a0" inputmode="text" autocomplete="off" placeholder="Tu respuesta" aria-describedby="f0"><button type="button" onclick="checkAnswer(0)">Comprobar</button><div id="f0" class="feedback" role="status" aria-live="polite"></div></div><div class="practice-card"><label for="a1"><strong>2.</strong> Una solución tiene det(A)=0 y exhibe un menor 2×2 no nulo para A de orden 3. ¿Qué rango justifica?</label><input id="a1" inputmode="text" autocomplete="off" placeholder="Tu respuesta" aria-describedby="f1"><button type="button" onclick="checkAnswer(1)">Comprobar</button><div id="f1" class="feedback" role="status" aria-live="polite"></div></div><div class="practice-card"><label for="a2"><strong>3.</strong> Calcula el determinante de la inversa de una matriz con det(A)=−4.</label><input id="a2" inputmode="text" autocomplete="off" placeholder="Tu respuesta" aria-describedby="f2"><button type="button" onclick="checkAnswer(2)">Comprobar</button><div id="f2" class="feedback" role="status" aria-live="polite"></div></div><div class="practice-card"><label for="a3"><strong>4.</strong> En el modelo Ax=b, con A=diag(2,3,1) y b=(10,12,7)ᵗ, calcula la segunda cantidad.</label><input id="a3" inputmode="text" autocomplete="off" placeholder="Tu respuesta" aria-describedby="f3"><button type="button" onclick="checkAnswer(3)">Comprobar</button><div id="f3" class="feedback" role="status" aria-live="polite"></div></div>
+  </section>
+
+  <!-- 5. SÍNTESIS Y CLAVES -->
+  <section id="resumen" class="section-card">
+    <h2 class="section-title"><span class="section-num">6</span> Síntesis y formulario</h2>
+    <div class="formula-box">Una solución completa expone hipótesis, operaciones, resultado y comprobación. No deduzcas inexistencia de soluciones únicamente de \(\det(A)=0\).</div><ul><li>¿He justificado cada conclusión?</li><li>¿He usado una comprobación independiente?</li><li>¿Sé explicar y corregir mi primer error?</li></ul><p>Criterios vinculados: CE1.1 · CE1.2 · CE5.2 · CE5.5</p>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <div class="footer-meta">
+    <span>Creado por:</span>
+    <span class="footer-highlight">IES de Teis - Departamento de Matemáticas</span>
+    <span class="footer-separator">|</span>
+    <span>Licencia:</span>
+    <a class="footer-highlight" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>
+  </div>
+</footer>
+
+<script>const practiceData=[{"answer": "0", "success": "El determinante es k; se anula en cero.", "hint": "Calcula el producto diagonal."}, {"answer": "2", "success": "Las dos evidencias fijan el rango exactamente en 2.", "hint": "Combina la cota superior y la inferior."}, {"answer": "-1/4", "success": "Es el recíproco de −4.", "hint": "El producto de ambos determinantes debe ser 1."}, {"answer": "4", "success": "La segunda ecuación es 3x₂=12: x₂=4.", "hint": "Escribe la ecuación correspondiente a la segunda fila."}];
+function readNumber(value){const s=value.trim().replace(/−/g,'-').replace(',','.');if(/^[-+]?\d+(?:\.\d+)?$/.test(s))return Number(s);const m=s.match(/^([-+]?\d+)\s*\/\s*([-+]?\d+)$/);return m&&Number(m[2])!==0?Number(m[1])/Number(m[2]):NaN;}
+function checkAnswer(i){const q=practiceData[i],input=document.getElementById('a'+i),f=document.getElementById('f'+i);const v=readNumber(input.value);if(!input.value.trim()){f.className='feedback no';f.textContent='Escribe una respuesta antes de comprobar.';return;}const ok=Number.isFinite(v)&&Math.abs(v-readNumber(q.answer))<1e-9;f.className='feedback '+(ok?'ok':'no');f.textContent=(ok?'✓ Correcto. ':'Revisa tu respuesta. ')+(ok?q.success:q.hint);input.setAttribute('aria-invalid',String(!ok));}
+document.querySelectorAll('.practice-card input').forEach((el,i)=>el.addEventListener('keydown',e=>{if(e.key==='Enter')checkAnswer(i)}));
+</script></body>
+</html>

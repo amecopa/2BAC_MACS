@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S04 · Propiedades del producto, no conmutatividad y potencias A^n · Teoría CCSS II</title>
+  <style>
+    :root {
+      --ink: #111b24;
+      --muted: #4e6070;
+      --line: #c8d7e3;
+      --primary: #15456f;
+      --primary-dark: #0d2f4d;
+      --primary-light: #eaf3fa;
+      --accent: #9a6513;
+      --accent-soft: #fcf6eb;
+      --pau-red: #a52828;
+      --pau-red-soft: #fdf2f2;
+      --success: #17683e;
+      --success-soft: #eef8f2;
+      --paper: #ffffff;
+      --bg: #f3f6f9;
+      --card-shadow: 0 4px 18px rgba(13, 47, 77, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    .header-hero {
+      background: linear-gradient(140deg, var(--primary-dark), #1d5985);
+      color: #fff;
+      padding: 38px 24px 30px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .header-content {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .badge-course {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+    .header-hero h1 {
+      margin: 0 0 8px;
+      font-size: 2.2rem;
+      line-height: 1.15;
+    }
+    .header-hero p {
+      margin: 0 0 18px;
+      font-size: 1.05rem;
+      color: #e3edf5;
+      max-width: 75ch;
+    }
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .goal-card {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      padding: 12px 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent);
+      font-size: 0.88rem;
+    }
+    .goal-card strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* BARRA DE NAVEGACIÓN FIJA / STICKY */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .nav-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 6px 16px;
+      overflow-x: auto;
+    }
+    .nav-btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover, .nav-btn:focus-visible {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+    .nav-btn.pau-nav {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(154, 101, 19, 0.2);
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    main {
+      max-width: 1040px;
+      margin: 30px auto 60px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* SECCIONES Y TARJETAS */
+    .section-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 26px 30px;
+      box-shadow: var(--card-shadow);
+      scroll-margin-top: 60px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    /* ENFOQUE PAU CARD */
+    .pau-banner {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      border-radius: 10px;
+      padding: 24px 28px;
+    }
+    .pau-title {
+      color: var(--accent);
+      font-size: 1.25rem;
+      font-weight: 850;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pau-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .pau-alert-box {
+      background: #fff;
+      border: 1px solid #e3c79a;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+    .pau-danger-box {
+      background: var(--pau-red-soft);
+      border: 1px solid #f1c3c3;
+      border-left: 4px solid var(--pau-red);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: #6a1414;
+    }
+
+    /* EJEMPLOS RESUELTOS */
+    .example-box {
+      background: var(--primary-light);
+      border: 1px solid #b8d4ed;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+    .example-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    /* PRÁCTICA INTERACTIVA */
+    .practice-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      background: #fafcff;
+    }
+    .practice-header {
+      font-weight: 750;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .btn-check {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-weight: 750;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.15s ease;
+    }
+    .btn-check:hover { background: var(--primary-dark); }
+    .practice-feedback {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      display: none;
+      font-size: 0.92rem;
+    }
+    .feedback-ok { background: var(--success-soft); border: 1px solid #b2e4c8; color: var(--success); }
+    .feedback-error { background: var(--pau-red-soft); border: 1px solid #f3c2c2; color: var(--pau-red); }
+
+    /* FOOTER */
+    .app-footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      background: #fff;
+    }
+    .footer-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    .footer-highlight {
+      font-weight: 800;
+      color: var(--ink);
+      background: var(--primary-light);
+      padding: 2px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+  </style>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script>
+    function checkPractice(id, correctVal, okMsg, errMsg) {
+      const input = document.getElementById('input-' + id);
+      const fb = document.getElementById('fb-' + id);
+      if (!input || !fb) return;
+      
+      let val = input.value.trim().toLowerCase().replace(/\s+/g, '');
+      let target = String(correctVal).trim().toLowerCase().replace(/\s+/g, '');
+      
+      fb.style.display = 'block';
+      if (val === target) {
+        fb.className = 'practice-feedback feedback-ok';
+        fb.innerHTML = '<strong>✓ ¡Correcto!</strong> ' + okMsg;
+      } else {
+        fb.className = 'practice-feedback feedback-error';
+        fb.innerHTML = '<strong>✗ Revisa tu respuesta:</strong> ' + errMsg;
+      }
+    }
+  </script>
+
+<link rel="stylesheet" href="../../assets/volver-curso.css">
+
+  <link rel="stylesheet" href="../../estilos/theme.css">
+  <link rel="stylesheet" href="../../estilos/materiales.css">
+</head>
+<body>
+<a class="course-return" href="../../index.html">← Calendario general del curso</a>
+
+<header class="header-hero">
+  <div class="header-content">
+    <span class="badge-course">MATEMÁTICAS CCSS II · 2.º BACHARELATO · UD 01</span>
+    <h1>S04. Propiedades del producto, no conmutatividad y potencias A^n</h1>
+    <p>Demostrar la no conmutatividad, identificar divisores de cero e inducir potencias periódicas o progresivas A^n.</p>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <strong>Hoy aprenderé</strong>
+        Por qué (A+B)^2 no es igual a A^2+2AB+B^2, cómo conjeturar inductivamente A^n y cómo resolver potencias de exponente elevado mediante división euclídea.
+      </div>
+      <div class="goal-card">
+        <strong>Me ayudará recordar</strong>
+        El producto matricial fila por columna y las identidades notables en números reales.
+      </div>
+      <div class="goal-card">
+        <strong>Relevancia en la PAU</strong>
+        Pregunta clásica en las pruebas de la CIUG Galicia donde piden calcular A^n para n=100 o n=2026, y justificar por qué no se pueden aplicar fórmulas conmutativas.
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar" aria-label="Navegación de la lección">
+  <div class="nav-container">
+    <a href="#antes" class="nav-btn">1. Activación</a>
+    <a href="#teoria" class="nav-btn">2. Teoría Formal</a>
+    <a href="#ejemplos" class="nav-btn">3. Modelos Resueltos</a>
+    <a href="#pau" class="nav-btn pau-nav">★ Enfoque PAU</a>
+    <a href="#practica" class="nav-btn">4. Práctica Guiada</a>
+    <a href="#resumen" class="nav-btn">5. Síntesis y Claves</a>
+  </div>
+</nav>
+
+<main>
+  <!-- 1. ACTIVACIÓN -->
+  <section id="antes" class="section-card">
+    <h2 class="section-title"><span class="section-num">1</span> Activación y conexiones previas</h2>
+    
+      <p>En el álgebra elemental con números reales sabemos que si \(x \cdot y = 0\), necesariamente \(x = 0\) o \(y = 0\). Además, \((x + y)^2 = x^2 + 2xy + y^2\). ¿Ocurre exactamente lo mismo cuando multiplicamos matrices? ¿Podemos afirmar que si \(A \cdot B = O\), alguna de las dos matrices debe ser la matriz nula?</p>
+      <details style="margin-top: 12px; padding: 12px; background: var(--primary-light); border-radius: 6px; border: 1px solid #c0d8ed;">
+        <summary style="font-weight: 700; color: var(--primary); cursor: pointer;">💡 Pista de activación</summary>
+        <p style="margin: 8px 0 0;">¡Rotundamente no! En matrices existen <strong>divisores de cero</strong>: matrices no nulas cuyo producto es la matriz nula. Además, como \(AB \neq BA\) en general, \((A+B)^2 = A^2 + AB + BA + B^2\), no pudiéndose agrupar los términos centrales como \(2AB\).</p>
+      </details>
+    
+  </section>
+
+  <!-- 2. TEORÍA FORMAL -->
+  <section id="teoria" class="section-card">
+    <h2 class="section-title"><span class="section-num">2</span> Fundamento teórico riguroso</h2>
+    
+      <h3 style="color: var(--primary);">1. Consecuencias de la no conmutatividad</h3>
+      <p>Dado que en general \(A \cdot B \neq B \cdot A\), las identidades notables algebraicas habituales no son aplicables directamente a matrices:</p>
+      \[(A + B)^2 = (A + B)(A + B) = A^2 + AB + BA + B^2 \neq A^2 + 2AB + B^2\]
+      \[(A - B)^2 = A^2 - AB - BA + B^2 \neq A^2 - 2AB + B^2\]
+      \[(A + B)(A - B) = A^2 - AB + BA - B^2 \neq A^2 - B^2\]
+      <p>Solo en el caso excepcional de que las matrices <em>conmuten</em> (\(AB = BA\)) se verifican las fórmulas clásicas.</p>
+      
+      <h3 style="color: var(--primary); margin-top: 20px;">2. Divisores de cero y simplificación indebida</h3>
+      <p>En el conjunto de matrices existen pares de matrices \(A \neq O\) y \(B \neq O\) tales que \(A \cdot B = O\). Por consiguiente:</p>
+      <ul>
+        <li><strong>No rige la propiedad cancelativa:</strong> Si \(A \cdot B = A \cdot C\), <strong>NO</strong> se puede deducir que \(B = C\) (salvo que \(A\) sea invertible).</li>
+        <li><strong>No rige la regla del producto nulo:</strong> \(A \cdot B = O\) no implica que \(A = O\) ni que \(B = O\).</li>
+      </ul>
+      
+      <h3 style="color: var(--primary); margin-top: 20px;">3. Cálculo inductivo de la potencia enésima \(A^n\)</h3>
+      <p>Para calcular \(A^n\) para un valor arbitrario \(n \in \mathbb{N}\), se calculan las primeras potencias sucesivas (\(A^2 = A \cdot A\), \(A^3 = A^2 \cdot A\), \(A^4 = A^3 \cdot A\)) hasta descubrir un patrón de comportamiento:</p>
+      <ul>
+        <li><strong>Patrón aritmético/inductivo:</strong> Los coeficientes crecen de forma regular (p. ej. proporcionales a \(n\) o potencias de un número). Se conjetura la fórmula de \(A^n\).</li>
+        <li><strong>Patrón cíclico o periódico:</strong> Existe un entero \(k\) tal que \(A^k = I\) o \(A^k = -I\). Para calcular \(A^n\), se realiza la <strong>división euclídea</strong> del exponente entre el período:
+        \[n = k \cdot q + r \implies A^n = A^{k \cdot q + r} = (A^k)^q \cdot A^r = I^q \cdot A^r = A^r\]</li>
+        <li><strong>Matrices nilpotentes:</strong> Existe un entero \(k\) tal que \(A^k = O\). Todas las potencias posteriores son la matriz nula.</li>
+      </ul>
+    
+  </section>
+
+  <!-- 3. MODELOS RESUELTOS -->
+  <section id="ejemplos" class="section-card">
+    <h2 class="section-title"><span class="section-num">3</span> Modelos resueltos paso a paso</h2>
+    
+      <div class="example-box">
+        <div class="example-title">Modelo 1: Demostración de falsa identidad notable</div>
+        <p><strong>Enunciado:</strong> Dadas \(A = \begin{pmatrix} 1 & -1 \\ 0 & 2 \end{pmatrix}\) y \(B = \begin{pmatrix} 2 & 1 \\ 3 & 0 \end{pmatrix}\), comprobar que \((A+B)^2 \neq A^2 + 2AB + B^2\).</p>
+        <p><strong>Resolución:</strong></p>
+        <p>1) Calculamos \(A+B = \begin{pmatrix} 3 & 0 \\ 3 & 2 \end{pmatrix}\). Su cuadrado es:</p>
+        \[(A+B)^2 = \begin{pmatrix} 3 & 0 \\ 3 & 2 \end{pmatrix} \begin{pmatrix} 3 & 0 \\ 3 & 2 \end{pmatrix} = \begin{pmatrix} 9 & 0 \\ 15 & 4 \end{pmatrix}\]
+        <p>2) Calculamos los términos por separado:</p>
+        \[A^2 = \begin{pmatrix} 1 & -3 \\ 0 & 4 \end{pmatrix}, \quad B^2 = \begin{pmatrix} 7 & 2 \\ 6 & 3 \end{pmatrix}, \quad AB = \begin{pmatrix} -1 & 1 \\ 6 & 0 \end{pmatrix} \implies 2AB = \begin{pmatrix} -2 & 2 \\ 12 & 0 \end{pmatrix}\]
+        \[A^2 + 2AB + B^2 = \begin{pmatrix} 1 & -3 \\ 0 & 4 \end{pmatrix} + \begin{pmatrix} -2 & 2 \\ 12 & 0 \end{pmatrix} + \begin{pmatrix} 7 & 2 \\ 6 & 3 \end{pmatrix} = \begin{pmatrix} 6 & 1 \\ 18 & 7 \end{pmatrix}\]
+        <p>Como \(\begin{pmatrix} 9 & 0 \\ 15 & 4 \end{pmatrix} \neq \begin{pmatrix} 6 & 1 \\ 18 & 7 \end{pmatrix}\), queda probado que no coinciden porque \(AB \neq BA\).</p>
+      </div>
+      
+      <div class="example-box">
+        <div class="example-title">Modelo 2: Cálculo inductivo de \(A^n\) para matriz triangular</div>
+        <p><strong>Enunciado:</strong> Calcular \(A^n\) para \(A = \begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix}\).</p>
+        <p><strong>Resolución:</strong> Calculamos las primeras potencias sucesivas:</p>
+        \[A^2 = \begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 6 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 3(2) \\ 0 & 1 \end{pmatrix}\]
+        \[A^3 = A^2 \cdot A = \begin{pmatrix} 1 & 6 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 9 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 3(3) \\ 0 & 1 \end{pmatrix}\]
+        <p>Se evidencia inductivamente que para todo \(n \in \mathbb{N}\): \[A^n = \begin{pmatrix} 1 & 3n \\ 0 & 1 \end{pmatrix}\]</p>
+      </div>
+      
+      <div class="example-box">
+        <div class="example-title">Modelo 3: Potencia cíclica con división euclídea (Problema PAU Galicia)</div>
+        <p><strong>Enunciado:</strong> Dada la matriz \(A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}\), calcular \(A^{2026}\).</p>
+        <p><strong>Resolución:</strong> Buscamos el ciclo de repetición:</p>
+        \[A^2 = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix} = -I_2\]
+        \[A^3 = A^2 \cdot A = -I_2 \cdot A = -A = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}\]
+        \[A^4 = (A^2)^2 = (-I_2)^2 = I_2\]
+        <p>El ciclo tiene período 4. Dividimos el exponente \(2026\) entre 4:</p>
+        \[2026 = 4 \cdot 506 + 2 \implies \text{cociente } q = 506, \text{ resto } r = 2\]
+        \[A^{2026} = (A^4)^{506} \cdot A^2 = (I_2)^{506} \cdot (-I_2) = I_2 \cdot (-I_2) = -I_2 = \begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix}\]
+      </div>
+    
+  </section>
+
+  <!-- ENFOQUE PAU (CRÍTICO) -->
+  <section id="pau" class="pau-banner">
+    <h2 class="pau-title">★ Enfoque PAU Galicia (CIUG)</h2>
+    <p>Orientaciones oficiales y criterios de corrección de los tribunales universitarios:</p>
+    <div class="pau-grid">
+      <div class="pau-alert-box">
+        <strong>¿Cómo lo pregunta la CIUG?</strong>
+        <p>La CIUG suele plantear en los apartados a) o b) de Álgebra el cálculo de potencias elevadas (como \(A^{50}\) o \(A^{2025}\)). Es obligatorio mostrar explícitamente el cálculo de \(A^2\) y \(A^3\), plantear formalmente la división euclídea del exponente indicando cociente y resto, y no limitarse a escribir el resultado final.</p>
+      </div>
+      <div class="pau-danger-box">
+        <strong>⚠️ Errores graves y penalizaciones</strong>
+        <p>Asumir que \((A+B)^2 = A^2 + 2AB + B^2\) (penalizado con -0.50 puntos); olvidar que \(A^0 = I\); cometer errores aritméticos elementales en la división euclídea del exponente; elevar elemento a elemento en lugar de multiplicar matrices.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PRÁCTICA GUIADA -->
+  <section id="practica" class="section-card">
+    <h2 class="section-title"><span class="section-num">4</span> Práctica guiada con feedback inmediato</h2>
+    
+      <div class="practice-item">
+        <div class="practice-header">Actividad 1. Divisores de cero</div>
+        <p>Calcula el producto de las matrices \(A = \begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix}\) y \(B = \begin{pmatrix} 3 & 5 \\ 0 & 0 \end{pmatrix}\). ¿Qué matriz resulta?</p>
+        <input type="text" id="input-s4-p1" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 170px;" placeholder="Escribe el tipo de matriz...">
+        <button class="btn-check" onclick="checkPractice('s4-p1', 'nula', '¡Exacto! Resulta la matriz nula O, a pesar de que ni A ni B son nulas (divisores de cero).', 'Multiplica fila por columna: comprueba que todas las entradas resultan 0.')">Comprobar</button>
+        <div id="fb-s4-p1" class="practice-feedback"></div>
+      </div>
+      
+      <div class="practice-item">
+        <div class="practice-header">Actividad 2. Reducción cíclica de potencias</div>
+        <p>Si una matriz cumple que \(A^3 = I\), ¿a qué expresión reducida equivale la potencia \(A^{10}\)?</p>
+        <input type="text" id="input-s4-p2" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 150px;" placeholder="Tu respuesta reducida...">
+        <button class="btn-check" onclick="checkPractice('s4-p2', 'a', '¡Perfecto! 10 = 3*3 + 1, luego A^10 = (A^3)^3 · A = I · A = A.', 'Escribe 10 en función de múltiplos de 3: 10 = 3(3) + 1.')">Comprobar</button>
+        <div id="fb-s4-p2" class="practice-feedback"></div>
+      </div>
+      
+      <div class="practice-item">
+        <div class="practice-header">Actividad 3. Potencia de matriz diagonal</div>
+        <p>Si \(D = \begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}\), ¿cuál es el valor del elemento en la posición (1,1) de \(D^4\)?</p>
+        <input type="text" id="input-s4-p3" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 150px;" placeholder="Tu respuesta numérica...">
+        <button class="btn-check" onclick="checkPractice('s4-p3', '16', '¡Correcto! En matrices diagonales, los elementos de la diagonal se elevan a la potencia: 2^4 = 16.', 'Eleva el elemento (1,1) al exponente 4: 2^4.')">Comprobar</button>
+        <div id="fb-s4-p3" class="practice-feedback"></div>
+      </div>
+      
+      <div class="practice-item">
+        <div class="practice-header">Actividad 4. Regla del producto nulo</div>
+        <p>Si \(M \cdot N = O\), ¿podemos concluir necesariamente que \(M = O\) o \(N = O\)?</p>
+        <input type="text" id="input-s4-p4" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 150px;" placeholder="Escribe sí o no...">
+        <button class="btn-check" onclick="checkPractice('s4-p4', 'no', '¡Fundamental! En matrices existen divisores de cero y el producto nulo no exige que los factores sean nulos.', 'Recuerda el concepto de divisores de cero analizado en la teoría.')">Comprobar</button>
+        <div id="fb-s4-p4" class="practice-feedback"></div>
+      </div>
+    
+  </section>
+
+  <!-- 5. SÍNTESIS Y CLAVES -->
+  <section id="resumen" class="section-card">
+    <h2 class="section-title"><span class="section-num">5</span> Síntesis y formulario</h2>
+    
+      <div style="background: var(--soft); padding: 18px 22px; border-radius: 8px; border-left: 4px solid var(--primary);">
+        <h3 style="margin-top: 0; color: var(--primary);">Formulario de bolsillo · Sesión 04</h3>
+        <ul>
+          <li><strong>No conmutatividad:</strong> \((A+B)^2 = A^2 + AB + BA + B^2\).</li>
+          <li><strong>Potencias cíclicas:</strong> Si \(A^k = I\), \(A^n = A^r\) con \(r = n \pmod k\).</li>
+          <li><strong>Divisores de cero:</strong> \(A \neq O, B \neq O \implies AB = O\) es posible.</li>
+          <li><strong>Matriz diagonal:</strong> \(\operatorname{diag}(d_1, d_2)^n = \operatorname{diag}(d_1^n, d_2^n)\).</li>
+        </ul>
+      </div>
+      <div style="margin-top: 18px;">
+        <h4>Lista de autoverificación:</h4>
+        <ol>
+          <li>¿Recuerdo no aplicar las identidades notables clásicas a matrices?</li>
+          <li>¿Sé calcular las primeras potencias para identificar si el patrón es aritmético o periódico?</li>
+          <li>¿Muestro la división euclídea del exponente con su cociente y resto en los ejercicios de examen?</li>
+        </ol>
+      </div>
+    
+  </section>
+</main>
+
+<footer class="app-footer">
+  <div class="footer-meta">
+    <span>Creado por:</span>
+    <span class="footer-highlight">IES de Teis - Departamento de Matemáticas</span>
+    <span class="footer-separator">|</span>
+    <span>Licencia:</span>
+    <a class="footer-highlight" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>
+  </div>
+</footer>
+
+</body>
+</html>

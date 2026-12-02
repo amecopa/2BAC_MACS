@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S02 · Operaciones lineales: suma y producto por un escalar · Teoría CCSS II</title>
+  <style>
+    :root {
+      --ink: #111b24;
+      --muted: #4e6070;
+      --line: #c8d7e3;
+      --primary: #15456f;
+      --primary-dark: #0d2f4d;
+      --primary-light: #eaf3fa;
+      --accent: #9a6513;
+      --accent-soft: #fcf6eb;
+      --pau-red: #a52828;
+      --pau-red-soft: #fdf2f2;
+      --success: #17683e;
+      --success-soft: #eef8f2;
+      --paper: #ffffff;
+      --bg: #f3f6f9;
+      --card-shadow: 0 4px 18px rgba(13, 47, 77, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    .header-hero {
+      background: linear-gradient(140deg, var(--primary-dark), #1d5985);
+      color: #fff;
+      padding: 38px 24px 30px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .header-content {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .badge-course {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+    .header-hero h1 {
+      margin: 0 0 8px;
+      font-size: 2.2rem;
+      line-height: 1.15;
+    }
+    .header-hero p {
+      margin: 0 0 18px;
+      font-size: 1.05rem;
+      color: #e3edf5;
+      max-width: 75ch;
+    }
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .goal-card {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      padding: 12px 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent);
+      font-size: 0.88rem;
+    }
+    .goal-card strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* BARRA DE NAVEGACIÓN FIJA / STICKY */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .nav-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 6px 16px;
+      overflow-x: auto;
+    }
+    .nav-btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover, .nav-btn:focus-visible {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+    .nav-btn.pau-nav {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(154, 101, 19, 0.2);
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    main {
+      max-width: 1040px;
+      margin: 30px auto 60px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* SECCIONES Y TARJETAS */
+    .section-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 26px 30px;
+      box-shadow: var(--card-shadow);
+      scroll-margin-top: 60px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    /* ENFOQUE PAU CARD */
+    .pau-banner {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      border-radius: 10px;
+      padding: 24px 28px;
+    }
+    .pau-title {
+      color: var(--accent);
+      font-size: 1.25rem;
+      font-weight: 850;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pau-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .pau-alert-box {
+      background: #fff;
+      border: 1px solid #e3c79a;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+    .pau-danger-box {
+      background: var(--pau-red-soft);
+      border: 1px solid #f1c3c3;
+      border-left: 4px solid var(--pau-red);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: #6a1414;
+    }
+
+    /* EJEMPLOS RESUELTOS */
+    .example-box {
+      background: var(--primary-light);
+      border: 1px solid #b8d4ed;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+    .example-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    /* PRÁCTICA INTERACTIVA */
+    .practice-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      background: #fafcff;
+    }
+    .practice-header {
+      font-weight: 750;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .btn-check {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-weight: 750;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.15s ease;
+    }
+    .btn-check:hover { background: var(--primary-dark); }
+    .practice-feedback {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      display: none;
+      font-size: 0.92rem;
+    }
+    .feedback-ok { background: var(--success-soft); border: 1px solid #b2e4c8; color: var(--success); }
+    .feedback-error { background: var(--pau-red-soft); border: 1px solid #f3c2c2; color: var(--pau-red); }
+
+    /* FOOTER */
+    .app-footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      background: #fff;
+    }
+    .footer-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    .footer-highlight {
+      font-weight: 800;
+      color: var(--ink);
+      background: var(--primary-light);
+      padding: 2px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+  </style>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script>
+    function checkPractice(id, correctVal, okMsg, errMsg) {
+      const input = document.getElementById('input-' + id);
+      const fb = document.getElementById('fb-' + id);
+      if (!input || !fb) return;
+      
+      let val = input.value.trim().toLowerCase().replace(/\s+/g, '');
+      let target = String(correctVal).trim().toLowerCase().replace(/\s+/g, '');
+      
+      fb.style.display = 'block';
+      if (val === target) {
+        fb.className = 'practice-feedback feedback-ok';
+        fb.innerHTML = '<strong>✓ ¡Correcto!</strong> ' + okMsg;
+      } else {
+        fb.className = 'practice-feedback feedback-error';
+        fb.innerHTML = '<strong>✗ Revisa tu respuesta:</strong> ' + errMsg;
+      }
+    }
+  </script>
+
+<link rel="stylesheet" href="../../assets/volver-curso.css">
+
+  <link rel="stylesheet" href="../../estilos/theme.css">
+  <link rel="stylesheet" href="../../estilos/materiales.css">
+</head>
+<body>
+<a class="course-return" href="../../index.html">← Calendario general del curso</a>
+
+<header class="header-hero">
+  <div class="header-content">
+    <span class="badge-course">MATEMÁTICAS CCSS II · 2.º BACHARELATO · UD 01</span>
+    <h1>S02. Operaciones lineales: suma y producto por un escalar</h1>
+    <p>Sumar matrices y multiplicar por escalares justificando rigurosamente las condiciones de dimensión y resolviendo ecuaciones matriciales aditivas.</p>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <strong>Hoy aprenderé</strong>
+        Las propiedades de espacio vectorial de las matrices, la condición de dimensión idéntica para la suma y el despeje formal en ecuaciones lineales sin producto.
+      </div>
+      <div class="goal-card">
+        <strong>Me ayudará recordar</strong>
+        La suma y resta de vectores en el plano y el espacio de 1.º de Bachillerato.
+      </div>
+      <div class="goal-card">
+        <strong>Relevancia en la PAU</strong>
+        Aparece en combinaciones lineales y en la resolución de ecuaciones matriciales de la PAU, donde los errores de signos o sumas indebidas de matrices de distinto orden anulan apartados completos.
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar" aria-label="Navegación de la lección">
+  <div class="nav-container">
+    <a href="#antes" class="nav-btn">1. Activación</a>
+    <a href="#teoria" class="nav-btn">2. Teoría Formal</a>
+    <a href="#ejemplos" class="nav-btn">3. Modelos Resueltos</a>
+    <a href="#pau" class="nav-btn pau-nav">★ Enfoque PAU</a>
+    <a href="#practica" class="nav-btn">4. Práctica Guiada</a>
+    <a href="#resumen" class="nav-btn">5. Síntesis y Claves</a>
+  </div>
+</nav>
+
+<main>
+  <!-- 1. ACTIVACIÓN -->
+  <section id="antes" class="section-card">
+    <h2 class="section-title"><span class="section-num">1</span> Activación y conexiones previas</h2>
+    
+      <p>Si la matriz \(A\) contiene los costes salariales de una empresa en enero y la matriz \(B\) los de febrero, ¿podemos sumarlas directamente si en febrero se abrió una nueva sucursal y la matriz tiene una fila adicional? ¿Qué significa multiplicar una matriz de precios por el escalar \(1.21\)?</p>
+      <details style="margin-top: 12px; padding: 12px; background: var(--primary-light); border-radius: 6px; border: 1px solid #c0d8ed;">
+        <summary style="font-weight: 700; color: var(--primary); cursor: pointer;">💡 Pista de activación</summary>
+        <p style="margin: 8px 0 0;">Para sumar dos tablas numéricas, cada celda debe tener exactamente la misma correspondencia en ambas. No se pueden sumar dos matrices de distinto orden. Multiplicar por 1.21 equivale a aplicar el 21% de IVA a todos los precios simultáneamente.</p>
+      </details>
+    
+  </section>
+
+  <!-- 2. TEORÍA FORMAL -->
+  <section id="teoria" class="section-card">
+    <h2 class="section-title"><span class="section-num">2</span> Fundamento teórico riguroso</h2>
+    
+      <h3 style="color: var(--primary);">1. Suma de matrices</h3>
+      <p>Dadas dos matrices de la <strong>misma dimensión</strong> \(A, B \in M_{m \times n}(\mathbb{R})\), su suma \(A + B\) es la matriz de dimensión \(m \times n\) obtenida sumando sus elementos homólogos:</p>
+      \[(A + B)_{ij} = a_{ij} + b_{ij}\]
+      <p><em>Condición indispensable:</em> Si \(\dim(A) \neq \dim(B)\), la operación <strong>no está definida</strong>.</p>
+      
+      <h3 style="color: var(--primary); margin-top: 20px;">2. Propiedades de la suma en \(M_{m \times n}(\mathbb{R})\)</h3>
+      <ul>
+        <li><strong>Asociativa:</strong> \((A + B) + C = A + (B + C)\).</li>
+        <li><strong>Conmutativa:</strong> \(A + B = B + A\).</li>
+        <li><strong>Elemento neutro:</strong> La matriz nula \(O_{m \times n}\) cumple \(A + O = A\).</li>
+        <li><strong>Elemento opuesto:</strong> La matriz \(-A = (-a_{ij})\) cumple \(A + (-A) = O\).</li>
+      </ul>
+      <p>Estas 4 propiedades confieren a \((M_{m \times n}(\mathbb{R}), +)\) estructura de <strong>grupo abeliano</strong>.</p>
+      
+      <h3 style="color: var(--primary); margin-top: 20px;">3. Producto de una matriz por un número real (escalar)</h3>
+      <p>Dado un escalar \(k \in \mathbb{R}\) y una matriz \(A \in M_{m \times n}(\mathbb{R})\), el producto \(k \cdot A\) multiplica todos y cada uno de los elementos de \(A\) por \(k\):</p>
+      \[(k \cdot A)_{ij} = k \cdot a_{ij}\]
+      <p>El conjunto \(M_{m \times n}(\mathbb{R})\) con la suma y el producto por escalares constituye un <strong>espacio vectorial</strong> sobre \(\mathbb{R}\) de dimensión \(m \cdot n\).</p>
+      
+      <h3 style="color: var(--primary); margin-top: 20px;">4. Ecuaciones matriciales aditivas</h3>
+      <p>En ecuaciones donde la matriz incógnita \(X\) solo está sumada o multiplicada por escalares (sin productos entre matrices), se despeja igual que en álgebra elemental de primer grado:</p>
+      \[aX + B = C \implies aX = C - B \implies X = \frac{1}{a}(C - B) \quad (a \neq 0)\]
+    
+  </section>
+
+  <!-- 3. MODELOS RESUELTOS -->
+  <section id="ejemplos" class="section-card">
+    <h2 class="section-title"><span class="section-num">3</span> Modelos resueltos paso a paso</h2>
+    
+      <div class="example-box">
+        <div class="example-title">Modelo 1: Combinación lineal combinada con matriz identidad</div>
+        <p><strong>Enunciado:</strong> Dadas \(A = \begin{pmatrix} 2 & -3 \\ 1 & 4 \end{pmatrix}\) y \(B = \begin{pmatrix} -1 & 5 \\ 0 & 2 \end{pmatrix}\), calcular la matriz \(M = 2A - 3B + 5I_2\).</p>
+        <p><strong>Resolución:</strong></p>
+        <p>Multiplicamos por los escalares:</p>
+        \[2A = \begin{pmatrix} 4 & -6 \\ 2 & 8 \end{pmatrix}, \quad 3B = \begin{pmatrix} -3 & 15 \\ 0 & 6 \end{pmatrix}, \quad 5I_2 = \begin{pmatrix} 5 & 0 \\ 0 & 5 \end{pmatrix}\]
+        <p>Operamos elemento a elemento:</p>
+        \[M = \begin{pmatrix} 4 - (-3) + 5 & -6 - 15 + 0 \\ 2 - 0 + 0 & 8 - 6 + 5 \end{pmatrix} = \begin{pmatrix} 12 & -21 \\ 2 & 7 \end{pmatrix}\]
+      </div>
+      
+      <div class="example-box">
+        <div class="example-title">Modelo 2: Despeje formal en ecuación matricial lineal</div>
+        <p><strong>Enunciado:</strong> Resolver la ecuación matricial \(3X + 2A = B - I_2\), siendo \(A = \begin{pmatrix} 1 & -2 \\ 3 & 0 \end{pmatrix}\) y \(B = \begin{pmatrix} 4 & 5 \\ -1 & 2 \end{pmatrix}\).</p>
+        <p><strong>Resolución:</strong></p>
+        <p>1) Despeje formal: \(3X = B - I_2 - 2A \implies X = \frac{1}{3}(B - I_2 - 2A)\).</p>
+        <p>2) Calculamos el término entre paréntesis:</p>
+        \[B - I_2 = \begin{pmatrix} 4-1 & 5-0 \\ -1-0 & 2-1 \end{pmatrix} = \begin{pmatrix} 3 & 5 \\ -1 & 1 \end{pmatrix}\]
+        \[2A = \begin{pmatrix} 2 & -4 \\ 6 & 0 \end{pmatrix}\]
+        \[B - I_2 - 2A = \begin{pmatrix} 3-2 & 5-(-4) \\ -1-6 & 1-0 \end{pmatrix} = \begin{pmatrix} 1 & 9 \\ -7 & 1 \end{pmatrix}\]
+        <p>3) Multiplicamos por \(\frac{1}{3}\): \[X = \begin{pmatrix} 1/3 & 3 \\ -7/3 & 1/3 \end{pmatrix}\]</p>
+      </div>
+      
+      <div class="example-box">
+        <div class="example-title">Modelo 3: Aplicación socioeconómica (variación de tarifas)</div>
+        <p><strong>Enunciado:</strong> Las tarifas por hora de tres perfiles profesionales en Vigo son \(T = \begin{pmatrix} 25 & 40 & 65 \end{pmatrix}\) en euros. Si la patronal pacta una subida del 4% en convenio, ¿cuál es la nueva matriz de tarifas?</p>
+        <p><strong>Resolución:</strong></p>
+        <p>Una subida del 4% equivale a multiplicar por el escalar \(1 + 0.04 = 1.04\):</p>
+        \[T' = 1.04 \cdot T = \begin{pmatrix} 1.04(25) & 1.04(40) & 1.04(65) \end{pmatrix} = \begin{pmatrix} 26 & 41.60 & 67.60 \end{pmatrix} \text{ €/hora}\]
+      </div>
+    
+  </section>
+
+  <!-- ENFOQUE PAU (CRÍTICO) -->
+  <section id="pau" class="pau-banner">
+    <h2 class="pau-title">★ Enfoque PAU Galicia (CIUG)</h2>
+    <p>Orientaciones oficiales y criterios de corrección de los tribunales universitarios:</p>
+    <div class="pau-grid">
+      <div class="pau-alert-box">
+        <strong>¿Cómo lo pregunta la CIUG?</strong>
+        <p>La suma y el producto por escalar rara vez se preguntan aislados en la PAU; suelen formar parte del paso final en ecuaciones matriciales más complejas (p.ej. calcular \(X = A^{-1}B - 2I\)). El tribunal penaliza con rigor los errores aritméticos de signo en las restas.</p>
+      </div>
+      <div class="pau-danger-box">
+        <strong>⚠️ Errores graves y penalizaciones</strong>
+        <p>Olvidar cambiar el signo a todos los términos al restar una matriz (ej. restar solo el primer término); confundir la matriz identidad \(I_2\) con la matriz de unos; intentar sumar una matriz con un número escalar (ej. escribir \(A + 2\) en vez de \(A + 2I\)).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PRÁCTICA GUIADA -->
+  <section id="practica" class="section-card">
+    <h2 class="section-title"><span class="section-num">4</span> Práctica guiada con feedback inmediato</h2>
+    
+      <div class="practice-item">
+        <div class="practice-header">Actividad 1. Suma de matrices</div>
+        <p>Dadas \(A = \begin{pmatrix} 3 & -1 \\ 2 & 5 \end{pmatrix}\) y \(B = \begin{pmatrix} -2 & 4 \\ 1 & -3 \end{pmatrix}\), ¿cuál es el elemento en la posición (1,2) de la matriz \(A + B\)?</p>
+        <input type="text" id="input-s2-p1" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 120px;" placeholder="valor numérico">
+        <button class="btn-check" onclick="checkPractice('s2-p1', '3', '¡Correcto! -1 + 4 = 3.', 'Suma los elementos de la fila 1, columna 2: (-1) + 4.')">Comprobar</button>
+        <div id="fb-s2-p1" class="practice-feedback"></div>
+      </div>
+      
+      <div class="practice-item">
+        <div class="practice-header">Actividad 2. Producto por escalar</div>
+        <p>Si \(A = \begin{pmatrix} 4 & -2 \\ 6 & 10 \end{pmatrix}\), ¿cuál es la traza de la matriz \(\frac{1}{2}A\)?</p>
+        <input type="text" id="input-s2-p2" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 120px;" placeholder="valor numérico">
+        <button class="btn-check" onclick="checkPractice('s2-p2', '7', 'Exacto: la diagonal es (2, 5), y la traza es 2 + 5 = 7.', 'Multiplica la diagonal por 1/2 y suma los resultados: (4/2) + (10/2) = 2 + 5 = 7.')">Comprobar</button>
+        <div id="fb-s2-p2" class="practice-feedback"></div>
+      </div>
+      
+      <div class="practice-item">
+        <div class="practice-header">Actividad 3. Ecuación matricial aditiva</div>
+        <p>Si \(X + \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix} = \begin{pmatrix} 5 & 2 \\ -1 & 4 \end{pmatrix}\), ¿cuál es el elemento (2,1) de \(X\)?</p>
+        <input type="text" id="input-s2-p3" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 120px;" placeholder="valor numérico">
+        <button class="btn-check" onclick="checkPractice('s2-p3', '-1', '¡Muy bien! -1 - 0 = -1.', 'Resta: el elemento (2,1) de la derecha (-1) menos el de la izquierda (0).')">Comprobar</button>
+        <div id="fb-s2-p3" class="practice-feedback"></div>
+      </div>
+      
+      <div class="practice-item">
+        <div class="practice-header">Actividad 4. Compatibilidad dimensional</div>
+        <p>¿Se pueden sumar una matriz de orden 2x3 y una de orden 3x2? (Responde si o no):</p>
+        <input type="text" id="input-s2-p4" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 120px;" placeholder="si o no">
+        <button class="btn-check" onclick="checkPractice('s2-p4', 'no', 'Correcto: solo se pueden sumar matrices con idéntica dimensión.', 'Para sumar matrices deben tener exactamente el mismo número de filas y de columnas.')">Comprobar</button>
+        <div id="fb-s2-p4" class="practice-feedback"></div>
+      </div>
+    
+  </section>
+
+  <!-- 5. SÍNTESIS Y CLAVES -->
+  <section id="resumen" class="section-card">
+    <h2 class="section-title"><span class="section-num">5</span> Síntesis y formulario</h2>
+    
+      <div style="background: var(--soft); padding: 18px 22px; border-radius: 8px; border-left: 4px solid var(--primary);">
+        <h3 style="margin-top: 0; color: var(--primary);">Formulario de bolsillo · Sesión 02</h3>
+        <ul>
+          <li><strong>Suma:</strong> \(A + B = (a_{ij} + b_{ij})\). Requiere \(\dim(A) = \dim(B)\).</li>
+          <li><strong>Propiedades:</strong> Conmutativa, asociativa, neutro \(O\), opuesto \(-A\).</li>
+          <li><strong>Producto por escalar:</strong> \(k \cdot A = (k \cdot a_{ij})\).</li>
+          <li><strong>Distributivas:</strong> \(k(A + B) = kA + kB\), \((k + l)A = kA + lA\).</li>
+        </ul>
+      </div>
+      <div style="margin-top: 18px;">
+        <h4>Lista de autoverificación:</h4>
+        <ol>
+          <li>¿Compruebo las dimensiones antes de sumar dos matrices?</li>
+          <li>¿Recuerdo distribuir los signos negativos a todos los términos al restar?</li>
+          <li>¿Sé despejar la incógnita en una ecuación del tipo \(2X + A = B\)?</li>
+        </ol>
+      </div>
+    
+  </section>
+</main>
+
+<footer class="app-footer">
+  <div class="footer-meta">
+    <span>Creado por:</span>
+    <span class="footer-highlight">IES de Teis - Departamento de Matemáticas</span>
+    <span class="footer-separator">|</span>
+    <span>Licencia:</span>
+    <a class="footer-highlight" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S15 · Rango de una matriz por menores y determinantes · Teoría CCSS II</title>
+  <style>
+    :root {
+      --ink: #111b24;
+      --muted: #4e6070;
+      --line: #c8d7e3;
+      --primary: #15456f;
+      --primary-dark: #0d2f4d;
+      --primary-light: #eaf3fa;
+      --accent: #9a6513;
+      --accent-soft: #fcf6eb;
+      --pau-red: #a52828;
+      --pau-red-soft: #fdf2f2;
+      --success: #17683e;
+      --success-soft: #eef8f2;
+      --paper: #ffffff;
+      --bg: #f3f6f9;
+      --card-shadow: 0 4px 18px rgba(13, 47, 77, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    .header-hero {
+      background: linear-gradient(140deg, var(--primary-dark), #1d5985);
+      color: #fff;
+      padding: 38px 24px 30px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .header-content {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .badge-course {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+    .header-hero h1 {
+      margin: 0 0 8px;
+      font-size: 2.2rem;
+      line-height: 1.15;
+    }
+    .header-hero p {
+      margin: 0 0 18px;
+      font-size: 1.05rem;
+      color: #e3edf5;
+      max-width: 75ch;
+    }
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .goal-card {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      padding: 12px 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent);
+      font-size: 0.88rem;
+    }
+    .goal-card strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* BARRA DE NAVEGACIÓN FIJA / STICKY */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .nav-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 6px 16px;
+      overflow-x: auto;
+    }
+    .nav-btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover, .nav-btn:focus-visible {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+    .nav-btn.pau-nav {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(154, 101, 19, 0.2);
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    main {
+      max-width: 1040px;
+      margin: 30px auto 60px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* SECCIONES Y TARJETAS */
+    .section-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 26px 30px;
+      box-shadow: var(--card-shadow);
+      scroll-margin-top: 60px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    /* ENFOQUE PAU CARD */
+    .pau-banner {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      border-radius: 10px;
+      padding: 24px 28px;
+    }
+    .pau-title {
+      color: var(--accent);
+      font-size: 1.25rem;
+      font-weight: 850;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pau-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .pau-alert-box {
+      background: #fff;
+      border: 1px solid #e3c79a;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+    .pau-danger-box {
+      background: var(--pau-red-soft);
+      border: 1px solid #f1c3c3;
+      border-left: 4px solid var(--pau-red);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: #6a1414;
+    }
+
+    /* EJEMPLOS RESUELTOS */
+    .example-box {
+      background: var(--primary-light);
+      border: 1px solid #b8d4ed;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+    .example-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    /* PRÁCTICA INTERACTIVA */
+    .practice-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      background: #fafcff;
+    }
+    .practice-header {
+      font-weight: 750;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .btn-check {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-weight: 750;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.15s ease;
+    }
+    .btn-check:hover { background: var(--primary-dark); }
+    .practice-feedback {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      display: none;
+      font-size: 0.92rem;
+    }
+    .feedback-ok { background: var(--success-soft); border: 1px solid #b2e4c8; color: var(--success); }
+    .feedback-error { background: var(--pau-red-soft); border: 1px solid #f3c2c2; color: var(--pau-red); }
+
+    /* FOOTER */
+    .app-footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      background: #fff;
+    }
+    .footer-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    .footer-highlight {
+      font-weight: 800;
+      color: var(--ink);
+      background: var(--primary-light);
+      padding: 2px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+  </style>
+<style>
+:root{--primary:#17683e;--primary-dark:#10482c;--primary-light:#edf7f0;--soft:#f2f8f4;--ink:#172820;--muted:#465c50;--line:#b9cfc1;--screen:#edf4ef;--bg:#f2f7f3;--brand-ink:#fff;--ce-blue:#17683e;--ce-teal:#245d50}
+a{color:#10482c}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #9a6513;outline-offset:3px}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #b9cfc1;padding:8px;text-align:left;vertical-align:top}th{background:#edf7f0;color:#10482c}caption{text-align:left;font-weight:700;color:#10482c;padding-bottom:5px}.table-scroll{overflow-x:auto}.math-line{overflow-x:auto}.math-line mjx-container{margin:.5em 0!important}mjx-container{max-width:100%}.source-note{font-size:.9em;color:#465c50}.formula-box{padding:14px;border-left:4px solid #17683e;background:#edf7f0;color:#172820}.model{padding:16px;border:1px solid #b9cfc1;border-radius:8px;margin:16px 0;background:#fff}.model h3{color:#10482c}.solution-text,.sol-math{color:#0d3b75}.steps li{margin:8px 0}.minor-table{font-size:.95em}.minor-table td{padding:5px}.minor-table mjx-container{font-size:100%!important}
+@media(max-width:650px){body{overflow-wrap:break-word}.table-scroll{max-width:100%}.math-line{max-width:100%}.model{padding:10px}table{font-size:.92em}}
+:root{--brand-ink:#ffffff;--dark-ink:#ffffff;--soft-ink:#172820}
+body{font-size:16px}.header-hero{background:linear-gradient(140deg,#10482c,#17683e);color:var(--brand-ink)}.header-hero p{color:#fff}.header-hero .goal-card{background:#fff;color:#172820}.goal-card strong{color:#10482c}.badge-course{color:#fff}.section-num,.nav-btn.active{background:#17683e;color:white}.practice-card{padding:15px;margin:14px 0;border:1px solid #b9cfc1;border-radius:8px}.practice-card label{display:block;margin-bottom:8px}.practice-card input{font:inherit;padding:8px;width:min(100%,220px);border:1px solid #61796a;border-radius:5px}.practice-card button{font:inherit;font-weight:700;background:#17683e;color:white;border:0;border-radius:5px;padding:9px 14px;cursor:pointer}.feedback{display:none;margin-top:10px;padding:10px;border-radius:5px}.feedback.ok{display:block;background:#eef8f2;color:#17683e}.feedback.no{display:block;background:#fdf2f2;color:#a52828}.unit-links{max-width:1040px;margin:12px auto;padding:0 20px;display:flex;flex-wrap:wrap;gap:14px}.pau-grid{grid-template-columns:1fr}.pau-banner p,.pau-banner li{color:#523600}.pau-danger-box p{color:#701111}.pau-alert-box a{color:#10482c}.nav-container{flex-wrap:wrap}.section-card,.pau-banner{scroll-margin-top:100px}main{min-width:0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:3px 0}.feedback{line-height:1.5}@media(max-width:650px){.header-hero{padding:24px 16px}.header-hero h1{font-size:1.8rem}.badge-course{font-size:.65rem}.goals-grid{grid-template-columns:1fr}.nav-bar{position:static}.nav-container{gap:3px}.nav-btn{font-size:.8rem;padding:7px}.section-card,.pau-banner{padding:16px;margin:14px 0}main{padding:0 10px}.minor-table{min-width:560px}.practice-card button{margin-top:5px}}
+@media print{.nav-bar,.unit-links,.practice-card button{display:none}body{font-size:11pt;background:white}.header-hero{background:white;color:#10482c}.header-hero p,.badge-course{color:#10482c}main{max-width:none}.section-card{box-shadow:none;border:0;break-inside:auto}.model,.practice-card{break-inside:avoid}}
+</style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{enableMenu:false},chtml:{scale:1}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script><link rel="stylesheet" href="../../assets/volver-curso.css">
+
+  <link rel="stylesheet" href="../../estilos/theme.css">
+  <link rel="stylesheet" href="../../estilos/materiales.css">
+</head>
+<body>
+<a class="course-return" href="../../index.html">← Calendario general del curso</a>
+
+<header class="header-hero">
+  <div class="header-content">
+    <span class="badge-course">MATEMÁTICAS APLICADAS ÁS CIENCIAS SOCIAIS II · 2.º BACHARELATO · IES DE TEIS · UD 02</span>
+    <h1>S15. Rango de una matriz por menores y determinantes</h1>
+    <p>Justificar el rango por menores, también con parámetros.</p>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <strong>Hoy aprenderé</strong>
+        Justificar el rango por menores, también con parámetros.
+      </div>
+      <div class="goal-card">
+        <strong>Me ayudará recordar</strong>
+        Los procedimientos de las sesiones S11–S14.
+      </div>
+      <div class="goal-card">
+        <strong>Relevancia en la PAU</strong>
+        Se combina el rango de una matriz con la inversa de otra.
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar" aria-label="Navegación de la lección">
+  <div class="nav-container">
+    <a href="#antes" class="nav-btn">1. Activación</a>
+    <a href="#teoria" class="nav-btn">2. Teoría Formal</a>
+    <a href="#ejemplos" class="nav-btn">3. Modelos Resueltos</a>
+    <a href="#pau" class="nav-btn pau-nav">★ Enfoque PAU</a>
+    <a href="#practica" class="nav-btn">5. Práctica Guiada</a>
+    <a href="#resumen" class="nav-btn">6. Síntesis y Claves</a>
+  </div>
+</nav>
+
+<div class="unit-links"><a href="index.html">← Unidad 2</a><a aria-disabled="true" title="Recurso no incluido en esta publicación">Cuaderno</a><a aria-disabled="true" title="Recurso no incluido en esta publicación">Solucionario</a></div><main>
+  <!-- 1. ACTIVACIÓN -->
+  <section id="antes" class="section-card">
+    <h2 class="section-title"><span class="section-num">1</span> Activación y conexiones previas</h2>
+    <p>¿Puede tener rango 3 una matriz con solo dos filas? ¿El determinante cero distingue entre rango 0, 1 y 2?</p><details><summary>Pista para empezar</summary><p>El rango mide información linealmente independiente; no puede superar el número de filas ni el de columnas.</p></details>
+  </section>
+
+  <!-- 2. TEORÍA FORMAL -->
+  <section id="teoria" class="section-card">
+    <h2 class="section-title"><span class="section-num">2</span> Fundamento teórico riguroso</h2>
+    <p>El <strong>rango</strong> cuenta cuántas filas (o columnas) aportan información independiente. Una fila que es múltiplo de otra no aporta una dirección nueva. Con el método de menores, el rango es el tamaño del mayor determinante que podemos encontrar distinto de cero.</p><div class="formula-box">\[0\le\operatorname{rg}(A)\le\min(m,n).\]</div>
+<p>Para formar un menor de orden \(r\), elige \(r\) filas y \(r\) columnas; calcula el determinante de la pequeña matriz que queda en sus cruces. Las filas y columnas elegidas no tienen que estar juntas.</p>
+<table><caption>Justificar el rango de una matriz 3×3</caption><tr><th>Evidencia</th><th>Conclusión</th></tr><tr><td>\(\det(A)\ne0\)</td><td>Rango 3</td></tr><tr><td>\(\det(A)=0\) y algún menor 2×2 no nulo</td><td>Rango 2</td></tr><tr><td>Todos los menores 2×2 nulos y alguna entrada no nula</td><td>Rango 1</td></tr><tr><td>Todas las entradas cero</td><td>Rango 0</td></tr></table>
+<p>Un menor no nulo demuestra que el rango es <em>al menos</em> de ese orden. Para dar el rango exacto, también hay que demostrar que ningún menor de orden mayor puede ser no nulo. Por ejemplo, en una matriz \(3\times3\), \(\det(A)=0\) descarta rango 3; si además encontramos un menor \(2\times2\) no nulo, el rango es exactamente 2.</p>
+<h3>Orlar un menor</h3><p>Para comprobar si el rango puede ser mayor que \(r\), empieza con un menor no nulo de orden \(r\) y amplíalo añadiendo una fila y una columna: cada ampliación es un <strong>menor orlado</strong>. Si encuentras uno no nulo, el rango sube al menos a \(r+1\). Si todos los menores orlados son cero, el rango se queda en \(r\). Revisar solo uno no basta para descartarlo.</p>
+<h3>Parámetros y matrices rectangulares</h3><p>Si la matriz cuadrada contiene un parámetro, calcula y factoriza su determinante. Cuando el determinante no es cero, el rango es máximo. En cada valor que lo hace cero, sustituye primero ese valor en la matriz y después busca menores no nulos de orden 2, luego de orden 1 si hace falta. En una matriz rectangular no existe determinante de la matriz completa: empieza con menores cuadrados del mayor tamaño posible.</p>
+  </section>
+
+  <!-- 3. MODELOS RESUELTOS -->
+  <section id="ejemplos" class="section-card">
+    <h2 class="section-title"><span class="section-num">3</span> Modelos resueltos paso a paso</h2>
+    <article class="model"><h3>Modelo 1. Matriz singular de rango 2</h3><p>Determina y justifica por menores el rango de \(A=\begin{pmatrix}1&2&3\\2&4&6\\0&1&1\end{pmatrix}\).</p><div class="solution-text"><p>Aplicamos Sarrus escribiendo los seis productos para poder comprobar de dónde sale cada término.</p><div class="math-line">\[\det(A)=[(1·4·1)+(2·6·0)+(3·2·1)]-[(3·4·0)+(1·6·1)+(2·2·1)]=10-10=0.\]</div><p>Elegimos las filas 1, 3 y columnas 1, 2:</p><div class="math-line">\[\det\begin{pmatrix}1&2\\0&1\end{pmatrix}=1\ne0\quad\Longrightarrow\quad\operatorname{rg}(A)\ge 2.\]</div><p>El determinante completo es cero, así que el rango es menor que 3. Junto al menor anterior, \(\operatorname{rg}(A)=2\).</p></div></article><article class="model"><h3>Modelo 2. Matriz rectangular</h3><p>Determina y justifica por menores el rango de \(A=\begin{pmatrix}1&2&0&1\\0&1&1&2\end{pmatrix}\).</p><div class="solution-text"><p>Elegimos las filas 1, 2 y columnas 1, 2:</p><div class="math-line">\[\det\begin{pmatrix}1&2\\0&1\end{pmatrix}=1\ne0\quad\Longrightarrow\quad\operatorname{rg}(A)\ge 2.\]</div><p>El rango no puede superar el menor de los números de filas y columnas. Por tanto, \(\operatorname{rg}(A)=2\).</p></div></article><article class="model"><h3>Modelo 3. Dos valores excepcionales</h3><p>Estudia la regularidad y el rango según \(k\) de \(A=\begin{pmatrix}1&0&0\\0&k&1\\0&0&k - 1\end{pmatrix}\).</p><div class="solution-text"><p>Como la matriz es triangular, su determinante es el producto de los elementos de la diagonal principal:</p><div class="math-line">\[\det(A)=1\cdot k\cdot(k-1)=k(k-1).\]</div><p>La matriz es invertible si \(k\notin\{0,1\}\). Para esos valores su rango es 3.</p><p>Caso \(k=0\): sustituimos antes de estudiar los menores.</p><p>Para k=0, la diagonal es 1, 0, −1; el producto vale 0.</p><div class="math-line">\[\det(A)=1\cdot0\cdot(-1)=0.\]</div><p>Elegimos las filas 1, 2 y columnas 1, 3:</p><div class="math-line">\[\det\begin{pmatrix}1&0\\0&1\end{pmatrix}=1\ne0\quad\Longrightarrow\quad\operatorname{rg}(A)\ge 2.\]</div><p>El determinante completo es cero, así que el rango es menor que 3. Junto al menor anterior, \(\operatorname{rg}(A)=2\).</p><p>Caso \(k=1\): sustituimos antes de estudiar los menores.</p><p>Para k=1, la diagonal es 1, 1, 0; el producto vale 0.</p><div class="math-line">\[\det(A)=1\cdot1\cdot0=0.\]</div><p>Elegimos las filas 1, 2 y columnas 1, 2:</p><div class="math-line">\[\det\begin{pmatrix}1&0\\0&1\end{pmatrix}=1\ne0\quad\Longrightarrow\quad\operatorname{rg}(A)\ge 2.\]</div><p>El determinante completo es cero, así que el rango es menor que 3. Junto al menor anterior, \(\operatorname{rg}(A)=2\).</p></div></article>
+  </section>
+
+  <!-- ENFOQUE PAU (CRÍTICO) -->
+  <section id="pau" class="pau-banner">
+    <h2 class="pau-title">★ Enfoque PAU Galicia (CIUG)</h2>
+    <p>Conexión con exámenes originales y pautas de preparación:</p>
+    <div class="pau-grid">
+      <div class="pau-alert-box">
+        <strong>¿Cómo lo pregunta la CIUG?</strong>
+        <p>Se combina el rango de una matriz con la inversa de otra. Véase <a href="../../99_Material_de_apoyo/30_PAU_MACS/pdfs/MACS_2024_Galicia_Ordinaria.pdf">CIUG, ordinaria 2024, ejercicio 1</a>. El cuaderno propone entrenamiento sobre 2,5 puntos; los originales seleccionados tienen 3,33 puntos.</p>
+      </div>
+      <div class="pau-danger-box">
+        <strong>⚠️ Errores graves y penalizaciones</strong>
+        <p>Concluir rango 2 solo porque el determinante es cero. En la rúbrica docente, estos pasos tienen puntuación propia; un error pierde la puntuación del paso afectado. No se atribuyen descuentos fijos universales a la CIUG.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PRÁCTICA GUIADA -->
+  <section id="practica" class="section-card">
+    <h2 class="section-title"><span class="section-num">5</span> Práctica guiada con feedback inmediato</h2>
+    <div class="practice-card"><label for="a0"><strong>1.</strong> Una matriz 2×4 contiene un menor 2×2 de valor −3. ¿Cuál es su rango?</label><input id="a0" inputmode="text" autocomplete="off" placeholder="Tu respuesta" aria-describedby="f0"><button type="button" onclick="checkAnswer(0)">Comprobar</button><div id="f0" class="feedback" role="status" aria-live="polite"></div></div><div class="practice-card"><label for="a1"><strong>2.</strong> En una matriz 3×3, el determinante es cero y un menor 2×2 vale 5. Indica el rango.</label><input id="a1" inputmode="text" autocomplete="off" placeholder="Tu respuesta" aria-describedby="f1"><button type="button" onclick="checkAnswer(1)">Comprobar</button><div id="f1" class="feedback" role="status" aria-live="polite"></div></div><div class="practice-card"><label for="a2"><strong>3.</strong> Indica el rango de la matriz nula 3×3.</label><input id="a2" inputmode="text" autocomplete="off" placeholder="Tu respuesta" aria-describedby="f2"><button type="button" onclick="checkAnswer(2)">Comprobar</button><div id="f2" class="feedback" role="status" aria-live="polite"></div></div><div class="practice-card"><label for="a3"><strong>4.</strong> Para \(A=\operatorname{diag}(1,k,k-1)\), indica el rango cuando k=0.</label><input id="a3" inputmode="text" autocomplete="off" placeholder="Tu respuesta" aria-describedby="f3"><button type="button" onclick="checkAnswer(3)">Comprobar</button><div id="f3" class="feedback" role="status" aria-live="polite"></div></div>
+  </section>
+
+  <!-- 5. SÍNTESIS Y CLAVES -->
+  <section id="resumen" class="section-card">
+    <h2 class="section-title"><span class="section-num">6</span> Síntesis y formulario</h2>
+    <div class="formula-box">Un menor no nulo de orden r da rango ≥ r; hay que excluir órdenes mayores. Matriz rectangular: menores cuadrados. Parámetros: separar y sustituir los casos.</div><ul><li>¿Aporto un menor no nulo?</li><li>¿Justifico que no hay rango mayor?</li><li>¿Trato por separado cada valor excepcional?</li></ul><p>Criterios vinculados: CE1.1 · CE1.2 · CE3.3</p>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <div class="footer-meta">
+    <span>Creado por:</span>
+    <span class="footer-highlight">IES de Teis - Departamento de Matemáticas</span>
+    <span class="footer-separator">|</span>
+    <span>Licencia:</span>
+    <a class="footer-highlight" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>
+  </div>
+</footer>
+
+<script>const practiceData=[{"answer": "2", "success": "El menor da rango al menos 2 y el número de filas lo limita a 2.", "hint": "Combina una cota inferior con el tamaño de la matriz."}, {"answer": "2", "success": "El determinante descarta rango 3 y el menor garantiza rango 2.", "hint": "Usa las dos evidencias, no solo una."}, {"answer": "0", "success": "No existe ni siquiera una entrada no nula.", "hint": "Busca el mayor orden con un menor no nulo."}, {"answer": "2", "success": "Queda diag(1,0,−1): existe un menor diagonal de orden 2 no nulo.", "hint": "Sustituye el parámetro antes de contar entradas independientes."}];
+function readNumber(value){const s=value.trim().replace(/−/g,'-').replace(',','.');if(/^[-+]?\d+(?:\.\d+)?$/.test(s))return Number(s);const m=s.match(/^([-+]?\d+)\s*\/\s*([-+]?\d+)$/);return m&&Number(m[2])!==0?Number(m[1])/Number(m[2]):NaN;}
+function checkAnswer(i){const q=practiceData[i],input=document.getElementById('a'+i),f=document.getElementById('f'+i);const v=readNumber(input.value);if(!input.value.trim()){f.className='feedback no';f.textContent='Escribe una respuesta antes de comprobar.';return;}const ok=Number.isFinite(v)&&Math.abs(v-readNumber(q.answer))<1e-9;f.className='feedback '+(ok?'ok':'no');f.textContent=(ok?'✓ Correcto. ':'Revisa tu respuesta. ')+(ok?q.success:q.hint);input.setAttribute('aria-invalid',String(!ok));}
+document.querySelectorAll('.practice-card input').forEach((el,i)=>el.addEventListener('keydown',e=>{if(e.key==='Enter')checkAnswer(i)}));
+</script></body>
+</html>

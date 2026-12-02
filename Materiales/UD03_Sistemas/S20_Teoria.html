@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S20 · Discusión y resolución de sistemas con parámetros · Teoría CCSS II</title>
+  <style>
+    :root {
+      --ink: #111b24;
+      --muted: #4e6070;
+      --line: #c8d7e3;
+      --primary: #15456f;
+      --primary-dark: #0d2f4d;
+      --primary-light: #eaf3fa;
+      --accent: #9a6513;
+      --accent-soft: #fcf6eb;
+      --pau-red: #a52828;
+      --pau-red-soft: #fdf2f2;
+      --success: #17683e;
+      --success-soft: #eef8f2;
+      --paper: #ffffff;
+      --bg: #f3f6f9;
+      --card-shadow: 0 4px 18px rgba(13, 47, 77, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    .header-hero {
+      background: linear-gradient(140deg, var(--primary-dark), #1d5985);
+      color: #fff;
+      padding: 38px 24px 30px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .header-content {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .badge-course {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+    .header-hero h1 {
+      margin: 0 0 8px;
+      font-size: 2.2rem;
+      line-height: 1.15;
+    }
+    .header-hero p {
+      margin: 0 0 18px;
+      font-size: 1.05rem;
+      color: #e3edf5;
+      max-width: 75ch;
+    }
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .goal-card {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      padding: 12px 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent);
+      font-size: 0.88rem;
+    }
+    .goal-card strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* BARRA DE NAVEGACIÓN FIJA / STICKY */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .nav-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 6px 16px;
+      overflow-x: auto;
+    }
+    .nav-btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover, .nav-btn:focus-visible {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+    .nav-btn.pau-nav {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(154, 101, 19, 0.2);
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    main {
+      max-width: 1040px;
+      margin: 30px auto 60px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* SECCIONES Y TARJETAS */
+    .section-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 26px 30px;
+      box-shadow: var(--card-shadow);
+      scroll-margin-top: 60px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    /* ENFOQUE PAU CARD */
+    .pau-banner {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      border-radius: 10px;
+      padding: 24px 28px;
+    }
+    .pau-title {
+      color: var(--accent);
+      font-size: 1.25rem;
+      font-weight: 850;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pau-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .pau-alert-box {
+      background: #fff;
+      border: 1px solid #e3c79a;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+    .pau-danger-box {
+      background: var(--pau-red-soft);
+      border: 1px solid #f1c3c3;
+      border-left: 4px solid var(--pau-red);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: #6a1414;
+    }
+
+    /* EJEMPLOS RESUELTOS */
+    .example-box {
+      background: var(--primary-light);
+      border: 1px solid #b8d4ed;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+    .example-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    /* PRÁCTICA INTERACTIVA */
+    .practice-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      background: #fafcff;
+    }
+    .practice-header {
+      font-weight: 750;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .btn-check {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-weight: 750;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.15s ease;
+    }
+    .btn-check:hover { background: var(--primary-dark); }
+    .practice-feedback {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      display: none;
+      font-size: 0.92rem;
+    }
+    .feedback-ok { background: var(--success-soft); border: 1px solid #b2e4c8; color: var(--success); }
+    .feedback-error { background: var(--pau-red-soft); border: 1px solid #f3c2c2; color: var(--pau-red); }
+
+    /* FOOTER */
+    .app-footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      background: #fff;
+    }
+    .footer-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    .footer-highlight {
+      font-weight: 800;
+      color: var(--ink);
+      background: var(--primary-light);
+      padding: 2px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+  </style>
+<style>
+*{box-sizing:border-box}body{overflow-wrap:break-word}.math-line,.table-scroll{max-width:100%;overflow-x:auto;overflow-y:hidden}.math-line{padding:2px 0}.math-line mjx-container{margin:.45em 0!important}mjx-container{max-width:100%}mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #c8d7e3;padding:7px;text-align:left;vertical-align:top}th{background:#eaf3fa;color:#0d2f4d}caption{text-align:left;font-weight:700;color:#15456f;margin:0 0 5px}main,.section-card,.model,.practice-card,.solution-text,.prompt{min-width:0}.formula-box{padding:14px 16px;background:#eaf3fa;border-left:4px solid #15456f;margin:15px 0}.model{border:1px solid #c8d7e3;border-left:4px solid #15456f;border-radius:8px;padding:16px 18px;margin:18px 0;background:white}.model h3{margin:0 0 10px;color:#0d2f4d}.solution-text,.sol-math{color:#0d3b75}.solution-text h4{color:#0d3b75}.source-note{font-size:.9em;color:#536879}.unit-links{max-width:1040px;margin:15px auto;padding:0 20px;display:flex;flex-wrap:wrap;gap:16px}p,li{overflow-wrap:break-word}a{overflow-wrap:anywhere}.section-card h3{margin-top:24px}.model h3{margin-top:0}details>summary{cursor:pointer}.feedback.ok{color:#17683e;background:#eef8f2}.feedback.no{color:#a52828;background:#fdf2f2}@media(max-width:650px){table{font-size:.93em}th,td{padding:6px}.model{padding:12px}.formula-box{padding:12px}.unit-links{padding:0 12px}}
+
+body{font-size:16px}.header-hero h1,.header-hero p{color:#fff}.header-hero h1{font-size:clamp(1.7rem,4vw,2.2rem)}.goals-grid{grid-template-columns:1.2fr 1fr 1fr}.goal-card{min-width:0}.badge-course{max-width:100%;white-space:normal}.nav-container{flex-wrap:wrap}.pau-grid{grid-template-columns:1fr}.section-card,.pau-banner{scroll-margin-top:120px}.practice-card{padding:16px;margin:16px 0;border:1px solid #c8d7e3;border-radius:8px}.practice-question{font-weight:600;margin-top:0}.practice-fields{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.practice-field{flex:1 1 180px;min-width:0;max-width:360px}.practice-field label{display:block;margin-bottom:5px}.practice-field input{width:100%;max-width:100%;font:inherit;border:1px solid #71808d;border-radius:5px;padding:9px}.input-format{display:block;color:#536879;font-size:.85em;margin-top:4px}.practice-card button{background:#15456f;color:#fff;font:inherit;font-weight:700;border:0;border-radius:5px;padding:9px 14px;cursor:pointer}.feedback{display:none;margin-top:12px;padding:11px;border-radius:5px}.feedback.ok,.feedback.no{display:block}.feedback p{margin:0 0 6px}.feedback p:last-child{margin-bottom:0}.solution-text li{margin:6px 0}main{gap:26px}.table-scroll table{min-width:0}@media(max-width:650px){.header-hero{padding:26px 16px}.goals-grid{grid-template-columns:1fr}.nav-bar{position:static}.nav-btn{padding:6px 8px}.nav-container{padding:8px}.section-card,.pau-banner{padding:16px}.section-title{font-size:1.2rem;align-items:flex-start}.section-num{flex-shrink:0}main{padding:0 10px;margin-top:16px}.practice-card{padding:12px}.practice-field{flex-basis:100%;max-width:none}.pau-grid{grid-template-columns:minmax(0,1fr)}.header-content{min-width:0}}
+@media print{.unit-links,.nav-bar,.practice-card button{display:none}body{font-size:11pt;background:white}.header-hero{background:white!important;color:#15456f}.header-hero p,.badge-course{color:#15456f}.section-card{border:0!important;padding:12px 0;break-inside:auto}.model,.practice-card{break-inside:avoid}main{max-width:none;padding:0}.math-line{overflow:visible}}
+</style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{enableMenu:false},chtml:{scale:1}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script><link rel="stylesheet" href="../../estilos/theme.css"><link rel="stylesheet" href="../../estilos/materiales.css"><link rel="stylesheet" href="../../assets/volver-curso.css"></head>
+<body><a class="course-return" href="../../index.html">← Calendario general del curso</a>
+
+<header class="header-hero">
+  <div class="header-content">
+    <span class="badge-course">MATEMÁTICAS APLICADAS ÁS CIENCIAS SOCIAIS II · 2.º BACHARELATO · UD 03</span>
+    <h1>S20. Discusión y resolución de sistemas con parámetros</h1>
+    <p>Clasificar un sistema para cada valor del parámetro, estudiar las excepciones y resolver todos los casos compatibles.</p>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <strong>Hoy aprenderé</strong>
+        Clasificar un sistema para cada valor del parámetro, estudiar las excepciones y resolver todos los casos compatibles.
+      </div>
+      <div class="goal-card">
+        <strong>Me ayudará recordar</strong>
+        Ecuaciones, producto de matrices, determinantes y rango de las unidades anteriores.
+      </div>
+      <div class="goal-card">
+        <strong>Relevancia en la PAU</strong>
+        Justificar el planteamiento, los casos y el procedimiento al resolver sistemas.
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar" aria-label="Navegación de la lección">
+  <div class="nav-container">
+    <a href="#antes" class="nav-btn">1. Activación</a>
+    <a href="#teoria" class="nav-btn">2. Teoría Formal</a>
+    <a href="#ejemplos" class="nav-btn">3. Modelos Resueltos</a>
+    <a href="#pau" class="nav-btn pau-nav">4. Enfoque PAU</a>
+    <a href="#practica" class="nav-btn">5. Práctica Guiada</a>
+    <a href="#resumen" class="nav-btn">6. Síntesis y Claves</a>
+  </div>
+</nav>
+
+<div class="unit-links"><a href="index.html">Índice de la unidad 3</a><a aria-disabled="true" title="Recurso no incluido en esta publicación">Cuaderno</a><a aria-disabled="true" title="Recurso no incluido en esta publicación">Solucionario</a></div><main>
+  <!-- 1. ACTIVACIÓN -->
+  <section id="antes" class="section-card">
+    <h2 class="section-title"><span class="section-num">1</span> Activación y conexiones previas</h2>
+    <p>En la ecuación \((k-1)y=k-1\), ¿puedes dividir por \(k-1\) para cualquier valor real de \(k\)? Describe qué ocurre si \(k=1\).</p><details><summary>Pista para empezar</summary><p>Antes de dividir, averigua cuándo el divisor vale cero. En ese caso vuelve a la ecuación original.</p></details>
+  </section>
+
+  <!-- 2. TEORÍA FORMAL -->
+  <section id="teoria" class="section-card">
+    <h2 class="section-title"><span class="section-num">2</span> Fundamento teórico riguroso</h2>
+    <h3>1. Discutir y resolver son tareas distintas</h3>
+<p><strong>Discutir</strong> un sistema con parámetro \(k\) significa clasificarlo para todos los valores de \(k\) indicados en el enunciado. <strong>Resolver</strong> significa obtener las soluciones, únicas o en forma de familia, en los casos compatibles. Si se pide «discute y resuelve», una tabla de SCD, SCI y SI no basta.</p>
+<p>El parámetro \(k\) forma parte de los datos: cada valor fijo de \(k\) define un sistema diferente. Un parámetro libre \(t\) de una solución SCI tiene otro papel: recorre las soluciones de <em>un mismo sistema</em>. Usa letras distintas para distinguirlos.</p>
+<h3>2. Un procedimiento que no pierde casos</h3>
+<ol><li>Si \(A(k)\) es cuadrada, calcula y factoriza \(\det A(k)\).</li><li>Cuando el determinante no es cero, \(A\) tiene rango máximo y el sistema es SCD. Resuélvelo si se pide.</li><li>Busca <strong>todas</strong> las raíces del determinante. Sustituye cada valor en el sistema o en una ampliada obtenida sin dividir por expresiones que se anulen.</li><li>En cada excepción, justifica \(\operatorname{rg}(A)\) y \(\operatorname{rg}(A^*)\). Clasifica y resuelve si es compatible.</li><li>Resume los casos en una tabla y comprueba que cubren todos los valores reales.</li></ol>
+<div class="formula-box">\(\det A(k)=0\) solo descarta que el sistema cuadrado sea SCD. Todavía hay que distinguir entre SCI y SI comparando ambos rangos.</div>
+<h3>3. Justificar los rangos en las excepciones</h3>
+<p>En cada excepción vuelve a trabajar con <strong>números concretos</strong>. Para una matriz \(3\times3\), determinante cero da rango como máximo 2. Para probar que el rango es exactamente 2, elige dos filas y dos columnas, conserva sus cruces y calcula ese determinante \(2\times2\). Si sale no nulo, has encontrado dos filas y columnas independientes. Si sale cero, prueba otro: que <em>un</em> menor sea cero no significa que lo sean todos. Si todos los menores de orden 2 son cero, el rango es 1 si queda algún elemento no nulo y 0 si la matriz entera es nula.</p>
+<p>La ampliada \(A^*\) es \(3\times4\): <strong>no tiene un determinante único</strong>. Para comprobar si su rango sube a 3, se toman sus tres filas y se eligen tres de sus cuatro columnas. El menor con columnas \(x,y,z\) es \(\det A\), ya conocido; los otros pueden incluir la columna \(b\). Encontrar <em>uno</em> de orden 3 no nulo basta para asegurar rango 3, pues no hay más de tres filas. En cambio, un único menor nulo no certifica rango 2: debes descartar todos los de orden 3 o justificar con Gauss que solo quedan dos filas independientes.</p>
+<p>Con Gauss, aplica cada operación a la fila <strong>completa</strong> y termina la forma escalonada. Cuenta por separado las filas no nulas en el bloque de coeficientes y en toda la ampliada. Una fila \((0\;0\;0\mid c)\), con \(c\ne0\), no cuenta para el rango de \(A\) y sí para el de \(A^*\): esa diferencia es la contradicción \(0=c\).</p>
+<p>También puedes discutir por Gauss desde el comienzo. <strong>No dividas por \(k-k_0\) sin separar antes el caso \(k=k_0\).</strong> Restar filas está permitido para todos los valores; dividir una fila por una expresión exige que sea distinta de cero. El símbolo \(\sim\) entre matrices ampliadas indica que se pasa de una a otra mediante operaciones elementales válidas y que representan sistemas equivalentes.</p>
+<h3>4. Cuándo el determinante no basta</h3>
+<p>Si \(A\) no es cuadrada, trabaja con rangos o Gauss. Si su determinante es idénticamente cero, ningún valor produce un SCD, pero el rango aún puede variar. No concluyas que todos los casos son iguales: estudia los pivotes o los menores de orden inferior.</p>
+  </section>
+
+  <!-- 3. MODELOS RESUELTOS -->
+  <section id="ejemplos" class="section-card">
+    <h2 class="section-title"><span class="section-num">3</span> Modelos resueltos paso a paso</h2>
+    <article class="model"><h3>1. Un sistema con los tres comportamientos: SCD, SCI y SI</h3><div class="prompt"><p>Discute el siguiente sistema para todos los valores reales de k y resuélvelo en cada caso compatible.</p><div class="math-line">\[\begin{cases}x+y+z=3\\x+ky+z=k+2\\x+y+(k+2)z=4\end{cases}\]</div></div><div class="solution-text"><p><strong>Paso 1. Determinante y valores excepcionales.</strong> Restamos la primera fila a las otras dos. Estas operaciones están permitidas para cualquier \(k\) y no modifican el determinante:</p><div class="math-line">\[\det A=\begin{vmatrix}1&amp;1&amp;1\\1&amp;k&amp;1\\1&amp;1&amp;k+2\end{vmatrix}=\begin{vmatrix}1&amp;1&amp;1\\0&amp;k-1&amp;0\\0&amp;0&amp;k+1\end{vmatrix}=(k-1)(k+1).\]</div><p>Los valores excepcionales son \(k=1\) y \(k=-1\). Aplicamos las mismas operaciones a la ampliada para conservar también los datos:</p><div class="math-line">\[A^*\sim\left(\begin{array}{ccc|c}1&amp;1&amp;1&amp;3\\0&amp;k-1&amp;0&amp;k-1\\0&amp;0&amp;k+1&amp;1\end{array}\right).\]</div><p><strong>Caso general: \(k\ne1,-1\).</strong> El determinante no es cero: ambos rangos son 3 y es SCD. Ahora sí podemos dividir:</p><div class="math-line">\[y=\frac{k-1}{k-1}=1,\qquad z=\frac1{k+1},\qquad x=3-y-z=\frac{2k+1}{k+1}.\]</div><p>Esta fórmula está obtenida bajo las dos exclusiones. La primera ecuación original se cumple porque \(x+z=2\) e \(y=1\). La segunda tiene el mismo miembro izquierdo que la primera más \((k-1)y\), y da \(3+(k-1)=k+2\). La tercera añade \((k+1)z\) a la primera y da \(3+1=4\). Así quedan comprobadas las tres ecuaciones originales.</p>
+<p><strong>Caso \(k=1\).</strong> Sustituimos en la ampliada anterior, antes de efectuar ninguna división. Después intercambiamos las filas segunda y tercera para dejar abajo la fila nula:</p><div class="math-line">\[\left(\begin{array}{rrr|r}1&amp;1&amp;1&amp;3\\0&amp;0&amp;0&amp;0\\0&amp;0&amp;2&amp;1\end{array}\right)\sim\left(\begin{array}{rrr|r}1&amp;1&amp;1&amp;3\\0&amp;0&amp;2&amp;1\\0&amp;0&amp;0&amp;0\end{array}\right).\]</div><p><strong>Rango de \(A\):</strong> mirando solo las tres primeras columnas hay dos filas no nulas escalonadas, con pivotes en \(x\) y \(z\); la tercera es nula. Por tanto, \(\operatorname{rg}(A)=2\). Si preferimos menores, seleccionamos las filas originales 1 y 3 y las columnas 1 y 3. Su cruce forma \(\left|\begin{smallmatrix}1&1\\1&3\end{smallmatrix}\right|=3-1=2\ne0\), y \(\det A=0\) impide que el rango sea 3.</p>
+<p><strong>Rango de \(A^*\):</strong> al incluir los términos independientes, la tercera fila sigue siendo \((0,0,0\mid0)\); no aparece ningún pivote adicional en \(b\). Solo hay dos filas no nulas escalonadas, así que \(\operatorname{rg}(A^*)=2\). Son rangos iguales menores que tres: SCI con un parámetro. La segunda fila da \(2z=1\), luego \(z=1/2\); la primera da \(x+y=3-1/2=5/2\). Como \(y\) no tiene pivote, tomamos \(y=t\):</p><div class="math-line">\[(x,y,z)=\left(\frac52-t,\ t,\ \frac12\right),\quad t\in\mathbb R.\]</div><p>En las ecuaciones originales, las dos primeras dan 3 y la tercera da \((5/2-t)+t+3/2=4\), para todo \(t\). La expresión del caso general, aunque pueda evaluarse en \(k=1\), solo daría una solución particular de esta familia: se obtuvo dividiendo por \(k-1\) y no sirve para describir todas las soluciones de este caso.</p>
+<p><strong>Caso \(k=-1\).</strong> La ampliada queda</p><div class="math-line">\[\left(\begin{array}{rrr|r}1&amp;1&amp;1&amp;3\\0&amp;-2&amp;0&amp;-2\\0&amp;0&amp;0&amp;1\end{array}\right).\]</div><p><strong>Rango de \(A\):</strong> al tapar la columna tras la barra hay dos filas no nulas escalonadas; la última es \((0,0,0)\). Así, \(\operatorname{rg}(A)=2\). También lo certifica el menor de las dos primeras filas y columnas de la matriz original, \(\left|\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right|=-1-1=-2\ne0\), junto con \(\det A=0\).</p>
+<p><strong>Rango de \(A^*\):</strong> la última fila completa es \((0,0,0\mid1)\), por lo que no es nula: añade un tercer pivote en \(b\). Ahora hay tres filas independientes y \(\operatorname{rg}(A^*)=3\). Podemos verlo también con el menor de las columnas \(x,y,b\) de esta ampliada escalonada:</p><div class="math-line">\[\begin{vmatrix}1&amp;1&amp;3\\0&amp;-2&amp;-2\\0&amp;0&amp;1\end{vmatrix}=1\cdot(-2)\cdot1=-2\ne0.\]</div><p>Los rangos difieren. La última fila exige \(0=1\), que es imposible para cualquier \(x,y,z\): el sistema es SI y no hay soluciones.</p><div class="table-scroll"><table><caption>Discusión y resolución completas: los tres casos cubren todos los números reales.</caption><thead><tr><th scope="col">Valor de k</th><th scope="col">Rangos A / A*</th><th scope="col">Clasificación y soluciones</th></tr></thead><tbody><tr><td>\(k\ne-1,1\)</td><td>3 / 3</td><td>\(\text{SCD: }((2k+1)/(k+1),1,1/(k+1))\)</td></tr><tr><td>\(k=1\)</td><td>2 / 2</td><td>\(\text{SCI: }(5/2-t,t,1/2),\ t\in\mathbb R\)</td></tr><tr><td>\(k=-1\)</td><td>2 / 3</td><td>SI: sin solución.</td></tr></tbody></table></div></div></article><article class="model"><h3>2. Discutir una matriz no cuadrada</h3><div class="prompt"><p>Discute y resuelve, según el valor real de k, el siguiente sistema de dos ecuaciones y tres incógnitas.</p><div class="math-line">\[\begin{cases}x+y+z=2\\2x+2y+2z=k\end{cases}\]</div></div><div class="solution-text"><p>No existe \(\det A\), porque \(A\) es \(2\times3\). Eliminamos directamente:</p><div class="math-line">\[\left(\begin{array}{ccc|c}1&amp;1&amp;1&amp;2\\2&amp;2&amp;2&amp;k\end{array}\right)\xrightarrow{F_2\leftarrow F_2-2F_1}\left(\begin{array}{ccc|c}1&amp;1&amp;1&amp;2\\0&amp;0&amp;0&amp;k-4\end{array}\right).\]</div><p><strong>Coeficientes:</strong> tras la operación, la segunda fila de \(A\) es \((0,0,0)\) para cualquier \(k\), mientras la primera no es nula. Hay exactamente un pivote en los coeficientes: \(\operatorname{rg}(A)=1\) siempre.</p>
+<p><strong>Columna ampliada:</strong> si \(k\ne4\), la fila completa \((0,0,0\mid k-4)\) es no nula y su pivote está en \(b\). Por eso \(\operatorname{rg}(A^*)=2\), distinto del rango de \(A\). La ecuación \(0=k-4\) es imposible: SI. Si \(k=4\), la misma fila es totalmente nula, también a la derecha de la barra: \(\operatorname{rg}(A^*)=1\). Los rangos coinciden y son menores que tres: SCI con \(3-1=2\) parámetros libres. Solo queda \(x+y+z=2\); fijamos \(y=s\), \(z=t\) y despejamos \(x\):</p><div class="math-line">\[k=4:\quad (x,y,z)=(2-s-t,s,t),\qquad s,t\in\mathbb R.\]</div><p>La primera ecuación se cumple porque \((2-s-t)+s+t=2\); la segunda es su doble. Aquí \(k=4\) es un dato fijo del sistema compatible, mientras que \(s,t\) recorren sus infinitas soluciones.</p></div></article><article class="model"><h3>3. Determinante siempre nulo, rango que cambia</h3><div class="prompt"><p>Discute y resuelve el sistema. Explica por qué saber que el determinante es cero para todo k no termina el estudio.</p><div class="math-line">\[\begin{cases}x+y+z=1\\2x+2y+2z=2\\x+y+kz=1\end{cases}\]</div></div><div class="solution-text"><p>La segunda fila es el doble de la primera para cualquier \(k\), así que \(\det A=0\) siempre. Restamos \(2F_1\) a \(F_2\) y \(F_1\) a \(F_3\); después intercambiamos las filas segunda y tercera para dejar abajo la fila nula:</p><div class="math-line">\[A^*\sim\left(\begin{array}{ccc|c}1&amp;1&amp;1&amp;1\\0&amp;0&amp;k-1&amp;0\\0&amp;0&amp;0&amp;0\end{array}\right).\]</div><p><strong>Si \(k\ne1\)</strong>, la primera fila tiene pivote en \(x\) y la segunda tiene el coeficiente no nulo \(k-1\) en \(z\). La tercera es totalmente nula: hay dos pivotes en \(A\) y los mismos dos en \(A^*\). Ambos rangos son 2, de modo que es SCI con un parámetro.</p>
+<p>La <strong>segunda fila</strong> significa \((k-1)z=0\); ahora sí podemos dividir por \(k-1\ne0\) y obtener \(z=0\). La columna de \(y\) no tiene pivote: tomando \(y=t\), la primera fila da \(x=1-t\), y resulta</p><div class="math-line">\[(x,y,z)=(1-t,t,0),\qquad t\in\mathbb R.\]</div><p><strong>Si \(k=1\)</strong>, la segunda fila se convierte en \((0,0,0\mid0)\): expresa \(0=0\) y deja de imponer una condición. Solo queda la primera fila no nula, tanto en \(A\) como en \(A^*\). Ambos rangos son 1: SCI con dos parámetros. Ya no hay una ecuación que obligue a \(z=0\). Las columnas \(y,z\) quedan libres: tomando \(y=s\), \(z=t\), despejamos \(x=1-s-t\) y obtenemos</p><div class="math-line">\[(x,y,z)=(1-s-t,s,t),\qquad s,t\in\mathbb R.\]</div><p>La comprobación es directa: para \(k\ne1\) se cumple \((1-t)+t+k\cdot0=1\); para \(k=1\), \((1-s-t)+s+t=1\). Las otras ecuaciones coinciden o son múltiplos. Todos los casos son SCI, pero <strong>cambia el número de parámetros libres</strong>.</p></div></article>
+  </section>
+
+  <!-- ENFOQUE PAU (CRÍTICO) -->
+  <section id="pau" class="pau-banner">
+    <h2 class="pau-title">4. Enfoque PAU Galicia (CIUG)</h2>
+    <p>Destrezas de examen y revisión razonada de errores:</p>
+    <div class="pau-grid">
+      <div class="pau-alert-box">
+        <strong>¿Cómo lo pregunta la CIUG?</strong>
+        <p>Como entrenamiento PAU, separa con rótulos el caso general y cada valor excepcional. Una tabla final debe apoyarse en determinantes, menores o matrices escalonadas visibles. La resolución depende de la consigna: si pide discutir y resolver, incluye también la solución de cada caso compatible. Estos modelos son docentes y no se atribuyen a una convocatoria oficial. <a href="https://ciug.gal/pau/matematicas-aplicadas-as-ciencias-sociais-ii">Orientaciones, modelos y criterios de la CIUG</a>.</p>
+      </div>
+      <div class="pau-danger-box">
+        <strong>Errores que debes revisar</strong>
+        <p>No deduzcas SI de un determinante cero. No sustituyas un valor excluido en una fórmula obtenida dividiendo por cero. No confundas el parámetro del enunciado con una variable libre. Un determinante idénticamente cero puede ocultar cambios de rango. Los baremos de este cuaderno son docentes; la corrección oficial depende de cada convocatoria.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PRÁCTICA GUIADA -->
+  <section id="practica" class="section-card">
+    <h2 class="section-title"><span class="section-num">5</span> Práctica guiada con feedback inmediato</h2>
+    <article class="practice-card"><div class="practice-question"><strong>1.</strong> Calcula el determinante de \(A(k)=\begin{pmatrix}k&1\\1&k\end{pmatrix}\). Puedes escribir el polinomio desarrollado o factorizado.</div><div class="practice-fields"><div class="practice-field"><label for="a0_0">Determinante</label><input type="text" id="a0_0" data-question="0" placeholder="Tu respuesta" autocomplete="off" aria-describedby="format-a0_0 f0"><span class="input-format" id="format-a0_0">Admite expresiones desarrolladas o factorizadas.</span></div></div><button type="button" onclick="checkAnswer(0)">Comprobar</button><div id="f0" class="feedback" role="status" aria-live="polite"></div></article><article class="practice-card"><div class="practice-question"><strong>2.</strong> Para esa misma matriz, indica todos los valores reales de \(k\) que hacen cero el determinante.</div><div class="practice-fields"><div class="practice-field"><label for="a1_0">Valores de k</label><input type="text" id="a1_0" data-question="1" placeholder="Tu respuesta" autocomplete="off" aria-describedby="format-a1_0 f1"><span class="input-format" id="format-a1_0">Separa los valores con punto y coma.</span></div></div><button type="button" onclick="checkAnswer(1)">Comprobar</button><div id="f1" class="feedback" role="status" aria-live="polite"></div></article><article class="practice-card"><div class="practice-question"><strong>3.</strong> En el sistema \(x+y+z=3\), \(x+ky+z=k+2\), \(x+y+(k+2)z=4\), clasifica por separado los casos \(k=1\), \(k=-1\) y \(k=0\).</div><div class="practice-fields"><div class="practice-field"><label for="a2_0">Para k=1</label><input type="text" id="a2_0" data-question="2" placeholder="Tu respuesta" autocomplete="off" aria-describedby="format-a2_0 f2"><span class="input-format" id="format-a2_0">Escribe la clasificación con su nombre o sus siglas.</span></div><div class="practice-field"><label for="a2_1">Para k=−1</label><input type="text" id="a2_1" data-question="2" placeholder="Tu respuesta" autocomplete="off" aria-describedby="format-a2_1 f2"><span class="input-format" id="format-a2_1">Escribe la clasificación con su nombre o sus siglas.</span></div><div class="practice-field"><label for="a2_2">Para k=0</label><input type="text" id="a2_2" data-question="2" placeholder="Tu respuesta" autocomplete="off" aria-describedby="format-a2_2 f2"><span class="input-format" id="format-a2_2">Escribe la clasificación con su nombre o sus siglas.</span></div></div><button type="button" onclick="checkAnswer(2)">Comprobar</button><div id="f2" class="feedback" role="status" aria-live="polite"></div></article><article class="practice-card"><div class="practice-question"><strong>4.</strong> Resuelve el sistema del ejercicio anterior para el valor fijo \(k=2\). Introduce las coordenadas exactas, con fracciones si lo necesitas.</div><div class="practice-fields"><div class="practice-field"><label for="a3_0">x</label><input type="text" id="a3_0" data-question="3" placeholder="Tu respuesta" autocomplete="off" aria-describedby="format-a3_0 f3"><span class="input-format" id="format-a3_0">Admite fracciones o coma decimal.</span></div><div class="practice-field"><label for="a3_1">y</label><input type="text" id="a3_1" data-question="3" placeholder="Tu respuesta" autocomplete="off" aria-describedby="format-a3_1 f3"><span class="input-format" id="format-a3_1">Admite fracciones o coma decimal.</span></div><div class="practice-field"><label for="a3_2">z</label><input type="text" id="a3_2" data-question="3" placeholder="Tu respuesta" autocomplete="off" aria-describedby="format-a3_2 f3"><span class="input-format" id="format-a3_2">Admite fracciones o coma decimal.</span></div></div><button type="button" onclick="checkAnswer(3)">Comprobar</button><div id="f3" class="feedback" role="status" aria-live="polite"></div></article>
+  </section>
+
+  <!-- 5. SÍNTESIS Y CLAVES -->
+  <section id="resumen" class="section-card">
+    <h2 class="section-title"><span class="section-num">6</span> Síntesis y formulario</h2>
+    <p><strong>Discutir:</strong> clasificar para todos los valores del parámetro dado. <strong>Resolver:</strong> obtener las soluciones en los casos compatibles.</p><p>Para un sistema cuadrado: factoriza \(\det A(k)\) → SCD donde no se anula → estudia cada raíz comparando rangos → resuelve los casos compatibles → tabla completa. Si divides por una expresión, separa sus ceros antes. El parámetro dado \(k\) y los parámetros libres \(s,t\) tienen funciones distintas.</p><ul><li>¿Mis casos cubren todos los valores del parámetro, sin perder los divisores nulos?</li><li>¿Justifico ambos rangos en cada excepción?</li><li>¿Distingo el parámetro del enunciado de los que recorren la solución general?</li></ul><p>Criterios: CE1.2, CE3.3, CE5.5.</p>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <div class="footer-meta">
+    <span>Creado por:</span>
+    <span class="footer-highlight">IES de Teis - Departamento de Matemáticas</span>
+    <span class="footer-separator">|</span>
+    <span>Licencia:</span>
+    <a class="footer-highlight" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>
+  </div>
+</footer>
+
+<script>const practiceData=[{"prompt": "Calcula el determinante de \\(A(k)=\\begin{pmatrix}k&1\\\\1&k\\end{pmatrix}\\). Puedes escribir el polinomio desarrollado o factorizado.", "fields": [{"label": "Determinante", "type": "polynomial", "answer": "k^2-1"}], "yes": "El determinante es k²−1=(k−1)(k+1). Las formas desarrollada y factorizada representan el mismo polinomio.", "no": "Multiplica la diagonal principal y resta el producto de la secundaria: k·k−1·1."}, {"prompt": "Para esa misma matriz, indica todos los valores reales de \\(k\\) que hacen cero el determinante.", "fields": [{"label": "Valores de k", "type": "roots", "answer": [-1, 1]}], "yes": "Las raíces son −1 y 1. En una discusión son casos que deben estudiarse por separado con la ampliada.", "no": "Factoriza k²−1 como diferencia de cuadrados e iguala a cero cada factor."}, {"prompt": "En el sistema \\(x+y+z=3\\), \\(x+ky+z=k+2\\), \\(x+y+(k+2)z=4\\), clasifica por separado los casos \\(k=1\\), \\(k=-1\\) y \\(k=0\\).", "fields": [{"label": "Para k=1", "type": "classification", "answer": "SCI"}, {"label": "Para k=−1", "type": "classification", "answer": "SI"}, {"label": "Para k=0", "type": "classification", "answer": "SCD"}], "yes": "Al restar la primera ecuación, quedan (k−1)y=k−1 y (k+1)z=1. Para k=1 hay una variable libre; para k=−1 aparece 0=1; para k=0 hay tres pivotes.", "no": "Sustituye cada valor después de obtener (k−1)y=k−1 y (k+1)z=1. No dividas por un factor que pueda ser cero."}, {"prompt": "Resuelve el sistema del ejercicio anterior para el valor fijo \\(k=2\\). Introduce las coordenadas exactas, con fracciones si lo necesitas.", "fields": [{"label": "x", "type": "number", "answer": "5/3"}, {"label": "y", "type": "number", "answer": "1"}, {"label": "z", "type": "number", "answer": "1/3"}], "yes": "Con k=2, y=1, 3z=1 y x=3−1−1/3=5/3. Al sustituir, las tres igualdades originales dan 3, 4 y 4.", "no": "Primero fija k=2. Resta la primera ecuación a las otras dos para calcular y y z; recupera x con la primera."}];
+/* Respuestas estructuradas: números, clasificaciones, raíces y polinomios. */
+function readNumber(value) {
+  const s = String(value).trim().replace(/−/g, '-').replace(',', '.');
+  if (/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)) return Number(s);
+  const m = s.match(/^([-+]?\d+(?:\.\d+)?)\s*\/\s*([-+]?\d+(?:\.\d+)?)$/);
+  return m && Number(m[2]) !== 0 ? Number(m[1]) / Number(m[2]) : NaN;
+}
+function normalizeClass(value) {
+  const s = String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z]/g, '').replace(/^sistema/, '');
+  return ({si:'SI',incompatible:'SI',scd:'SCD',compatibledeterminado:'SCD',
+    sci:'SCI',compatibleindeterminado:'SCI'})[s] || '';
+}
+function readRoots(value) {
+  let s = String(value).trim().replace(/−/g, '-').replace(/k\s*=/gi, '').replace(/[{}()[\]]/g, '');
+  const pair = s.match(/^±\s*(\d+(?:\.\d+)?)$/);
+  if (pair) return [-Number(pair[1]), Number(pair[1])];
+  const values = s.split(/\s*(?:;|,|\by\b)\s*/).map(readNumber);
+  return values.length && values.every(Number.isFinite) ? [...new Set(values)].sort((a,b)=>a-b) : [];
+}
+function polynomialCoefficients(value) {
+  /* El analizador opera sobre coeficientes; nunca ejecuta la respuesta como código. */
+  let source = String(value).trim().toLowerCase().replace(/−/g, '-').replace(/²/g, '^2')
+    .replace(/³/g, '^3').replace(/[·×]/g, '*').replace(/\s/g, '').replace(/,/g, '.');
+  if (!source || source.length > 160 || /[^\d.k+\-*/^()]/.test(source)) throw Error('Expresión no válida');
+  const tokens = source.match(/(?:\d+(?:\.\d*)?|\.\d+)|k|[+\-*/^()]/g) || [];
+  if (tokens.join('') !== source) throw Error('Expresión incompleta');
+  let pos = 0;
+  const trim = a => {while(a.length>1 && Math.abs(a.at(-1))<1e-12)a.pop();return a;};
+  const add = (a,b,sign=1) => trim(Array.from({length:Math.max(a.length,b.length)},(_,i)=>(a[i]||0)+sign*(b[i]||0)));
+  const mul = (a,b) => {
+    if(a.length+b.length>10)throw Error('Grado demasiado alto');
+    const c=Array(a.length+b.length-1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>c[i+j]+=x*y));return trim(c);
+  };
+  function atom() {
+    const t=tokens[pos++];
+    if(t==='k')return [0,1];
+    if(t==='('){const a=sum();if(tokens[pos++]!==')')throw Error('Paréntesis');return a;}
+    if(t && /^(?:\d|\.)/.test(t))return [Number(t)];
+    throw Error('Falta un término');
+  }
+  function power() {
+    let a=atom();
+    if(tokens[pos]==='^'){
+      pos++;const t=tokens[pos++];const n=Number(t);
+      if(!/^\d+$/.test(t||'')||n>8)throw Error('Exponente');
+      let b=[1];for(let i=0;i<n;i++)b=mul(b,a);a=b;
+    }
+    return a;
+  }
+  function unary(){if(tokens[pos]==='+'){pos++;return unary();}if(tokens[pos]==='-'){pos++;return unary().map(x=>-x);}return power();}
+  function product(){
+    let a=unary();
+    while(pos<tokens.length){
+      const t=tokens[pos],implicit=t==='('||t==='k';
+      if(t!=='*'&&t!=='/'&&!implicit)break;
+      if(!implicit)pos++;
+      const b=unary();
+      if(t==='/'){if(b.length!==1||Math.abs(b[0])<1e-12)throw Error('Divisor');a=a.map(x=>x/b[0]);}
+      else a=mul(a,b);
+    }
+    return a;
+  }
+  function sum(){let a=product();while(tokens[pos]==='+'||tokens[pos]==='-'){const op=tokens[pos++];a=add(a,product(),op==='+'?1:-1);}return a;}
+  const result=trim(sum());
+  if(pos!==tokens.length||result.some(x=>!Number.isFinite(x)))throw Error('Expresión incompleta');
+  return result;
+}
+function answerMatches(field, value) {
+  if (!String(value).trim()) return false;
+  if (field.type === 'number') {
+    const a=readNumber(value),b=readNumber(field.answer);
+    return Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<1e-9;
+  }
+  if (field.type === 'classification') return normalizeClass(value) === field.answer;
+  if (field.type === 'dimensions') {
+    const s=String(value).toLowerCase().replace(/×/g,'x').replace(/[()\s]/g,'');
+    return s===String(field.answer).toLowerCase().replace(/\s/g,'');
+  }
+  if (field.type === 'roots') {
+    const a=readRoots(value),b=[...new Set(field.answer.map(Number))].sort((x,y)=>x-y);
+    return a.length===b.length&&a.every((v,i)=>Math.abs(v-b[i])<1e-9);
+  }
+  if (field.type === 'polynomial') {
+    try {
+      const a=polynomialCoefficients(value),b=polynomialCoefficients(field.answer);
+      return a.length===b.length&&a.every((v,i)=>Math.abs(v-b[i])<1e-9);
+    } catch {return false;}
+  }
+  return false;
+}
+function checkAnswer(i) {
+  const q=practiceData[i],feedback=document.getElementById('f'+i);
+  let complete=true;
+  const checks=q.fields.map((field,j)=>{
+    const input=document.getElementById('a'+i+'_'+j);
+    if(!input.value.trim())complete=false;
+    const ok=answerMatches(field,input.value);input.setAttribute('aria-invalid',String(!ok));return ok;
+  });
+  const ok=checks.every(Boolean);
+  feedback.className='feedback '+(ok?'ok':'no');
+  feedback.innerHTML=!complete?'Completa todos los campos antes de comprobar.':(ok?'Correcto. ':'Revisa tu respuesta. ')+(ok?q.yes:q.no);
+  if(window.MathJax?.typesetPromise)MathJax.typesetPromise([feedback]).catch(()=>{});
+}
+document.querySelectorAll('.practice-card input').forEach(input=>input.addEventListener('keydown',event=>{
+  if(event.key==='Enter'){event.preventDefault();checkAnswer(Number(input.dataset.question));}
+}));
+</script></body>
+</html>

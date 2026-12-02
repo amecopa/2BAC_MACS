@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S06 · Concepto y cálculo de la matriz inversa · Teoría CCSS II</title>
+  <style>
+    :root {
+      --ink: #111b24;
+      --muted: #4e6070;
+      --line: #c8d7e3;
+      --primary: #15456f;
+      --primary-dark: #0d2f4d;
+      --primary-light: #eaf3fa;
+      --accent: #9a6513;
+      --accent-soft: #fcf6eb;
+      --pau-red: #a52828;
+      --pau-red-soft: #fdf2f2;
+      --success: #17683e;
+      --success-soft: #eef8f2;
+      --paper: #ffffff;
+      --bg: #f3f6f9;
+      --card-shadow: 0 4px 18px rgba(13, 47, 77, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    .header-hero {
+      background: linear-gradient(140deg, var(--primary-dark), #1d5985);
+      color: #fff;
+      padding: 38px 24px 30px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .header-content {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .badge-course {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+    .header-hero h1 {
+      margin: 0 0 8px;
+      font-size: 2.2rem;
+      line-height: 1.15;
+    }
+    .header-hero p {
+      margin: 0 0 18px;
+      font-size: 1.05rem;
+      color: #e3edf5;
+      max-width: 75ch;
+    }
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .goal-card {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      padding: 12px 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent);
+      font-size: 0.88rem;
+    }
+    .goal-card strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* BARRA DE NAVEGACIÓN FIJA / STICKY */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .nav-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 6px 16px;
+      overflow-x: auto;
+    }
+    .nav-btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover, .nav-btn:focus-visible {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+    .nav-btn.pau-nav {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(154, 101, 19, 0.2);
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    main {
+      max-width: 1040px;
+      margin: 30px auto 60px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* SECCIONES Y TARJETAS */
+    .section-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 26px 30px;
+      box-shadow: var(--card-shadow);
+      scroll-margin-top: 60px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    /* ENFOQUE PAU CARD */
+    .pau-banner {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      border-radius: 10px;
+      padding: 24px 28px;
+    }
+    .pau-title {
+      color: var(--accent);
+      font-size: 1.25rem;
+      font-weight: 850;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pau-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .pau-alert-box {
+      background: #fff;
+      border: 1px solid #e3c79a;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+    .pau-danger-box {
+      background: var(--pau-red-soft);
+      border: 1px solid #f1c3c3;
+      border-left: 4px solid var(--pau-red);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: #6a1414;
+    }
+
+    /* EJEMPLOS RESUELTOS */
+    .example-box {
+      background: var(--primary-light);
+      border: 1px solid #b8d4ed;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+    .example-box mjx-container[display="true"] {
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+    .example-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    /* PRÁCTICA INTERACTIVA */
+    .practice-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      background: #fafcff;
+    }
+    .practice-header {
+      font-weight: 750;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .btn-check {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-weight: 750;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.15s ease;
+    }
+    .btn-check:hover { background: var(--primary-dark); }
+    .practice-feedback {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      display: none;
+      font-size: 0.92rem;
+    }
+    .feedback-ok { background: var(--success-soft); border: 1px solid #b2e4c8; color: var(--success); }
+    .feedback-error { background: var(--pau-red-soft); border: 1px solid #f3c2c2; color: var(--pau-red); }
+
+    /* FOOTER */
+    .app-footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      background: #fff;
+    }
+    .footer-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    .footer-highlight {
+      font-weight: 800;
+      color: var(--ink);
+      background: var(--primary-light);
+      padding: 2px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+  </style>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script>
+    function checkPractice(id, correctVal, okMsg, errMsg) {
+      const input = document.getElementById('input-' + id);
+      const fb = document.getElementById('fb-' + id);
+      if (!input || !fb) return;
+      
+      let val = input.value.trim().toLowerCase().replace(/\s+/g, '');
+      let target = String(correctVal).trim().toLowerCase().replace(/\s+/g, '');
+      
+      fb.style.display = 'block';
+      if (val === target) {
+        fb.className = 'practice-feedback feedback-ok';
+        fb.innerHTML = '<strong>✓ ¡Correcto!</strong> ' + okMsg;
+      } else {
+        fb.className = 'practice-feedback feedback-error';
+        fb.innerHTML = '<strong>✗ Revisa tu respuesta:</strong> ' + errMsg;
+      }
+    }
+  </script>
+
+<link rel="stylesheet" href="../../assets/volver-curso.css">
+
+  <link rel="stylesheet" href="../../estilos/theme.css">
+  <link rel="stylesheet" href="../../estilos/materiales.css">
+</head>
+<body>
+<a class="course-return" href="../../index.html">← Calendario general del curso</a>
+
+<header class="header-hero">
+  <div class="header-content">
+    <span class="badge-course">MATEMÁTICAS CCSS II · 2.º BACHARELATO · UD 01</span>
+    <h1>S06. Concepto y cálculo de la matriz inversa</h1>
+    <p>Calcular paso a paso la inversa de una matriz 3 × 3 mediante la adjunta de la traspuesta y mediante Gauss-Jordan.</p>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <strong>Hoy aprenderé</strong>
+        Cómo justificar que existe la inversa y obtenerla en orden 3 por cofactores y por operaciones elementales por filas.
+      </div>
+      <div class="goal-card">
+        <strong>Me ayudará recordar</strong>
+        El elemento neutro multiplicativo I y la resolución de sistemas de ecuaciones lineales.
+      </div>
+      <div class="goal-card">
+        <strong>Relevancia en la PAU</strong>
+        Es la herramienta indispensable para resolver las ecuaciones matriciales de la PAU (2.5 puntos). No justificar la existencia de la inversa antes de calcularla conlleva penalización inmediata.
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar" aria-label="Navegación de la lección">
+  <div class="nav-container">
+    <a href="#antes" class="nav-btn">1. Activación</a>
+    <a href="#teoria" class="nav-btn">2. Teoría Formal</a>
+    <a href="#ejemplos" class="nav-btn">3. Modelos Resueltos</a>
+    <a href="#pau" class="nav-btn pau-nav">★ Enfoque PAU</a>
+    <a href="#practica" class="nav-btn">4. Práctica Guiada</a>
+    <a href="#resumen" class="nav-btn">5. Síntesis y Claves</a>
+  </div>
+</nav>
+
+<main>
+  <!-- 1. ACTIVACIÓN -->
+  <section id="antes" class="section-card">
+    <h2 class="section-title"><span class="section-num">1</span> Activación y conexiones previas</h2>
+    
+      <p>En el álgebra de números reales, si queremos resolver \(3x = 12\), dividimos entre 3 o multiplicamos por su inverso \(3^{-1} = 1/3\). En matrices <strong>no existe la operación de división</strong>. ¿Cómo podemos entonces "despejar" una matriz que está multiplicando a nuestra incógnita?</p>
+      <details style="margin-top: 12px; padding: 12px; background: var(--primary-light); border-radius: 6px; border: 1px solid #c0d8ed;">
+        <summary style="font-weight: 700; color: var(--primary); cursor: pointer;">💡 Pista de activación</summary>
+        <p style="margin: 8px 0 0;">Utilizamos la <strong>matriz inversa</strong> \(A^{-1}\). Al multiplicar una matriz por su inversa, se obtiene la matriz identidad \(I\), que actúa como elemento neutro, permitiendo aislar la matriz incógnita.</p>
+      </details>
+    
+  </section>
+
+  <!-- 2. TEORÍA FORMAL -->
+  <section id="teoria" class="section-card">
+    <h2 class="section-title"><span class="section-num">2</span> Fundamento teórico riguroso</h2>
+    
+      <h3 style="color: var(--primary);">1. Definición formal de matriz inversa</h3>
+      <p>Dada una matriz cuadrada \(A \in M_n(\mathbb{R})\), se dice que es <strong>regular</strong> o <strong>invertible</strong> si existe otra matriz cuadrada del mismo orden, denominada \(A^{-1}\), tal que:</p>
+      \[A \cdot A^{-1} = A^{-1} \cdot A = I_n\]
+      <p>Si no existe dicha matriz, se dice que \(A\) es <strong>singular</strong>.</p>
+      
+      <h3 style="color: var(--primary); margin-top: 20px;">2. Condición de existencia y fórmula para orden \(2 \times 2\)</h3>
+      <p>Para una matriz de orden 2, \(A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}\), la inversa existe si y solo si la cantidad cruzada \(ad - bc\) (su determinante) es distinta de cero:</p>
+      \[ad - bc \neq 0\]
+      <p>Cuando se verifica dicha condición, la matriz inversa viene dada por la fórmula directa:</p>
+      \[A^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}\]
+      <p><em>Regla mnemotécnica:</em> Se intercambian entre sí los elementos de la diagonal principal (\(a \leftrightarrow d\)), se cambia de signo a los elementos de la diagonal secundaria (\(-b, -c\)), y se divide todo entre \(ad - bc\).</p>
+
+      <h3 style="color: var(--primary); margin-top: 20px;">3. Determinante y adjunta de la traspuesta en orden 3</h3>
+      <p>Una matriz cuadrada es invertible si y solo si \(\det(A)\neq 0\). Para cada entrada de una matriz \(B\), su <strong>menor complementario</strong> \(M_{ij}(B)\) es el determinante que queda al suprimir la fila \(i\) y la columna \(j\); su <strong>cofactor</strong> es \(C_{ij}(B)=(-1)^{i+j}M_{ij}(B)\).</p>
+      <p>En esta página, \(\operatorname{Adj}(B)\) significa la <strong>matriz de cofactores</strong> de \(B\). Así, la adjunta de la traspuesta es \(\operatorname{Adj}(A^t)\), y la fórmula es equivalente a trasponer la matriz de cofactores de \(A\):</p>
+      \[A^{-1}=\frac{\operatorname{Adj}(A^t)}{\det(A)}
+      =\frac{\bigl(\operatorname{Adj}(A)\bigr)^t}{\det(A)},\qquad \det(A)\neq 0.\]
+      <p><strong>Orden de trabajo:</strong> calcular \(\det(A)\), escribir \(A^t\), obtener sus nueve menores, aplicar el patrón de signos \(\begin{pmatrix}+&amp;-&amp;+\\-&amp;+&amp;-\\+&amp;-&amp;+\end{pmatrix}\) y dividir toda la adjunta entre \(\det(A)\).</p>
+
+      <h3 style="color: var(--primary); margin-top: 20px;">4. Método de Gauss-Jordan para matrices de cualquier orden</h3>
+      <p>Formamos la matriz ampliada \((A\mid I_n)\) y aplicamos <strong>las mismas operaciones elementales a ambos lados</strong> hasta transformar la parte izquierda en \(I_n\). La parte derecha resultante es \(A^{-1}\):</p>
+      \[(A\mid I_n)\ \xrightarrow{\text{operaciones por filas}}\ (I_n\mid A^{-1})\]
+      <p>Podemos intercambiar dos filas, multiplicar una fila por un número no nulo o sumar a una fila un múltiplo de otra. Si no es posible obtener \(I_n\) a la izquierda, la matriz es singular y no tiene inversa. Los dos métodos deben producir la misma matriz.</p>
+      
+      <h3 style="color: var(--primary); margin-top: 20px;">5. Propiedades fundamentales de la matriz inversa</h3>
+      <ul>
+        <li><strong>Unicidad:</strong> Si una matriz tiene inversa, esta es <strong>única</strong>.</li>
+        <li><strong>Involutiva:</strong> \((A^{-1})^{-1} = A\).</li>
+        <li><strong>Inversa de la traspuesta:</strong> \((A^t)^{-1} = (A^{-1})^t\).</li>
+        <li><strong>Inversa del producto (inversión del orden):</strong>
+          \[(A \cdot B)^{-1} = B^{-1} \cdot A^{-1}\]
+        </li>
+        <li><strong>Inversa de un escalar por matriz:</strong> \((k \cdot A)^{-1} = \frac{1}{k} \cdot A^{-1}\) (para \(k \neq 0\)).</li>
+      </ul>
+    
+  </section>
+
+  <!-- 3. MODELOS RESUELTOS -->
+  <section id="ejemplos" class="section-card">
+    <h2 class="section-title"><span class="section-num">3</span> Modelos resueltos paso a paso</h2>
+    
+      <div class="example-box">
+        <div class="example-title">Modelo 1: Comprobación de matrices mutuamente inversas</div>
+        <p><strong>Enunciado:</strong> Comprobar si las matrices \(A = \begin{pmatrix} 3 & 5 \\ 1 & 2 \end{pmatrix}\) y \(B = \begin{pmatrix} 2 & -5 \\ -1 & 3 \end{pmatrix}\) son inversas entre sí.</p>
+        <p><strong>Resolución:</strong> Multiplicamos ambas matrices en ambos sentidos:</p>
+        \[A \cdot B = \begin{pmatrix} 3(2)+5(-1) & 3(-5)+5(3) \\ 1(2)+2(-1) & 1(-5)+2(3) \end{pmatrix} = \begin{pmatrix} 6-5 & -15+15 \\ 2-2 & -5+6 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = I_2\]
+        \[B \cdot A = \begin{pmatrix} 2(3)+(-5)(1) & 2(5)+(-5)(2) \\ -1(3)+3(1) & -1(5)+3(2) \end{pmatrix} = \begin{pmatrix} 6-5 & 10-10 \\ -3+3 & -5+6 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = I_2\]
+        <p>Como \(A \cdot B = B \cdot A = I_2\), queda verificado que \(B = A^{-1}\).</p>
+      </div>
+      
+      <div class="example-box">
+        <div class="example-title">Modelo 2: Inversa de una matriz 3 × 3 por adjuntos y por Gauss-Jordan</div>
+        <p><strong>Enunciado:</strong> Calcular la inversa de \(A=\begin{pmatrix}1&amp;1&amp;0\\0&amp;1&amp;1\\1&amp;0&amp;1\end{pmatrix}\) por ambos métodos y comprobar el resultado.</p>
+        <p><strong>Paso 1. Calculamos el determinante</strong> desarrollando por la primera fila. El signo del segundo término es negativo:</p>
+        \[\det(A)=1\begin{vmatrix}1&amp;1\\0&amp;1\end{vmatrix}
+        -1\begin{vmatrix}0&amp;1\\1&amp;1\end{vmatrix}
+        +0\begin{vmatrix}0&amp;1\\1&amp;0\end{vmatrix}
+        =1(1)-1(-1)+0=2\neq 0.\]
+        <p>Por tanto, \(A\) es regular y existe \(A^{-1}\).</p>
+        <p><strong>Paso 2. Trasponemos la matriz:</strong></p>
+        \[A^t=\begin{pmatrix}1&amp;0&amp;1\\1&amp;1&amp;0\\0&amp;1&amp;1\end{pmatrix}.\]
+        <p><strong>Paso 3. Calculamos los nueve menores de \(A^t\)</strong> suprimiendo en cada caso la fila y columna correspondientes:</p>
+        \[\begin{aligned}
+        M_{11}&amp;=\begin{vmatrix}1&amp;0\\1&amp;1\end{vmatrix}=1,&amp;
+        M_{12}&amp;=\begin{vmatrix}1&amp;0\\0&amp;1\end{vmatrix}=1,&amp;
+        M_{13}&amp;=\begin{vmatrix}1&amp;1\\0&amp;1\end{vmatrix}=1;\\
+        M_{21}&amp;=\begin{vmatrix}0&amp;1\\1&amp;1\end{vmatrix}=-1,&amp;
+        M_{22}&amp;=\begin{vmatrix}1&amp;1\\0&amp;1\end{vmatrix}=1,&amp;
+        M_{23}&amp;=\begin{vmatrix}1&amp;0\\0&amp;1\end{vmatrix}=1;\\
+        M_{31}&amp;=\begin{vmatrix}0&amp;1\\1&amp;0\end{vmatrix}=-1,&amp;
+        M_{32}&amp;=\begin{vmatrix}1&amp;1\\1&amp;0\end{vmatrix}=-1,&amp;
+        M_{33}&amp;=\begin{vmatrix}1&amp;0\\1&amp;1\end{vmatrix}=1.
+        \end{aligned}\]
+        <p><strong>Paso 4. Aplicamos los signos alternos</strong> \(C_{ij}=(-1)^{i+j}M_{ij}\). Los menores y la adjunta de la traspuesta quedan:</p>
+        \[M(A^t)=\begin{pmatrix}1&amp;1&amp;1\\-1&amp;1&amp;1\\-1&amp;-1&amp;1\end{pmatrix},\qquad
+        \operatorname{Adj}(A^t)=\begin{pmatrix}1&amp;-1&amp;1\\1&amp;1&amp;-1\\-1&amp;1&amp;1\end{pmatrix}.\]
+        <p><strong>Paso 5. Dividimos entre el determinante:</strong></p>
+        \[A^{-1}=\frac{\operatorname{Adj}(A^t)}{\det(A)}
+        =\frac12\begin{pmatrix}1&amp;-1&amp;1\\1&amp;1&amp;-1\\-1&amp;1&amp;1\end{pmatrix}.\]
+        <p><strong>Segundo método: Gauss-Jordan sobre la misma matriz.</strong> Partimos de \((A\mid I_3)\), efectuando cada operación en ambos bloques:</p>
+        \[\left(\begin{array}{ccc|ccc}1&amp;1&amp;0&amp;1&amp;0&amp;0\\0&amp;1&amp;1&amp;0&amp;1&amp;0\\1&amp;0&amp;1&amp;0&amp;0&amp;1\end{array}\right)\]
+        <p><strong>Eliminamos por debajo de los pivotes.</strong> Hacemos \(F_3\leftarrow F_3-F_1\), después \(F_3\leftarrow F_3+F_2\) y finalmente \(F_3\leftarrow \tfrac12F_3\):</p>
+        \[\left(\begin{array}{ccc|ccc}1&amp;1&amp;0&amp;1&amp;0&amp;0\\0&amp;1&amp;1&amp;0&amp;1&amp;0\\0&amp;-1&amp;1&amp;-1&amp;0&amp;1\end{array}\right)
+        \longrightarrow
+        \left(\begin{array}{ccc|ccc}1&amp;1&amp;0&amp;1&amp;0&amp;0\\0&amp;1&amp;1&amp;0&amp;1&amp;0\\0&amp;0&amp;2&amp;-1&amp;1&amp;1\end{array}\right)
+        \longrightarrow
+        \left(\begin{array}{ccc|ccc}1&amp;1&amp;0&amp;1&amp;0&amp;0\\0&amp;1&amp;1&amp;0&amp;1&amp;0\\0&amp;0&amp;1&amp;-\tfrac12&amp;\tfrac12&amp;\tfrac12\end{array}\right)\]
+        <p><strong>Eliminamos por encima de los pivotes.</strong> Con \(F_2\leftarrow F_2-F_3\) anulamos la entrada de la tercera columna; con \(F_1\leftarrow F_1-F_2\) anulamos la de la segunda columna:</p>
+        \[\left(\begin{array}{ccc|ccc}1&amp;1&amp;0&amp;1&amp;0&amp;0\\0&amp;1&amp;0&amp;\tfrac12&amp;\tfrac12&amp;-\tfrac12\\0&amp;0&amp;1&amp;-\tfrac12&amp;\tfrac12&amp;\tfrac12\end{array}\right)
+        \longrightarrow
+        \left(\begin{array}{ccc|ccc}1&amp;0&amp;0&amp;\tfrac12&amp;-\tfrac12&amp;\tfrac12\\0&amp;1&amp;0&amp;\tfrac12&amp;\tfrac12&amp;-\tfrac12\\0&amp;0&amp;1&amp;-\tfrac12&amp;\tfrac12&amp;\tfrac12\end{array}\right)\]
+        <p><strong>Leemos la inversa</strong> en la parte derecha: coincide con la obtenida mediante la adjunta. Comprobamos el producto:</p>
+        \[A^{-1}=\frac12\begin{pmatrix}1&amp;-1&amp;1\\1&amp;1&amp;-1\\-1&amp;1&amp;1\end{pmatrix},\qquad
+        A A^{-1}=\frac12\begin{pmatrix}2&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;2\end{pmatrix}=I_3.\]
+        <p>La reducción \((A\mid I_3)\to(I_3\mid A^{-1})\) también garantiza \(A^{-1}A=I_3\).</p>
+      </div>
+      
+      <div class="example-box">
+        <div class="example-title">Modelo 3: Discusión según un parámetro real (Pregunta PAU CIUG)</div>
+        <p><strong>Enunciado:</strong> Determinar para qué valores del parámetro real \(k\) la matriz \(M = \begin{pmatrix} k - 1 & 2 \\ 3 & k \end{pmatrix}\) carece de inversa.</p>
+        <p><strong>Resolución:</strong> La matriz no tiene inversa si y solo si \(ad - bc = 0\):</p>
+        \[(k - 1)k - 2(3) = 0 \implies k^2 - k - 6 = 0\]
+        <p>Resolvemos la ecuación de segundo grado:</p>
+        \[k = \frac{1 \pm \sqrt{(-1)^2 - 4(1)(-6)}}{2} = \frac{1 \pm \sqrt{25}}{2} = \frac{1 \pm 5}{2} \implies k_1 = 3, \quad k_2 = -2\]
+        <p><strong>Conclusión formal:</strong> La matriz \(M\) carece de inversa si \(k = 3\) o \(k = -2\). Para todo \(k \in \mathbb{R} \setminus \{-2, 3\}\), la matriz \(M\) es regular y posee inversa.</p>
+      </div>
+    
+  </section>
+
+  <!-- ENFOQUE PAU (CRÍTICO) -->
+  <section id="pau" class="pau-banner">
+    <h2 class="pau-title">★ Enfoque PAU Galicia (CIUG)</h2>
+    <p>Orientaciones oficiales y criterios de corrección de los tribunales universitarios:</p>
+    <div class="pau-grid">
+      <div class="pau-alert-box">
+        <strong>¿Cómo lo pregunta la CIUG?</strong>
+        <p>Antes de utilizar \(A^{-1}\), justifica su existencia: en orden 2, comprueba \(ad-bc\neq 0\); en orden 3, calcula \(\det(A)\neq 0\) o muestra que Gauss-Jordan reduce \(A\) a \(I_3\). Presenta los pasos de cálculo con claridad y comprueba el resultado si el tiempo lo permite.</p>
+      </div>
+      <div class="pau-danger-box">
+        <strong>⚠️ Errores graves y penalizaciones</strong>
+        <p>No justificar la invertibilidad; confundir menores con cofactores o trasponer en el momento incorrecto; olvidar dividir la adjunta entre \(\det(A)\); aplicar una operación solo a la mitad izquierda de \((A\mid I)\); escribir \((AB)^{-1}=A^{-1}B^{-1}\) en vez de \(B^{-1}A^{-1}\).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PRÁCTICA GUIADA -->
+  <section id="practica" class="section-card">
+    <h2 class="section-title"><span class="section-num">4</span> Práctica guiada con feedback inmediato</h2>
+    
+      <div class="practice-item">
+        <div class="practice-header">Actividad 1. Condición de regularidad</div>
+        <p>¿Posee inversa la matriz \(A = \begin{pmatrix} 3 & 6 \\ 2 & 4 \end{pmatrix}\)?</p>
+        <input type="text" id="input-s6-p1" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 150px;" placeholder="Escribe sí o no...">
+        <button class="btn-check" onclick="checkPractice('s6-p1', 'no', '¡Correcto! ad - bc = 3(4) - 6(2) = 12 - 12 = 0, por lo que es singular y no tiene inversa.', 'Calcula ad - bc: si da 0 no existe inversa.')">Comprobar</button>
+        <div id="fb-s6-p1" class="practice-feedback"></div>
+      </div>
+      
+      <div class="practice-item">
+        <div class="practice-header">Actividad 2. Parámetro singular</div>
+        <p>¿Para qué valor de \(k\) NO existe la inversa de la matriz \(\begin{pmatrix} k & 4 \\ 2 & 1 \end{pmatrix}\)?</p>
+        <input type="text" id="input-s6-p2" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 150px;" placeholder="Tu respuesta numérica...">
+        <button class="btn-check" onclick="checkPractice('s6-p2', '8', '¡Perfecto! k(1) - 4(2) = 0 implica k - 8 = 0, luego k = 8.', 'Iguala ad - bc a cero: k*1 - 4*2 = 0.')">Comprobar</button>
+        <div id="fb-s6-p2" class="practice-feedback"></div>
+      </div>
+      
+      <div class="practice-item">
+        <div class="practice-header">Actividad 3. Inversa de matriz diagonal</div>
+        <p>Si \(D = \begin{pmatrix} 5 & 0 \\ 0 & 2 \end{pmatrix}\), ¿cuál es el valor del elemento (2,2) de su inversa \(D^{-1}\)? (Expresa en fracción o decimal):</p>
+        <input type="text" id="input-s6-p3" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 150px;" placeholder="Tu respuesta (ej: 1/3)...">
+        <button class="btn-check" onclick="checkPractice('s6-p3', '1/2', '¡Exacto! La inversa de una matriz diagonal invierte sus elementos diagonales: 1/2 (o 0.5).', 'En una matriz diagonal, cada elemento de la diagonal se convierte en su recíproco 1/d_i.')">Comprobar</button>
+        <div id="fb-s6-p3" class="practice-feedback"></div>
+      </div>
+      
+      <div class="practice-item">
+        <div class="practice-header">Actividad 4. Inversa del producto</div>
+        <p>Al desarrollar la inversa del producto \((A \cdot B)^{-1}\), ¿qué matriz debe escribirse en primer lugar?</p>
+        <input type="text" id="input-s6-p4" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 150px;" placeholder="Escribe: A^-1 o B^-1...">
+        <button class="btn-check" onclick="checkPractice('s6-p4', 'b^-1', '¡Muy bien! (AB)^-1 = B^-1 · A^-1, invirtiéndose el orden de los factores.', 'Recuerda que tanto al trasponer como al invertir un producto se invierte el orden.')">Comprobar</button>
+        <div id="fb-s6-p4" class="practice-feedback"></div>
+      </div>
+    
+  </section>
+
+  <!-- 5. SÍNTESIS Y CLAVES -->
+  <section id="resumen" class="section-card">
+    <h2 class="section-title"><span class="section-num">5</span> Síntesis y formulario</h2>
+    
+      <div style="background: var(--soft); padding: 18px 22px; border-radius: 8px; border-left: 4px solid var(--primary);">
+        <h3 style="margin-top: 0; color: var(--primary);">Formulario de bolsillo · Sesión 06</h3>
+        <ul>
+          <li><strong>Definición:</strong> \(A \cdot A^{-1} = A^{-1} \cdot A = I\).</li>
+          <li><strong>Condición 2x2:</strong> Existe \(A^{-1} \iff ad - bc \neq 0\).</li>
+          <li><strong>Fórmula 2x2:</strong> \(A^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}\).</li>
+          <li><strong>Adjunta de la traspuesta:</strong> \(A^{-1}=\operatorname{Adj}(A^t)/\det(A)\), con \(\operatorname{Adj}\) definida aquí como matriz de cofactores y \(\det(A)\neq 0\).</li>
+          <li><strong>Gauss-Jordan:</strong> \((A\mid I_n)\to(I_n\mid A^{-1})\), aplicando cada operación a la fila completa.</li>
+          <li><strong>Propiedades:</strong> \((AB)^{-1} = B^{-1} A^{-1}\), \((A^t)^{-1} = (A^{-1})^t\).</li>
+        </ul>
+      </div>
+      <div style="margin-top: 18px;">
+        <h4>Lista de autoverificación:</h4>
+        <ol>
+          <li>¿Justifico siempre por escrito que \(\det(A)\neq 0\) antes de calcular la inversa?</li>
+          <li>¿Distingo los menores de los cofactores y aplico el patrón de signos a la adjunta de \(A^t\)?</li>
+          <li>¿Compruebo el resultado multiplicando \(A \cdot A^{-1} = I\) antes de continuar?</li>
+        </ol>
+      </div>
+    
+  </section>
+</main>
+
+<footer class="app-footer">
+  <div class="footer-meta">
+    <span>Creado por:</span>
+    <span class="footer-highlight">IES de Teis - Departamento de Matemáticas</span>
+    <span class="footer-separator">|</span>
+    <span>Licencia:</span>
+    <a class="footer-highlight" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>
+  </div>
+</footer>
+
+</body>
+</html>

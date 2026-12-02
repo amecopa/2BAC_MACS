@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S08 · Ecuaciones matriciales II: Factor común e identidad · Teoría CCSS II</title>
+  <style>
+    :root {
+      --ink: #111b24;
+      --muted: #4e6070;
+      --line: #c8d7e3;
+      --primary: #15456f;
+      --primary-dark: #0d2f4d;
+      --primary-light: #eaf3fa;
+      --accent: #9a6513;
+      --accent-soft: #fcf6eb;
+      --pau-red: #a52828;
+      --pau-red-soft: #fdf2f2;
+      --success: #17683e;
+      --success-soft: #eef8f2;
+      --paper: #ffffff;
+      --bg: #f3f6f9;
+      --card-shadow: 0 4px 18px rgba(13, 47, 77, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    .header-hero {
+      background: linear-gradient(140deg, var(--primary-dark), #1d5985);
+      color: #fff;
+      padding: 38px 24px 30px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .header-content {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .badge-course {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+    .header-hero h1 {
+      margin: 0 0 8px;
+      font-size: 2.2rem;
+      line-height: 1.15;
+    }
+    .header-hero p {
+      margin: 0 0 18px;
+      font-size: 1.05rem;
+      color: #e3edf5;
+      max-width: 75ch;
+    }
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .goal-card {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      padding: 12px 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent);
+      font-size: 0.88rem;
+    }
+    .goal-card strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* BARRA DE NAVEGACIÓN FIJA / STICKY */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .nav-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 6px 16px;
+      overflow-x: auto;
+    }
+    .nav-btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover, .nav-btn:focus-visible {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+    .nav-btn.pau-nav {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(154, 101, 19, 0.2);
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    main {
+      max-width: 1040px;
+      margin: 30px auto 60px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* SECCIONES Y TARJETAS */
+    .section-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 26px 30px;
+      box-shadow: var(--card-shadow);
+      scroll-margin-top: 60px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    /* ENFOQUE PAU CARD */
+    .pau-banner {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      border-radius: 10px;
+      padding: 24px 28px;
+    }
+    .pau-title {
+      color: var(--accent);
+      font-size: 1.25rem;
+      font-weight: 850;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pau-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .pau-alert-box {
+      background: #fff;
+      border: 1px solid #e3c79a;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+    .pau-danger-box {
+      background: var(--pau-red-soft);
+      border: 1px solid #f1c3c3;
+      border-left: 4px solid var(--pau-red);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: #6a1414;
+    }
+
+    /* EJEMPLOS RESUELTOS */
+    .example-box {
+      background: var(--primary-light);
+      border: 1px solid #b8d4ed;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+    .example-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    /* PRÁCTICA INTERACTIVA */
+    .practice-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      background: #fafcff;
+    }
+    .practice-header {
+      font-weight: 750;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .btn-check {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-weight: 750;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.15s ease;
+    }
+    .btn-check:hover { background: var(--primary-dark); }
+    .practice-feedback {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      display: none;
+      font-size: 0.92rem;
+    }
+    .feedback-ok { background: var(--success-soft); border: 1px solid #b2e4c8; color: var(--success); }
+    .feedback-error { background: var(--pau-red-soft); border: 1px solid #f3c2c2; color: var(--pau-red); }
+
+    /* FOOTER */
+    .app-footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      background: #fff;
+    }
+    .footer-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    .footer-highlight {
+      font-weight: 800;
+      color: var(--ink);
+      background: var(--primary-light);
+      padding: 2px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+  </style>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script>
+    function checkPractice(id, correctVal, okMsg, errMsg) {
+      const input = document.getElementById('input-' + id);
+      const fb = document.getElementById('fb-' + id);
+      if (!input || !fb) return;
+      
+      let val = input.value.trim().toLowerCase().replace(/\s+/g, '');
+      let target = String(correctVal).trim().toLowerCase().replace(/\s+/g, '');
+      
+      fb.style.display = 'block';
+      if (val === target) {
+        fb.className = 'practice-feedback feedback-ok';
+        fb.innerHTML = '<strong>✓ ¡Correcto!</strong> ' + okMsg;
+      } else {
+        fb.className = 'practice-feedback feedback-error';
+        fb.innerHTML = '<strong>✗ Revisa tu respuesta:</strong> ' + errMsg;
+      }
+    }
+  </script>
+
+<link rel="stylesheet" href="../../assets/volver-curso.css">
+
+  <link rel="stylesheet" href="../../estilos/theme.css">
+  <link rel="stylesheet" href="../../estilos/materiales.css">
+</head>
+<body>
+<a class="course-return" href="../../index.html">← Calendario general del curso</a>
+
+<header class="header-hero">
+  <div class="header-content">
+    <span class="badge-course">MATEMÁTICAS CCSS II · 2.º BACHARELATO · UD 01</span>
+    <h1>S08. Ecuaciones matriciales II: Factor común e identidad</h1>
+    <p>Resolver ecuaciones complejas agrupando incógnitas mediante factor común y uso riguroso de la matriz identidad I.</p>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <strong>Hoy aprenderé</strong>
+        Cómo agrupar la incógnita X cuando aparece en varios miembros, el rol vital de la matriz identidad (X = I·X) y cómo evitar el error de restar números a matrices.
+      </div>
+      <div class="goal-card">
+        <strong>Me ayudará recordar</strong>
+        La propiedad distributiva del producto y el despeje por premultiplicación.
+      </div>
+      <div class="goal-card">
+        <strong>Relevancia en la PAU</strong>
+        Es el tipo de problema más repetido en la PAU de Galicia en los últimos 5 años (2.5 puntos). El error 'A - 1' es el fallo conceptual más penalizado por los tribunales.
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar" aria-label="Navegación de la lección">
+  <div class="nav-container">
+    <a href="#antes" class="nav-btn">1. Activación</a>
+    <a href="#teoria" class="nav-btn">2. Teoría Formal</a>
+    <a href="#ejemplos" class="nav-btn">3. Modelos Resueltos</a>
+    <a href="#pau" class="nav-btn pau-nav">★ Enfoque PAU</a>
+    <a href="#practica" class="nav-btn">4. Práctica Guiada</a>
+    <a href="#resumen" class="nav-btn">5. Síntesis y Claves</a>
+  </div>
+</nav>
+
+<main>
+  <!-- 1. ACTIVACIÓN -->
+  <section id="antes" class="section-card">
+    <h2 class="section-title"><span class="section-num">1</span> Activación y conexiones previas</h2>
+    
+      <p>Si tenemos la ecuación matricial \(A \cdot X - X = B\), queremos sacar factor común la matriz \(X\). ¿Qué queda dentro del paréntesis al extraer \(X\)? ¿Podemos escribir \((A - 1) \cdot X = B\)? ¿Tiene sentido restar el número real 1 a una matriz?</p>
+      <details style="margin-top: 12px; padding: 12px; background: var(--primary-light); border-radius: 6px; border: 1px solid #c0d8ed;">
+        <summary style="font-weight: 700; color: var(--primary); cursor: pointer;">💡 Pista de activación</summary>
+        <p style="margin: 8px 0 0;">¡Jamás! Un escalar no se puede restar a una matriz. La clave consiste en recordar que toda matriz multiplicada por la matriz identidad permanece invariable: \(X = I \cdot X\). Por tanto, \(A X - I X = (A - I)X = B\).</p>
+      </details>
+    
+  </section>
+
+  <!-- 2. TEORÍA FORMAL -->
+  <section id="teoria" class="section-card">
+    <h2 class="section-title"><span class="section-num">2</span> Fundamento teórico riguroso</h2>
+    
+      <h3 style="color: var(--primary);">1. El rol crucial de la matriz identidad</h3>
+      <p>Cuando un término con la incógnita \(X\) aparece "aislado" (sin coeficiente matricial explícito), debemos sustituirlo formalmente por su producto con la matriz identidad del orden correspondiente:</p>
+      \[X = I_n \cdot X = X \cdot I_n\]
+      <p>Esto permite aplicar la propiedad distributiva para extraer factor común sin violar las leyes del álgebra matricial.</p>
+      
+      <h3 style="color: var(--primary); margin-top: 20px;">2. Extracción de factor común respetando el lado</h3>
+      <p>Debido a la no conmutatividad, es indispensable fijarse en qué lado se encuentra la incógnita en cada término:</p>
+      <ul>
+        <li><strong>Factor común por la derecha (la incógnita está al final de cada término):</strong>
+          \[A \cdot X + B \cdot X = (A + B) \cdot X\]
+          \[A \cdot X - X = A \cdot X - I \cdot X = (A - I) \cdot X\]
+          \[A \cdot X + 3X = A \cdot X + 3I \cdot X = (A + 3I) \cdot X\]
+        </li>
+        <li><strong>Factor común por la izquierda (la incógnita está al principio de cada término):</strong>
+          \[X \cdot A + X \cdot B = X \cdot (A + B)\]
+          \[X \cdot A - X = X \cdot A - X \cdot I = X \cdot (A - I)\]
+        </li>
+        <li><strong>Términos con lados incompatibles:</strong> Expresiones como \(A X + X B\) <strong>NO</strong> admiten extracción de factor común directo. Se deben utilizar otros métodos algebraicos o trasposición.</li>
+      </ul>
+      
+      <h3 style="color: var(--primary); margin-top: 20px;">3. ⚠️ Alerta de penalización CIUG: El grave error "\(A - 1\)"</h3>
+      <div style="background: var(--pau-red-soft); border-left: 4px solid var(--pau-red); padding: 12px 16px; border-radius: 6px; margin: 15px 0;">
+        <p style="color: var(--pau-red); font-weight: 700; margin: 0 0 6px;">PENALIZACIÓN MÁXIMA EN SELECTIVIDAD:</p>
+        <p style="margin: 0;">Escribir \((A - 1)\) o \((A + 2)\) en lugar de \((A - I)\) o \((A + 2I)\) supone restar un número a una matriz, operación no definida. Los criterios de corrección de la CIUG descuentan de <strong>-0.75 a -1.0 puntos</strong> por este único error conceptual.</p>
+      </div>
+    
+  </section>
+
+  <!-- 3. MODELOS RESUELTOS -->
+  <section id="ejemplos" class="section-card">
+    <h2 class="section-title"><span class="section-num">3</span> Modelos resueltos paso a paso</h2>
+    
+      <div class="example-box">
+        <div class="example-title">Modelo 1: Despeje con factor común por la derecha</div>
+        <p><strong>Enunciado:</strong> Despejar formalmente la matriz \(X\) en la ecuación \(A X - 3X = B\), suponiendo que \((A - 3I)\) es regular.</p>
+        <p><strong>Resolución:</strong></p>
+        <p>1) Escribimos el término \(3X\) como \(3I \cdot X\):</p>
+        \[A X - 3I X = B\]
+        <p>2) Extraemos factor común \(X\) por la derecha:</p>
+        \[(A - 3I) \cdot X = B\]
+        <p>3) Premultiplicamos por la inversa de la matriz del paréntesis, \((A - 3I)^{-1}\):</p>
+        \[X = (A - 3I)^{-1} \cdot B\]
+      </div>
+      
+      <div class="example-box">
+        <div class="example-title">Modelo 2: Resolución numérica completa con factor común</div>
+        <p><strong>Enunciado:</strong> Resolver \(A X - X = B\), siendo \(A = \begin{pmatrix} 3 & 1 \\ 2 & 4 \end{pmatrix}\) y \(B = \begin{pmatrix} 4 & -2 \\ 6 & 0 \end{pmatrix}\).</p>
+        <p><strong>Resolución:</strong></p>
+        <p>1) Despeje formal: \((A - I)X = B \implies X = (A - I)^{-1} B\).</p>
+        <p>2) Calculamos la matriz \((A - I)\):</p>
+        \[A - I = \begin{pmatrix} 3 & 1 \\ 2 & 4 \end{pmatrix} - \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 2 & 3 \end{pmatrix}\]
+        <p>3) Calculamos \((A - I)^{-1}\): Determinante \(ad - bc = 2(3) - 1(2) = 6 - 2 = 4 \neq 0 \implies \text{regular}\):</p>
+        \[(A - I)^{-1} = \frac{1}{4} \begin{pmatrix} 3 & -1 \\ -2 & 2 \end{pmatrix} = \begin{pmatrix} 3/4 & -1/4 \\ -1/2 & 1/2 \end{pmatrix}\]
+        <p>4) Calculamos \(X\):</p>
+        \[X = \frac{1}{4} \begin{pmatrix} 3 & -1 \\ -2 & 2 \end{pmatrix} \begin{pmatrix} 4 & -2 \\ 6 & 0 \end{pmatrix} = \frac{1}{4} \begin{pmatrix} 3(4)+(-1)(6) & 3(-2)+(-1)(0) \\ -2(4)+2(6) & -2(-2)+2(0) \end{pmatrix} = \frac{1}{4} \begin{pmatrix} 6 & -6 \\ 4 & 4 \end{pmatrix} = \begin{pmatrix} 3/2 & -3/2 \\ 1 & 1 \end{pmatrix}\]
+      </div>
+      
+      <div class="example-box">
+        <div class="example-title">Modelo 3: El problema estrella de la PAU Galicia</div>
+        <p><strong>Enunciado:</strong> Resolver la ecuación \(A X - A^t = X\), siendo \(A\) una matriz dada tal que \((A - I)\) es invertible.</p>
+        <p><strong>Resolución:</strong></p>
+        <p>1) Agrupamos todos los términos con la incógnita \(X\) en el primer miembro y los independientes en el segundo:</p>
+        \[A X - X = A^t\]
+        <p>2) Expresamos \(X = I \cdot X\) y sacamos factor común por la derecha:</p>
+        \[A X - I X = A^t \implies (A - I) \cdot X = A^t\]
+        <p>3) Premultiplicamos por \((A - I)^{-1}\):</p>
+        \[X = (A - I)^{-1} \cdot A^t\]
+      </div>
+    
+  </section>
+
+  <!-- ENFOQUE PAU (CRÍTICO) -->
+  <section id="pau" class="pau-banner">
+    <h2 class="pau-title">★ Enfoque PAU Galicia (CIUG)</h2>
+    <p>Orientaciones oficiales y criterios de corrección de los tribunales universitarios:</p>
+    <div class="pau-grid">
+      <div class="pau-alert-box">
+        <strong>¿Cómo lo pregunta la CIUG?</strong>
+        <p>Es la estructura más recurrente en los exámenes PAU de la CIUG. Los tribunales exigen ver explícitamente el paso donde se introduce la matriz identidad I antes de sacar factor común, verificando que el alumno comprende que no se pueden mezclar escalares con matrices.</p>
+      </div>
+      <div class="pau-danger-box">
+        <strong>⚠️ Errores graves y penalizaciones</strong>
+        <p>El error más grave de toda la unidad: escribir \(A - 1\) en lugar de \(A - I\) (-0.75 a -1.0 pts); sacar factor común por el lado equivocado; multiplicar la inversa por la derecha cuando la matriz factor común estaba a la izquierda de X.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PRÁCTICA GUIADA -->
+  <section id="practica" class="section-card">
+    <h2 class="section-title"><span class="section-num">4</span> Práctica guiada con feedback inmediato</h2>
+    
+      <div class="practice-item">
+        <div class="practice-header">Actividad 1. Matriz resultante al sacar factor común</div>
+        <p>Al extraer factor común la matriz \(X\) por la derecha en la expresión \(M \cdot X - X\), ¿qué matriz queda entre paréntesis?</p>
+        <input type="text" id="input-s8-p1" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 170px;" placeholder="Tu expresión matricial...">
+        <button class="btn-check" onclick="checkPractice('s8-p1', 'm-i', '¡Correcto! Queda (M - I), introduciendo rigurosamente la matriz identidad.', 'Recuerda que X = I · X.')">Comprobar</button>
+        <div id="fb-s8-p1" class="practice-feedback"></div>
+      </div>
+      
+      <div class="practice-item">
+        <div class="practice-header">Actividad 2. Resta de escalar y matriz</div>
+        <p>¿Es matemáticamente válida la operación \(A - 2\), siendo \(A\) una matriz cuadrada?</p>
+        <input type="text" id="input-s8-p2" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 150px;" placeholder="Escribe sí o no...">
+        <button class="btn-check" onclick="checkPractice('s8-p2', 'no', '¡Exacto! No se puede restar un número a una matriz; la forma correcta es A - 2I.', 'No se pueden restar objetos matemáticos de distinta naturaleza.')">Comprobar</button>
+        <div id="fb-s8-p2" class="practice-feedback"></div>
+      </div>
+      
+      <div class="practice-item">
+        <div class="practice-header">Actividad 3. Despeje formal en transposición de incógnita</div>
+        <p>Dada la ecuación \(A \cdot X = X + B\), ¿cuál es el despeje formal correcto de \(X\)?</p>
+        <input type="text" id="input-s8-p3" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 170px;" placeholder="Tu expresión formal...">
+        <button class="btn-check" onclick="checkPractice('s8-p3', '(a-i)^-1b', '¡Perfecto! AX - X = B => (A - I)X = B => X = (A - I)^-1 · B.', 'Pasa X restando, saca factor común y premultiplica por la inversa.')">Comprobar</button>
+        <div id="fb-s8-p3" class="practice-feedback"></div>
+      </div>
+      
+      <div class="practice-item">
+        <div class="practice-header">Actividad 4. Factor común con coeficiente numérico</div>
+        <p>Al sacar factor común \(X\) por la derecha en \(A \cdot X + 5X\), ¿qué expresión matricial se obtiene?</p>
+        <input type="text" id="input-s8-p4" style="padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; width: 170px;" placeholder="Tu expresión formal...">
+        <button class="btn-check" onclick="checkPractice('s8-p4', '(a+5i)x', '¡Excelente! Queda (A + 5I)X, multiplicando el 5 por la matriz identidad I.', 'Recuerda sustituir 5X por 5I · X.')">Comprobar</button>
+        <div id="fb-s8-p4" class="practice-feedback"></div>
+      </div>
+    
+  </section>
+
+  <!-- 5. SÍNTESIS Y CLAVES -->
+  <section id="resumen" class="section-card">
+    <h2 class="section-title"><span class="section-num">5</span> Síntesis y formulario</h2>
+    
+      <div style="background: var(--soft); padding: 18px 22px; border-radius: 8px; border-left: 4px solid var(--primary);">
+        <h3 style="margin-top: 0; color: var(--primary);">Formulario de bolsillo · Sesión 08</h3>
+        <ul>
+          <li><strong>Regla de oro:</strong> \(X = I \cdot X = X \cdot I\).</li>
+          <li><strong>Factor común derecha:</strong> \(AX - X = (A - I)X \implies X = (A - I)^{-1} B\).</li>
+          <li><strong>Factor común izquierda:</strong> \(XA - X = X(A - I) \implies X = B(A - I)^{-1}\).</li>
+          <li><strong>¡PROHIBIDO!:</strong> Jamás escribir \(A - 1\) ni \(A + 3\). Usar siempre \(A - I\) y \(A + 3I\).</li>
+        </ul>
+      </div>
+      <div style="margin-top: 18px;">
+        <h4>Lista de autoverificación:</h4>
+        <ol>
+          <li>¿Sustituyo \(X\) por \(I \cdot X\) antes de sacar factor común?</li>
+          <li>¿Verifico que la matriz identidad tenga el mismo orden que las matrices del problema?</li>
+          <li>¿Compruebo que no he escrito ningún escalar sumado o restado directamente a una matriz?</li>
+        </ol>
+      </div>
+    
+  </section>
+</main>
+
+<footer class="app-footer">
+  <div class="footer-meta">
+    <span>Creado por:</span>
+    <span class="footer-highlight">IES de Teis - Departamento de Matemáticas</span>
+    <span class="footer-separator">|</span>
+    <span>Licencia:</span>
+    <a class="footer-highlight" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>
+  </div>
+</footer>
+
+</body>
+</html>
