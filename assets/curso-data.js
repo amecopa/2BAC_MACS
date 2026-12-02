@@ -1124,8 +1124,8 @@ window.COURSE_DATA = {
           {
             "id": "S32",
             "title": "Cálculo riguroso de asíntotas: verticales, horizontales y oblicuas",
-            "date": null,
-            "dateMode": "auto",
+            "date": "2026-12-02",
+            "dateMode": "fixed",
             "time": null,
             "url": "Materiales/UD05_Limites_Continuidad/S32_Teoria.html",
             "resources": {
